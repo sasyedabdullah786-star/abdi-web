@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ruby: var(--ruby);
+  --color-ruby-glow: var(--ruby-glow);
+  --color-sapphire: var(--sapphire);
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Deep luxury onyx + gold + ruby */
+  --background: oklch(0.13 0.012 30);
+  --foreground: oklch(0.96 0.015 80);
+
+  --card: oklch(0.17 0.015 30);
+  --card-foreground: oklch(0.96 0.015 80);
+
+  --popover: oklch(0.15 0.012 30);
+  --popover-foreground: oklch(0.96 0.015 80);
+
+  --primary: oklch(0.78 0.14 78);        /* gold */
+  --primary-foreground: oklch(0.15 0.012 30);
+
+  --secondary: oklch(0.22 0.018 30);
+  --secondary-foreground: oklch(0.96 0.015 80);
+
+  --muted: oklch(0.2 0.012 30);
+  --muted-foreground: oklch(0.72 0.02 60);
+
+  --accent: oklch(0.55 0.22 25);         /* ruby */
+  --accent-foreground: oklch(0.98 0.01 80);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.28 0.02 60 / 0.5);
+  --input: oklch(0.25 0.02 60);
+  --ring: oklch(0.78 0.14 78);
+
+  --gold: oklch(0.78 0.14 78);
+  --gold-soft: oklch(0.86 0.09 85);
+  --ruby: oklch(0.55 0.22 25);
+  --ruby-glow: oklch(0.62 0.26 22);
+  --sapphire: oklch(0.42 0.18 265);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.09 85), oklch(0.65 0.14 70));
+  --gradient-ruby: linear-gradient(135deg, oklch(0.62 0.26 22), oklch(0.35 0.18 22));
+  --gradient-luxe: linear-gradient(180deg, oklch(0.13 0.012 30) 0%, oklch(0.09 0.01 30) 100%);
+  --shadow-gold: 0 10px 40px -10px oklch(0.78 0.14 78 / 0.35);
+  --shadow-ruby: 0 20px 60px -20px oklch(0.55 0.22 25 / 0.6);
+  --shadow-card: 0 20px 50px -20px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: var(--gold); color: var(--background); }
+}
+
+@utility container-luxe {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+}
+@media (min-width: 1280px) {
+  .container-luxe { padding-inline: 2rem; max-width: 88rem; }
+}
+@media (min-width: 1536px) {
+  .container-luxe { padding-inline: 2.5rem; max-width: 96rem; }
+}
+@media (min-width: 1800px) {
+  .container-luxe { max-width: 104rem; }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-ruby {
+  background: var(--gradient-ruby);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer utilities {
+  .hairline { position: relative; }
+  .hairline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .bg-luxe { background: var(--gradient-luxe); }
+  .glow-gold { box-shadow: var(--shadow-gold); }
+  .glow-ruby { box-shadow: var(--shadow-ruby); }
+  .glow-card { box-shadow: var(--shadow-card); }
+  .grain::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, oklch(0.86 0.09 85 / 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float { animation: float 6s ease-in-out infinite; }
