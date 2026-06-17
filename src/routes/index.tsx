@@ -1,421 +1,252 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Code2,
-  PenTool,
-  Zap,
-  Globe,
-  ShoppingCart,
-  Layers,
-  Search,
-  Check,
-  Star,
-} from "lucide-react";
-import { SERVICES, PORTFOLIO, TESTIMONIALS, STATS, CLIENTS, BRAND } from "@/lib/site-data";
+import { useQuery } from "@tanstack/react-query";
+import heroRuby from "@/assets/hero-ruby.jpg";
+import sapphire from "@/assets/sapphire.jpg";
+import { productFromRow, type ProductRow } from "@/lib/products";
+import { ProductCard } from "@/components/site/ProductCard";
+import { BannerCarousel } from "@/components/site/BannerCarousel";
+import { ShieldCheck, Globe, Award, Sparkles, Star } from "lucide-react";
+import { useSiteContent } from "@/lib/site-content";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Abd'i — Web & Design Studio | Custom websites & brand design" },
-      {
-        name: "description",
-        content:
-          "Custom web development, e-commerce, UI/UX, and brand design by Syed Abdulla. Agency-scale results from a one-person studio.",
-      },
-      { property: "og:title", content: "Abd'i — Web & Design Studio" },
-      {
-        property: "og:description",
-        content: "Custom web development, e-commerce, UI/UX, and brand design by Syed Abdulla.",
-      },
+      { title: "Azeez Gems BB015 — Premium Certified Ruby & Blue Sapphire" },
+      { name: "description", content: "Collector-grade Ruby, Blue Sapphire and rare precious gemstones. Certified, ethically sourced, shipped worldwide from JTC Bangkok." },
+      { property: "og:title", content: "Azeez Gems BB015 — Premium Certified Gemstones" },
+      { property: "og:description", content: "The King of Gems. Sourced. Certified. Delivered worldwide." },
+      { property: "og:image", content: heroRuby },
     ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Store",
+        name: "Azeez Gems BB015",
+        description: "Premium certified gemstones",
+        address: { "@type": "PostalAddress", streetAddress: "JTC, Booth B1, Floor BB015", addressLocality: "Bangkok", addressCountry: "TH" },
+        telephone: "+66956622942",
+        email: "azeezgems1@gmail.com",
+      }),
+    }],
   }),
   component: Home,
 });
 
-function getIcon(category: string, name: string) {
-  const n = name.toLowerCase();
-  const c = category.toLowerCase();
-  if (n.includes("ecommerce") || n.includes("e-commerce") || n.includes("shop"))
-    return <ShoppingCart className="w-6 h-6" />;
-  if (c.includes("web")) return <Code2 className="w-6 h-6" />;
-  if (n.includes("seo")) return <Search className="w-6 h-6" />;
-  if (n.includes("ui") || n.includes("ux")) return <Layers className="w-6 h-6" />;
-  if (n.includes("logo") || n.includes("brand")) return <Globe className="w-6 h-6" />;
-  if (c.includes("design")) return <PenTool className="w-6 h-6" />;
-  return <Zap className="w-6 h-6" />;
-}
-
 function Home() {
+  const content = useSiteContent();
+  const { data: featured = [] } = useQuery({
+    queryKey: ["home-featured-products"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("products").select("*, categories(name)").eq("featured", true).order("updated_at", { ascending: false }).limit(6);
+      if (error) throw error;
+      return ((data ?? []) as ProductRow[]).map(productFromRow);
+    },
+  });
+  const { data: categories = [] } = useQuery({
+    queryKey: ["home-categories"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("categories").select("id,name,slug,image_url").order("sort_order");
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const hero = content.hero ?? {};
+  const stats = content.stats ?? [
+    { n: "20+", l: "Years of expertise" },
+    { n: "50+", l: "Countries shipped" },
+    { n: "100%", l: "Certified gemstones" },
+    { n: "24/7", l: "Worldwide support" },
+  ];
+  const cta = content.cta_section ?? {};
+  const badges = content.trust_badges ?? [
+    { label: "GRS · GIA · AIGS" }, { label: "Ships Worldwide" }, { label: "Ethically Sourced" },
+  ];
+  const badgeIcons = [ShieldCheck, Globe, Award];
+
   return (
-    <div className="flex flex-col bg-white">
-      {/* Hero */}
-      <section className="relative bg-navy-deep text-white min-h-[85vh] flex items-center overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 50%, hsl(16,82%,51%) 0%, transparent 50%), radial-gradient(circle at 80% 30%, hsl(142,71%,35%) 0%, transparent 40%)",
-          }}
-        />
-        <div className="container mx-auto px-4 relative z-10 py-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-8">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-              </span>
-              Accepting New Projects
+    <>
+      {/* BANNERS */}
+      <BannerCarousel />
+
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-luxe" />
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[var(--ruby)]/10 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--gold)]/10 blur-3xl" />
+        <div className="container-luxe relative grid lg:grid-cols-2 gap-12 items-center py-20 lg:py-32">
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 text-xs uppercase tracking-[0.25em] text-primary mb-8">
+              <Sparkles className="w-3 h-3" /> {hero.eyebrow ?? "The King of Gems"}
             </div>
-            <h1 className="text-4xl md:text-6xl font-display font-extrabold leading-tight mb-6 whitespace-pre-line">
-              {"WELCOME TO ABD'I\nWEB & DESIGN"}
+            <h1 className="font-display text-5xl md:text-7xl leading-[1.05] tracking-tight">
+              {hero.title_line1 ?? "Rare gemstones,"}<br />
+              <span className="text-gradient-gold italic">{hero.title_line2 ?? "crafted by Earth."}</span><br />
+              <span className="text-gradient-ruby">{hero.title_line3 ?? "Certified by science."}</span>
             </h1>
-            <p className="text-white/70 text-lg md:text-xl leading-relaxed max-w-xl mb-10">
-              The approach to each project is individual — we analyse your business and create
-              digital solutions that truly work. No templates, no shortcuts.
+            <p className="mt-8 text-lg text-muted-foreground max-w-xl leading-relaxed">
+              {hero.subtitle ?? "From the legendary mines of Mogok to the gem fields of Ceylon — Azeez Gems curates the world's finest Ruby, Blue Sapphire, and precious stones for collectors who refuse compromise."}
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/order">
-                <button className="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-3.5 rounded-md text-sm tracking-wide transition-colors">
-                  Start a Project
-                </button>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/shop" className="inline-flex items-center px-8 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide hover:opacity-90 glow-gold transition">
+                {hero.cta_primary ?? "Shop the Collection"}
               </Link>
-              <Link to="/portfolio">
-                <button className="border-2 border-white/30 hover:border-primary text-white font-bold px-8 py-3.5 rounded-md text-sm tracking-wide transition-colors flex items-center gap-2">
-                  View Work <ArrowRight className="w-4 h-4" />
-                </button>
+              <Link to="/certification" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">
+                {hero.cta_secondary ?? "View Certificates"}
               </Link>
             </div>
+            <div className="mt-12 flex flex-wrap gap-8 text-sm text-muted-foreground">
+              {badges.map((b: any, i: number) => {
+                const Icon = badgeIcons[i] ?? ShieldCheck;
+                return <div key={b.label} className="flex items-center gap-2"><Icon className="w-4 h-4 text-primary" />{b.label}</div>;
+              })}
+            </div>
+          </div>
+          <div className="relative">
+            <div className="absolute inset-0 bg-[var(--ruby)]/20 blur-[120px] rounded-full" />
+            <img src={heroRuby} alt="Burmese pigeon-blood ruby" width={1920} height={1080} className="relative w-full h-auto float rounded-lg" />
+            <div className="absolute -bottom-6 -left-6 bg-card/90 backdrop-blur border border-border/60 rounded-lg px-5 py-4 glow-card">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Featured Stone</div>
+              <div className="font-display text-lg mt-1">{hero.featured_caption ?? "3.12 ct Burmese Ruby"}</div>
+              <div className="text-xs text-primary mt-0.5">{hero.featured_sub ?? "Unheated · GRS Certified"}</div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="section-heading text-3xl md:text-4xl mb-6 leading-tight">
-                ABOUT SYED ABDULLA — THE CREATOR
-              </h2>
-              <p className="text-gray-600 leading-relaxed mb-8">
-                I'm {BRAND.founder}, founder of {BRAND.name} — a one-person powerhouse studio
-                delivering agency-scale results. I use modern frontend technologies to craft
-                stunning interfaces and reliable backends to power them.
-              </p>
-              <p className="text-gray-600 leading-relaxed mb-8">
-                When you work with {BRAND.name}, you work directly with the craftsman. Every line
-                of code, every pixel, every interaction is personally built and refined by me.
-              </p>
-              <div className="space-y-2 mb-8">
-                {[
-                  "Custom web development",
-                  "Graphic & brand design",
-                  "E-commerce solutions",
-                  "UI/UX design",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 text-gray-700 text-sm font-medium"
-                  >
-                    <Check className="w-4 h-4 text-primary shrink-0" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-              <Link to="/services">
-                <button className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-7 py-3 rounded-md text-sm transition-colors">
-                  More About Services
-                </button>
+
+      {/* CATEGORIES */}
+      <section className="container-luxe py-24">
+        <div className="flex items-end justify-between mb-12">
+          <div>
+            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Categories</div>
+            <h2 className="font-display text-4xl md:text-5xl">Explore the Vault</h2>
+          </div>
+          <Link to="/shop" className="hidden md:inline text-sm text-muted-foreground hover:text-primary">View all →</Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {categories.map((cat) => {
+            const sampleImage = cat.image_url || featured.find((p) => p.category === cat.name)?.image || heroRuby;
+            return (
+              <Link key={cat.id} to="/shop" search={{ category: cat.slug }} className="group relative aspect-[4/3] rounded-lg overflow-hidden border border-border/60">
+                <img src={sampleImage} alt={cat.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                <div className="absolute bottom-0 left-0 p-6">
+                  <h3 className="font-display text-2xl group-hover:text-primary transition">{cat.name}</h3>
+                  <div className="text-xs text-muted-foreground mt-1">Explore →</div>
+                </div>
               </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* RUBY × SAPPHIRE FEATURE */}
+      <section className="container-luxe py-24 grid md:grid-cols-2 gap-6">
+        <FeatureBlock
+          eyebrow="Featured · Ruby"
+          title="The Pigeon-Blood Standard"
+          body="Unheated Burmese rubies from the storied Mogok valley — the highest grade of red known to gemology."
+          image={heroRuby}
+          tone="ruby"
+          href="/shop"
+        />
+        <FeatureBlock
+          eyebrow="Featured · Blue Sapphire"
+          title="Royal Blue, Velvet Soul"
+          body="Ceylon and Madagascar sapphires with the deep, electric blue saturation that defines the species."
+          image={sapphire}
+          tone="sapphire"
+          href="/shop"
+        />
+      </section>
+
+      {/* FEATURED PRODUCTS */}
+      <section className="container-luxe py-24">
+        <div className="flex items-end justify-between mb-12">
+          <div>
+            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Latest Acquisitions</div>
+            <h2 className="font-display text-4xl md:text-5xl">Featured Gemstones</h2>
+          </div>
+          <Link to="/shop" className="hidden md:inline text-sm text-muted-foreground hover:text-primary">View all →</Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
+        </div>
+      </section>
+
+      {/* TRUST */}
+      <section className="relative py-24 border-y border-border/40 bg-card/30">
+        <div className="container-luxe grid md:grid-cols-4 gap-8 text-center">
+          {stats.map((s: any) => (
+            <div key={s.l}>
+              <div className="font-display text-5xl text-gradient-gold">{s.n}</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground mt-2">{s.l}</div>
             </div>
-            <div className="relative">
-              <div className="bg-gray-50 border border-gray-100 rounded-xl p-10 text-center shadow-sm">
-                <div className="text-8xl font-display font-extrabold text-success leading-none mb-2">
-                  5+
-                </div>
-                <div className="text-navy font-bold text-xl mb-1">Years Of Experience</div>
-                <p className="text-gray-500 text-sm mt-3">
-                  Our aim is always to help clients reach new heights of success in the online
-                  marketplace.
-                </p>
+          ))}
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="container-luxe py-24">
+        <div className="text-center mb-14">
+          <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Testimonials</div>
+          <h2 className="font-display text-4xl md:text-5xl">Words from Collectors</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { q: "The unheated ruby from Azeez is the finest stone in my collection. The colour saturation is otherworldly.", a: "Dr. Henrik Vogel", l: "Zurich" },
+            { q: "A genuinely trusted partner for sapphires. Always certified, always delivered with care to my atelier.", a: "Aurélie Marchand", l: "Paris" },
+            { q: "Discreet, professional, and deeply knowledgeable. Azeez Gems is my first call for serious acquisitions.", a: "Rajiv Kapoor", l: "Mumbai" },
+          ].map((t) => (
+            <div key={t.a} className="rounded-lg border border-border/60 bg-card/60 p-8">
+              <div className="flex gap-1 text-primary mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</div>
+              <p className="text-foreground/90 leading-relaxed italic font-display text-lg">"{t.q}"</p>
+              <div className="mt-6 text-sm">
+                <div className="text-primary">{t.a}</div>
+                <div className="text-xs text-muted-foreground uppercase tracking-wider">{t.l}</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="bg-navy-deep py-14">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { label: "Completed Projects", value: STATS.completedProjects + 40 },
-              { label: "Happy Clients", value: STATS.totalOrders + 30 },
-              { label: "Active Projects", value: STATS.activeProjects },
-              { label: "Pending Reviews", value: STATS.pendingReview },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="stat-number text-5xl md:text-6xl mb-2">{stat.value}</div>
-                <div className="text-white/60 text-sm font-medium uppercase tracking-wide">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="section-heading text-3xl md:text-4xl mb-4">
-              OUR <span className="highlight">SERVICES</span> YOU CHOOSE
-            </h2>
-            <p className="text-gray-500 max-w-xl mx-auto text-sm leading-relaxed">
-              Clients across industries recommend Abd'i as a reliable and creative digital partner.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((service) => (
-              <div
-                key={service.id}
-                className="border border-gray-100 rounded-lg p-6 hover:shadow-md transition-shadow group bg-white"
-              >
-                <div className="icon-box mb-5">{getIcon(service.category, service.name)}</div>
-                <h3 className="font-display font-bold text-navy text-lg mb-3">{service.name}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-5 line-clamp-3">
-                  {service.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="text-primary font-bold text-sm">{service.startingPrice}</span>
-                  <Link
-                    to="/order"
-                    search={{ service: service.name }}
-                    className="text-navy text-sm font-semibold hover:text-primary inline-flex items-center gap-1"
-                  >
-                    Order <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Terracotta E-Commerce */}
-      <section className="terracotta-section py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-white font-display font-extrabold text-3xl md:text-4xl leading-tight mb-6">
-                OUR E-COMMERCE
-                <br />
-                SERVICES YOU CHOOSE
-              </h2>
-              <p className="text-white/80 leading-relaxed mb-8 text-sm">
-                Biggest brands recommend Abd'i as a reliable corporate website and e-commerce
-                developer.
-              </p>
-              <Link to="/order" search={{ service: "E-Commerce Store" }}>
-                <button className="bg-white text-primary hover:bg-gray-100 font-bold px-7 py-3 rounded-md text-sm transition-colors">
-                  Start Your Store
-                </button>
-              </Link>
-            </div>
-            <div className="space-y-6">
-              {[
-                {
-                  icon: <Globe className="w-5 h-5" />,
-                  name: "WooCommerce",
-                  desc: "We start from structuring information architecture and mapping out functionalities.",
-                },
-                {
-                  icon: <ShoppingCart className="w-5 h-5" />,
-                  name: "Custom E-Commerce",
-                  desc: "Fully custom online stores built for speed, conversion, and scale.",
-                },
-                {
-                  icon: <Code2 className="w-5 h-5" />,
-                  name: "Landing Pages",
-                  desc: "High-converting landing pages built to meet your sales goals.",
-                },
-              ].map((item) => (
-                <div key={item.name} className="flex gap-4 items-start">
-                  <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h4 className="text-white font-bold mb-1">{item.name}</h4>
-                    <p className="text-white/70 text-sm">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="section-heading text-3xl md:text-4xl mb-4">
-              OUR <span className="highlight">PORTFOLIO</span> WORKS
-            </h2>
-            <p className="text-gray-500 max-w-xl mx-auto text-sm">
-              A curated selection of projects built for ambitious clients.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PORTFOLIO.slice(0, 6).map((item) => (
-              <div
-                key={item.id}
-                className="bg-white border border-gray-100 rounded-lg overflow-hidden hover:shadow-md transition-shadow group"
-              >
-                <div className="aspect-[16/9] bg-gradient-to-br from-navy to-[hsl(225,40%,25%)] flex items-center justify-center relative">
-                  <span className="text-white/20 font-display font-bold text-3xl uppercase tracking-widest">
-                    ABD'I
-                  </span>
-                  <div className="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded">
-                    {item.category}
-                  </div>
-                </div>
-                <div className="p-5">
-                  <h3 className="font-display font-bold text-navy mb-2 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm line-clamp-2 mb-4">{item.description}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/portfolio">
-              <button className="border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-8 py-3 rounded-md text-sm transition-colors">
-                View All Work
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Clients */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="section-heading text-3xl md:text-4xl mb-4">
-              OUR <span className="highlight">CLIENTS</span>
-              <br />
-              TRUSTED BY MORE THAN 500 USERS GLOBALLY
-            </h2>
-            <p className="text-gray-500 max-w-xl mx-auto text-sm mt-4">
-              Our aim is always to help our customers and clients reach new heights of success in
-              the online marketplace.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            {CLIENTS.map((client) => (
-              <div
-                key={client.name}
-                className="border border-gray-200 rounded-lg p-6 flex flex-col items-center justify-center hover:border-primary hover:shadow-sm transition-all"
-              >
-                <div className="w-14 h-14 bg-navy-deep rounded-lg flex items-center justify-center mb-3">
-                  <span className="text-white font-display font-extrabold text-lg">
-                    {client.abbr}
-                  </span>
-                </div>
-                <span className="text-gray-700 font-semibold text-sm text-center">
-                  {client.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="section-heading text-3xl md:text-4xl mb-4">
-              WHAT OUR <span className="highlight">CLIENTS SAY</span>
-            </h2>
-            <p className="text-gray-500 max-w-xl mx-auto text-sm mt-4">
-              Real words from clients who trusted us to build their online presence.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.id}
-                className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col"
-              >
-                <div className="flex gap-0.5 mb-3">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        i < t.rating
-                          ? "text-amber-400 fill-amber-400"
-                          : "text-gray-200 fill-gray-200"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed flex-1">"{t.body}"</p>
-                <div className="mt-5 pt-4 border-t border-gray-50 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <span className="text-primary font-bold text-sm">{t.name[0]}</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-navy text-sm">{t.name}</div>
-                    <div className="text-xs text-gray-400">
-                      {[t.role, t.company].filter(Boolean).join(" · ")}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-primary py-20 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display font-extrabold text-3xl md:text-5xl mb-5">
-            READY TO GROW YOUR BUSINESS?
-          </h2>
-          <p className="text-white/80 max-w-xl mx-auto mb-10 text-sm leading-relaxed">
-            Let's build something exceptional together. Commission Abd'i for your next project and
-            get world-class results.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/order">
-              <button className="bg-white text-primary hover:bg-gray-100 font-bold px-8 py-3.5 rounded-md text-sm tracking-wide transition-colors">
-                Start Your Project
-              </button>
-            </Link>
-            <a href={`tel:${BRAND.phone.replace(/\s/g, "")}`}>
-              <button className="border-2 border-white/40 hover:border-white text-white font-bold px-8 py-3.5 rounded-md text-sm tracking-wide transition-colors">
-                {BRAND.phone}
-              </button>
-            </a>
+      <section className="container-luxe pb-24">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-card to-background p-12 md:p-20 text-center">
+          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[var(--gold)]/10 blur-3xl rounded-full" />
+          <div className="relative">
+            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-4">{cta.eyebrow ?? "Bespoke Sourcing"}</div>
+            <h2 className="font-display text-4xl md:text-6xl max-w-3xl mx-auto leading-tight">
+              {cta.title ?? "Looking for a specific stone?"} <span className="text-gradient-gold italic">{cta.title_accent ?? "Let us find it."}</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground max-w-xl mx-auto">
+              {cta.body ?? "Our director Syed Maseer Ahmed personally sources rare, certified gemstones for collectors and jewellers across the globe."}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4 justify-center">
+              <Link to="/contact" className="inline-flex items-center px-8 h-12 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 glow-gold">{cta.primary ?? "Start an Inquiry"}</Link>
+              <a href="https://wa.me/66956622942" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">{cta.secondary ?? "WhatsApp Us"}</a>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+    </>
+  );
+}
+
+function FeatureBlock({ eyebrow, title, body, image, tone, href }: { eyebrow: string; title: string; body: string; image: string; tone: "ruby" | "sapphire"; href: string }) {
+  return (
+    <Link to={href} className="group relative aspect-[5/6] md:aspect-[4/5] rounded-2xl overflow-hidden border border-border/60">
+      <img src={image} alt={title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
+      <div className={`absolute inset-0 ${tone === "ruby" ? "bg-gradient-to-t from-background via-background/70 to-transparent" : "bg-gradient-to-t from-background via-background/70 to-transparent"}`} />
+      <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+        <div className="text-xs uppercase tracking-[0.25em] text-primary mb-3">{eyebrow}</div>
+        <h3 className="font-display text-3xl md:text-5xl leading-tight">{title}</h3>
+        <p className="mt-4 text-muted-foreground max-w-sm">{body}</p>
+        <div className="mt-6 text-sm text-primary group-hover:translate-x-1 transition-transform inline-block">Explore →</div>
+      </div>
+    </Link>
   );
 }
