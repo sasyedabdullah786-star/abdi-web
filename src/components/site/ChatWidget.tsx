@@ -20,13 +20,13 @@ export function ChatWidget() {
       {open && (
         <div className="fixed bottom-24 left-6 z-40 w-[340px] max-w-[calc(100vw-3rem)] h-[480px] max-h-[calc(100vh-8rem)] rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden">
           <div className="px-4 py-3 border-b border-border/60 bg-gradient-to-r from-[var(--ruby)]/20 to-transparent">
-            <div className="font-display text-lg text-gradient-gold">Azeez Gems Concierge</div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Live · Replies within minutes</div>
+            <div className="font-display text-lg text-gradient-gold">Abd'i Studio</div>
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Live chat · Replies within minutes</div>
           </div>
           {user ? <ChatBody userId={user.id} userEmail={user.email || ""} userName={user.user_metadata?.display_name || user.email || "Customer"} /> :
             <div className="flex-1 grid place-items-center text-center p-6 text-sm text-muted-foreground">
               <div>
-                <p>Sign in to chat with our gemstone experts.</p>
+                <p>Sign in to chat with the studio.</p>
                 <Link to="/login" className="mt-4 inline-flex px-5 h-10 items-center rounded-full bg-primary text-primary-foreground text-sm">Sign In</Link>
               </div>
             </div>}
