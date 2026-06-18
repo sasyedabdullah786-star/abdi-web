@@ -37,7 +37,7 @@ export function Footer() {
         <div>
           <h4 className="text-sm uppercase tracking-[0.2em] text-primary mb-5">Help</h4>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            <li><Link to="/faq" className="hover:text-primary">FAQ</Link></li>
+            <li><Link to="/portfolio" className="hover:text-primary">Portfolio</Link></li>
             <li><Link to="/privacy" className="hover:text-primary">Privacy Policy</Link></li>
             <li><Link to="/terms" className="hover:text-primary">Terms of Service</Link></li>
           </ul>
