@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Sign In — Azeez Gems BB015" }] }),
+  head: () => ({ meta: [{ title: "Sign In — Abd'i Studio" }] }),
   component: LoginPage,
 });
 

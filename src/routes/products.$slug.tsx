@@ -9,13 +9,13 @@ import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/products/$slug")({
   head: ({ params }) => ({
-    meta: [{ title: `${params.slug.replace(/-/g, " ")} — Azeez Gems BB015` }],
+    meta: [{ title: `${params.slug.replace(/-/g, " ")} — Abd'i Studio` }],
     links: [{ rel: "canonical", href: `/products/${params.slug}` }],
   }),
   notFoundComponent: () => (
     <div className="container-luxe py-32 text-center">
       <h1 className="font-display text-4xl">Stone not found</h1>
-      <Link to="/shop" className="mt-6 inline-block text-primary">← Back to shop</Link>
+      <Link to="/portfolio" className="mt-6 inline-block text-primary">← Back to shop</Link>
     </div>
   ),
   errorComponent: ({ error }) => (
@@ -60,13 +60,13 @@ function ProductPage() {
   if (isError || !product) return (
     <div className="container-luxe py-32 text-center">
       <h1 className="font-display text-4xl">Stone not found</h1>
-      <Link to="/shop" className="mt-6 inline-block text-primary">← Back to shop</Link>
+      <Link to="/portfolio" className="mt-6 inline-block text-primary">← Back to shop</Link>
     </div>
   );
 
   const p = {
     slug: product.slug, name: product.name,
-    category: product.categories?.name ?? "Gemstone",
+    category: product.categories?.name ?? "Project",
     price: Number(product.price), carat: Number(product.carat ?? 0),
     currency: (product as any).currency as string | null,
     origin: product.origin ?? "—", color: product.color ?? "—",
@@ -84,13 +84,13 @@ function ProductPage() {
     ["Certification", p.certification], ["Availability", p.availability],
   ];
 
-  const waMessage = encodeURIComponent(`Hello Azeez Gems, I'm interested in the ${p.name} (${p.carat} ct, ${p.slug}).`);
+  const waMessage = encodeURIComponent(`Hello Abd'i Studio, I'm interested in the ${p.name} (${p.carat} ct, ${p.slug}).`);
 
   return (
     <div className="container-luxe py-12">
       <nav className="text-xs text-muted-foreground mb-8 flex items-center gap-2">
         <Link to="/" className="hover:text-primary">Home</Link><span>/</span>
-        <Link to="/shop" className="hover:text-primary">Shop</Link><span>/</span>
+        <Link to="/portfolio" className="hover:text-primary">Shop</Link><span>/</span>
         <span className="text-foreground">{p.name}</span>
       </nav>
 
@@ -143,7 +143,7 @@ function ProductPage() {
           <p className="mt-6 text-foreground/85 leading-relaxed">{p.description}</p>
 
           <div className="mt-6 grid gap-3">
-            <a href={`https://wa.me/66956622942?text=${waMessage}`} target="_blank" rel="noreferrer"
+            <a href={`https://wa.me/919945485104?text=${waMessage}`} target="_blank" rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium glow-gold hover:opacity-90">
               <MessageCircle className="w-4 h-4" /> Inquire on WhatsApp
             </a>

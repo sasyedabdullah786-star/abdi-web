@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { friendlyAdminError } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/_admin/admin/banners")({
-  head: () => ({ meta: [{ title: "Manage Banners — Azeez Gems" }] }),
+  head: () => ({ meta: [{ title: "Manage Banners — Abd'i Studio" }] }),
   component: BannersAdmin,
 });
 
@@ -176,7 +176,7 @@ function BannerRow({
         </label>
         <label className="block sm:col-span-1">
           <span className="text-xs uppercase tracking-wider text-muted-foreground">Link (optional)</span>
-          <input placeholder="/shop or https://…" value={link} onChange={(e) => setLink(e.target.value)} className="input mt-1" />
+          <input placeholder="/services or https://…" value={link} onChange={(e) => setLink(e.target.value)} className="input mt-1" />
         </label>
         <label className="block sm:col-span-1">
           <span className="text-xs uppercase tracking-wider text-muted-foreground">Show for (seconds)</span>

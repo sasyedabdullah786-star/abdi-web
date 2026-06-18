@@ -43,7 +43,7 @@ export function productFromRow(row: ProductRow): Product {
     id: row.id,
     slug: row.slug,
     name: row.name,
-    category: row.categories?.name ?? "Gemstone",
+    category: row.categories?.name ?? "Project",
     price: Number(row.price ?? 0),
     currency: row.currency ?? "USD",
     carat: Number(row.carat ?? 0),

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({ meta: [{ title: "Create Account — Azeez Gems BB015" }] }),
+  head: () => ({ meta: [{ title: "Create Account — Abd'i Studio" }] }),
   component: SignupPage,
 });
 
@@ -39,7 +39,7 @@ function SignupPage() {
   return (
     <div className="container-luxe py-24 max-w-md">
       <div className="text-center mb-10">
-        <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Join Azeez Gems</div>
+        <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Join Abd'i Studio</div>
         <h1 className="font-display text-4xl">Create Account</h1>
       </div>
       <form onSubmit={onSubmit} className="space-y-5">

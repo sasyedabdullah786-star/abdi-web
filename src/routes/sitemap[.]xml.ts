@@ -11,10 +11,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         const { data: products } = await supabaseAdmin.from("products").select("slug").order("updated_at", { ascending: false });
         const paths = [
           "/",
-          "/shop",
+          "/services",
           "/about",
           "/contact",
-          "/certification",
+          "/about",
           ...(products ?? []).map((p) => `/products/${p.slug}`),
         ];
         const xml = [
