@@ -3,7 +3,7 @@ import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Set New Password — Azeez Gems BB015" }] }),
+  head: () => ({ meta: [{ title: "Set New Password — Abd'i Studio" }] }),
   component: ResetPage,
 });
 

@@ -8,7 +8,7 @@ import { storageProxyUrl } from "@/lib/uploads";
 import { friendlyAdminError } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/_admin/admin/categories")({
-  head: () => ({ meta: [{ title: "Manage Categories — Azeez Gems" }] }),
+  head: () => ({ meta: [{ title: "Manage Categories — Abd'i Studio" }] }),
   component: CategoriesAdmin,
 });
 

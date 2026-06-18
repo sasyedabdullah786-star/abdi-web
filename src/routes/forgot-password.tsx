@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/forgot-password")({
-  head: () => ({ meta: [{ title: "Reset Password — Azeez Gems BB015" }] }),
+  head: () => ({ meta: [{ title: "Reset Password — Abd'i Studio" }] }),
   component: ForgotPage,
 });
 
