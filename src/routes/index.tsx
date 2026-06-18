@@ -1,183 +1,134 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import heroRuby from "@/assets/hero-ruby.jpg";
-import sapphire from "@/assets/sapphire.jpg";
-import { productFromRow, type ProductRow } from "@/lib/products";
-import { ProductCard } from "@/components/site/ProductCard";
-import { BannerCarousel } from "@/components/site/BannerCarousel";
-import { ShieldCheck, Globe, Award, Sparkles, Star } from "lucide-react";
-import { useSiteContent } from "@/lib/site-content";
+import { ArrowRight, Code2, ShoppingBag, Palette, Sparkles, Layers, Zap, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { WorkCard, type WorkItem } from "@/components/site/WorkCard";
+import { BannerCarousel } from "@/components/site/BannerCarousel";
+import { useSiteContent } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Azeez Gems BB015 — Premium Certified Ruby & Blue Sapphire" },
-      { name: "description", content: "Collector-grade Ruby, Blue Sapphire and rare precious gemstones. Certified, ethically sourced, shipped worldwide from JTC Bangkok." },
-      { property: "og:title", content: "Azeez Gems BB015 — Premium Certified Gemstones" },
-      { property: "og:description", content: "The King of Gems. Sourced. Certified. Delivered worldwide." },
-      { property: "og:image", content: heroRuby },
+      { title: "Abd'i — Web & Design Studio" },
+      { name: "description", content: "Custom web development, e-commerce, and brand design. Agency-scale digital craft, built by one founder." },
+      { property: "og:title", content: "Abd'i — Web & Design Studio" },
+      { property: "og:description", content: "Custom websites, e-commerce, and identity work by Syed Abdulla." },
     ],
     links: [{ rel: "canonical", href: "/" }],
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Store",
-        name: "Azeez Gems BB015",
-        description: "Premium certified gemstones",
-        address: { "@type": "PostalAddress", streetAddress: "JTC, Booth B1, Floor BB015", addressLocality: "Bangkok", addressCountry: "TH" },
-        telephone: "+66956622942",
-        email: "azeezgems1@gmail.com",
-      }),
-    }],
   }),
   component: Home,
 });
 
 function Home() {
   const content = useSiteContent();
-  const { data: featured = [] } = useQuery({
-    queryKey: ["home-featured-products"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("products").select("*, categories(name)").eq("featured", true).order("updated_at", { ascending: false }).limit(6);
-      if (error) throw error;
-      return ((data ?? []) as ProductRow[]).map(productFromRow);
-    },
-  });
-  const { data: categories = [] } = useQuery({
-    queryKey: ["home-categories"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("categories").select("id,name,slug,image_url").order("sort_order");
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
   const hero = content.hero ?? {};
   const stats = content.stats ?? [
-    { n: "20+", l: "Years of expertise" },
-    { n: "50+", l: "Countries shipped" },
-    { n: "100%", l: "Certified gemstones" },
-    { n: "24/7", l: "Worldwide support" },
+    { n: "50+", l: "Projects shipped" },
+    { n: "12+", l: "Countries served" },
+    { n: "100%", l: "Hand-coded" },
+    { n: "24h", l: "Avg. reply time" },
   ];
   const cta = content.cta_section ?? {};
-  const badges = content.trust_badges ?? [
-    { label: "GRS · GIA · AIGS" }, { label: "Ships Worldwide" }, { label: "Ethically Sourced" },
+
+  const { data: portfolio = [] } = useQuery({
+    queryKey: ["home-portfolio"],
+    queryFn: async () => {
+      const { data } = await supabase.from("products")
+        .select("id, slug, name, description, image_url, item_type, categories(name)")
+        .eq("featured", true).limit(6);
+      return (data ?? []).map((r: any): WorkItem => ({
+        id: r.id, slug: r.slug, name: r.name, category: r.categories?.name ?? null,
+        description: r.description, image: r.image_url,
+      }));
+    },
+  });
+
+  const services = content.services ?? [
+    { icon: "code", title: "Web Development", body: "React, Next, TanStack. Fast, accessible, type-safe codebases that scale." },
+    { icon: "shop", title: "E-commerce", body: "Shopify, Stripe, custom carts. Stores that convert and don't break on Black Friday." },
+    { icon: "palette", title: "Brand & Identity", body: "Logos, wordmarks, design systems. The visual language that makes you recognisable." },
+    { icon: "layers", title: "UI / UX Design", body: "Product flows, dashboards, mobile. Pixel-tight Figma to production." },
+    { icon: "zap", title: "Motion & Interaction", body: "Framer Motion, GSAP. Micro-interactions that make a site feel alive." },
+    { icon: "sparkles", title: "Strategy & Advisory", body: "Stack choices, growth audits, technical due diligence." },
   ];
-  const badgeIcons = [ShieldCheck, Globe, Award];
+  const iconMap: any = { code: Code2, shop: ShoppingBag, palette: Palette, layers: Layers, zap: Zap, sparkles: Sparkles };
 
   return (
     <>
-      {/* BANNERS */}
       <BannerCarousel />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-luxe" />
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[var(--ruby)]/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--gold)]/10 blur-3xl" />
-        <div className="container-luxe relative grid lg:grid-cols-2 gap-12 items-center py-20 lg:py-32">
-          <div>
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-accent/10 blur-3xl" />
+        <div className="container-luxe relative py-24 lg:py-36">
+          <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 text-xs uppercase tracking-[0.25em] text-primary mb-8">
-              <Sparkles className="w-3 h-3" /> {hero.eyebrow ?? "The King of Gems"}
+              <Sparkles className="w-3 h-3" /> {hero.eyebrow ?? "Independent · Bengaluru"}
             </div>
-            <h1 className="font-display text-5xl md:text-7xl leading-[1.05] tracking-tight">
-              {hero.title_line1 ?? "Rare gemstones,"}<br />
-              <span className="text-gradient-gold italic">{hero.title_line2 ?? "crafted by Earth."}</span><br />
-              <span className="text-gradient-ruby">{hero.title_line3 ?? "Certified by science."}</span>
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight">
+              {hero.title_line1 ?? "Websites that"}<br />
+              <span className="text-gradient-gold italic">{hero.title_line2 ?? "earn attention,"}</span><br />
+              <span className="text-foreground/80">{hero.title_line3 ?? "and keep it."}</span>
             </h1>
-            <p className="mt-8 text-lg text-muted-foreground max-w-xl leading-relaxed">
-              {hero.subtitle ?? "From the legendary mines of Mogok to the gem fields of Ceylon — Azeez Gems curates the world's finest Ruby, Blue Sapphire, and precious stones for collectors who refuse compromise."}
+            <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+              {hero.subtitle ?? "Abd'i is a one-craftsman studio building websites, stores, and brands for founders who refuse cookie-cutter. Every pixel hand-placed, every line of code hand-written."}
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/shop" className="inline-flex items-center px-8 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide hover:opacity-90 glow-gold transition">
-                {hero.cta_primary ?? "Shop the Collection"}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/services" className="inline-flex items-center gap-2 px-8 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide hover:opacity-90 glow-gold transition">
+                {hero.cta_primary ?? "See Services"} <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/certification" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">
-                {hero.cta_secondary ?? "View Certificates"}
+              <Link to="/portfolio" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">
+                {hero.cta_secondary ?? "View Portfolio"}
               </Link>
-            </div>
-            <div className="mt-12 flex flex-wrap gap-8 text-sm text-muted-foreground">
-              {badges.map((b: any, i: number) => {
-                const Icon = badgeIcons[i] ?? ShieldCheck;
-                return <div key={b.label} className="flex items-center gap-2"><Icon className="w-4 h-4 text-primary" />{b.label}</div>;
-              })}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-[var(--ruby)]/20 blur-[120px] rounded-full" />
-            <img src={heroRuby} alt="Burmese pigeon-blood ruby" width={1920} height={1080} className="relative w-full h-auto float rounded-lg" />
-            <div className="absolute -bottom-6 -left-6 bg-card/90 backdrop-blur border border-border/60 rounded-lg px-5 py-4 glow-card">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Featured Stone</div>
-              <div className="font-display text-lg mt-1">{hero.featured_caption ?? "3.12 ct Burmese Ruby"}</div>
-              <div className="text-xs text-primary mt-0.5">{hero.featured_sub ?? "Unheated · GRS Certified"}</div>
             </div>
           </div>
         </div>
       </section>
 
-
-      {/* CATEGORIES */}
+      {/* SERVICES */}
       <section className="container-luxe py-24">
-        <div className="flex items-end justify-between mb-12">
+        <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Categories</div>
-            <h2 className="font-display text-4xl md:text-5xl">Explore the Vault</h2>
+            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Capabilities</div>
+            <h2 className="font-display text-4xl md:text-5xl">What we craft</h2>
           </div>
-          <Link to="/shop" className="hidden md:inline text-sm text-muted-foreground hover:text-primary">View all →</Link>
+          <Link to="/services" className="text-sm text-muted-foreground hover:text-primary">All services →</Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {categories.map((cat) => {
-            const sampleImage = cat.image_url || featured.find((p) => p.category === cat.name)?.image || heroRuby;
+          {services.map((s: any, i: number) => {
+            const Icon = iconMap[s.icon] ?? Sparkles;
             return (
-              <Link key={cat.id} to="/shop" search={{ category: cat.slug }} className="group relative aspect-[4/3] rounded-lg overflow-hidden border border-border/60">
-                <img src={sampleImage} alt={cat.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6">
-                  <h3 className="font-display text-2xl group-hover:text-primary transition">{cat.name}</h3>
-                  <div className="text-xs text-muted-foreground mt-1">Explore →</div>
+              <div key={i} className="group rounded-2xl border border-border/50 bg-card/40 p-7 hover:border-primary/50 transition">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary grid place-items-center mb-5 group-hover:scale-110 transition">
+                  <Icon className="w-5 h-5" />
                 </div>
-              </Link>
+                <h3 className="font-display text-xl">{s.title}</h3>
+                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{s.body}</p>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* RUBY × SAPPHIRE FEATURE */}
-      <section className="container-luxe py-24 grid md:grid-cols-2 gap-6">
-        <FeatureBlock
-          eyebrow="Featured · Ruby"
-          title="The Pigeon-Blood Standard"
-          body="Unheated Burmese rubies from the storied Mogok valley — the highest grade of red known to gemology."
-          image={heroRuby}
-          tone="ruby"
-          href="/shop"
-        />
-        <FeatureBlock
-          eyebrow="Featured · Blue Sapphire"
-          title="Royal Blue, Velvet Soul"
-          body="Ceylon and Madagascar sapphires with the deep, electric blue saturation that defines the species."
-          image={sapphire}
-          tone="sapphire"
-          href="/shop"
-        />
-      </section>
-
-      {/* FEATURED PRODUCTS */}
-      <section className="container-luxe py-24">
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Latest Acquisitions</div>
-            <h2 className="font-display text-4xl md:text-5xl">Featured Gemstones</h2>
+      {/* PORTFOLIO */}
+      {portfolio.length > 0 && (
+        <section className="container-luxe py-24">
+          <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
+            <div>
+              <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Selected work</div>
+              <h2 className="font-display text-4xl md:text-5xl">Recent builds</h2>
+            </div>
+            <Link to="/portfolio" className="text-sm text-muted-foreground hover:text-primary">All work →</Link>
           </div>
-          <Link to="/shop" className="hidden md:inline text-sm text-muted-foreground hover:text-primary">View all →</Link>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
-        </div>
-      </section>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {portfolio.map((it) => <WorkCard key={it.id} item={it} kind="portfolio" />)}
+          </div>
+        </section>
+      )}
 
-      {/* TRUST */}
+      {/* STATS */}
       <section className="relative py-24 border-y border-border/40 bg-card/30">
         <div className="container-luxe grid md:grid-cols-4 gap-8 text-center">
           {stats.map((s: any) => (
@@ -192,16 +143,16 @@ function Home() {
       {/* TESTIMONIALS */}
       <section className="container-luxe py-24">
         <div className="text-center mb-14">
-          <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Testimonials</div>
-          <h2 className="font-display text-4xl md:text-5xl">Words from Collectors</h2>
+          <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Kind words</div>
+          <h2 className="font-display text-4xl md:text-5xl">From the founders we've built for</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          {[
-            { q: "The unheated ruby from Azeez is the finest stone in my collection. The colour saturation is otherworldly.", a: "Dr. Henrik Vogel", l: "Zurich" },
-            { q: "A genuinely trusted partner for sapphires. Always certified, always delivered with care to my atelier.", a: "Aurélie Marchand", l: "Paris" },
-            { q: "Discreet, professional, and deeply knowledgeable. Azeez Gems is my first call for serious acquisitions.", a: "Rajiv Kapoor", l: "Mumbai" },
-          ].map((t) => (
-            <div key={t.a} className="rounded-lg border border-border/60 bg-card/60 p-8">
+          {(content.testimonials ?? [
+            { q: "Abd'i shipped our entire storefront in three weeks. The codebase is the cleanest I've ever inherited.", a: "Aman Khurana", l: "Founder, Lumière" },
+            { q: "Felt like working with a full agency — but with one person who actually cared about the details.", a: "Rhea Iyer", l: "CEO, Maker.io" },
+            { q: "Design, motion, and engineering in one head. Rare combination, delivered on time.", a: "Daniel Park", l: "CTO, Northkit" },
+          ]).map((t: any) => (
+            <div key={t.a} className="rounded-2xl border border-border/60 bg-card/60 p-8">
               <div className="flex gap-1 text-primary mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</div>
               <p className="text-foreground/90 leading-relaxed italic font-display text-lg">"{t.q}"</p>
               <div className="mt-6 text-sm">
@@ -216,37 +167,24 @@ function Home() {
       {/* CTA */}
       <section className="container-luxe pb-24">
         <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-card to-background p-12 md:p-20 text-center">
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[var(--gold)]/10 blur-3xl rounded-full" />
+          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-primary/10 blur-3xl rounded-full" />
           <div className="relative">
-            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-4">{cta.eyebrow ?? "Bespoke Sourcing"}</div>
+            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-4">{cta.eyebrow ?? "Start a project"}</div>
             <h2 className="font-display text-4xl md:text-6xl max-w-3xl mx-auto leading-tight">
-              {cta.title ?? "Looking for a specific stone?"} <span className="text-gradient-gold italic">{cta.title_accent ?? "Let us find it."}</span>
+              {cta.title ?? "Have something in mind?"} <span className="text-gradient-gold italic">{cta.title_accent ?? "Let's build it."}</span>
             </h2>
             <p className="mt-6 text-muted-foreground max-w-xl mx-auto">
-              {cta.body ?? "Our director Syed Maseer Ahmed personally sources rare, certified gemstones for collectors and jewellers across the globe."}
+              {cta.body ?? "Tell us about your idea, your deadline, and your dream stack. We'll send back a plan within 24 hours."}
             </p>
             <div className="mt-10 flex flex-wrap gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center px-8 h-12 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 glow-gold">{cta.primary ?? "Start an Inquiry"}</Link>
-              <a href="https://wa.me/66956622942" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">{cta.secondary ?? "WhatsApp Us"}</a>
+              <Link to="/contact" className="inline-flex items-center gap-2 px-8 h-12 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 glow-gold">
+                {cta.primary ?? "Start a Project"} <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a href="https://wa.me/919945485104" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">{cta.secondary ?? "WhatsApp Us"}</a>
             </div>
           </div>
         </div>
       </section>
     </>
-  );
-}
-
-function FeatureBlock({ eyebrow, title, body, image, tone, href }: { eyebrow: string; title: string; body: string; image: string; tone: "ruby" | "sapphire"; href: string }) {
-  return (
-    <Link to={href} className="group relative aspect-[5/6] md:aspect-[4/5] rounded-2xl overflow-hidden border border-border/60">
-      <img src={image} alt={title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
-      <div className={`absolute inset-0 ${tone === "ruby" ? "bg-gradient-to-t from-background via-background/70 to-transparent" : "bg-gradient-to-t from-background via-background/70 to-transparent"}`} />
-      <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-        <div className="text-xs uppercase tracking-[0.25em] text-primary mb-3">{eyebrow}</div>
-        <h3 className="font-display text-3xl md:text-5xl leading-tight">{title}</h3>
-        <p className="mt-4 text-muted-foreground max-w-sm">{body}</p>
-        <div className="mt-6 text-sm text-primary group-hover:translate-x-1 transition-transform inline-block">Explore →</div>
-      </div>
-    </Link>
   );
 }
