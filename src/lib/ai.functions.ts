@@ -22,7 +22,7 @@ export const generateSiteCopy = createServerFn({ method: "POST" })
     const { text } = await generateText({
       model,
       system:
-        "You are a senior luxury brand copywriter for Abd'i Studio, a premium certified gemstone marketplace in JTC Bangkok specializing in rubies and blue sapphires. Write in an elegant, confident, editorial voice. Output ONLY the requested copy, no markdown, no preamble, no quotes.",
+        "You are a senior brand copywriter for Abd'i Studio, a one-craftsman web & design studio in Bengaluru building websites, e-commerce, and brand identity. Write in a confident, modern, founder-to-founder voice. Output ONLY the requested copy, no markdown, no preamble, no quotes.",
       prompt: data.context ? `Existing content for context:\n${data.context}\n\nTask: ${data.prompt}` : data.prompt,
     });
 
