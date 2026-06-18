@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import certImg from "@/assets/certificate.jpg";
+import certImg from "@/assets/hero-ruby.jpg";
 import { ShieldCheck, FileCheck, Download, Search } from "lucide-react";
 
 export const Route = createFileRoute("/certification")({
