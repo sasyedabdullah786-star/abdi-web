@@ -46,9 +46,10 @@ export function WorkCard({ item, kind }: { item: WorkItem; kind: "service" | "po
               {showPrice && <div className="mono-label text-primary mt-2">{showPrice}</div>}
 
             </div>
-            <span className="shrink-0 w-9 h-9 rounded-full border border-border grid place-items-center group-hover:border-primary group-hover:text-primary transition">
+            <span className="shrink-0 w-9 h-9 edge-cut border border-border grid place-items-center group-hover:border-primary group-hover:text-primary transition">
               <ArrowUpRight className="w-4 h-4" />
             </span>
+
           </div>
         </div>
       </div>
