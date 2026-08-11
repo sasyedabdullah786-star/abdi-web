@@ -94,22 +94,24 @@ function Home() {
       <section className="container-luxe py-24">
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Capabilities</div>
-            <h2 className="font-display text-4xl md:text-5xl">What we craft</h2>
+            <div className="mono-label text-primary mb-3">// Capabilities</div>
+            <h2 className="font-display font-bold uppercase text-4xl md:text-5xl">What we craft</h2>
           </div>
-          <Link to="/services" className="text-sm text-muted-foreground hover:text-primary">All services →</Link>
+          <Link to="/services" className="mono-label text-muted-foreground hover:text-primary">All services →</Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s: any, i: number) => {
             const Icon = iconMap[s.icon] ?? Sparkles;
             return (
-              <div key={i} className="group rounded-2xl border border-border/50 bg-card/40 p-7 hover:border-primary/50 transition">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary grid place-items-center mb-5 group-hover:scale-110 transition">
+              <div key={i} className="group relative edge-cut border border-border/60 bg-card/50 p-7 hover:border-primary/60 transition overflow-hidden">
+                <span className="absolute inset-0 circuit-grid opacity-0 group-hover:opacity-100 transition" />
+                <div className="relative w-12 h-12 edge-cut border border-primary/30 bg-primary/10 text-primary grid place-items-center mb-5 group-hover:border-primary transition">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-display text-xl">{s.title}</h3>
-                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{s.body}</p>
+                <h3 className="relative font-display font-semibold uppercase tracking-wide text-lg">{s.title}</h3>
+                <p className="relative text-sm text-muted-foreground mt-2 leading-relaxed">{s.body}</p>
               </div>
+
             );
           })}
         </div>
