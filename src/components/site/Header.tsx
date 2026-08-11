@@ -25,14 +25,16 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/40 backdrop-blur-xl bg-background/80">
       <div className="container-luxe flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[var(--gold-soft)] to-[var(--gold)] grid place-items-center text-primary-foreground font-display text-lg glow-gold">
-            A
+          <div className="relative w-11 h-11 edge-cut border border-primary/40 bg-card overflow-hidden">
+            <img src={logoAsset.url} alt={`${brandName} logo`} className="w-full h-full object-cover" width={44} height={44} />
+            <span className="absolute inset-0 scanlines opacity-60" />
           </div>
           <div className="leading-tight">
-            <div className="font-display text-xl text-gradient-gold tracking-wide">{brandName}</div>
-            <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{tagline}</div>
+            <div className="font-display text-xl font-bold tracking-[0.12em] uppercase text-gradient-gold">{brandName}</div>
+            <div className="mono-label text-muted-foreground">{tagline}</div>
           </div>
         </Link>
+
 
         <nav className="hidden lg:flex items-center gap-7">
           {nav.map((n) => (
