@@ -46,7 +46,7 @@ export function Footer() {
       </div>
 
 
-      <div className="container-luxe pb-10 grid md:grid-cols-3 gap-6 text-sm text-muted-foreground">
+      <div className="container-luxe relative pb-10 grid md:grid-cols-3 gap-6 text-sm text-muted-foreground">
         <div className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" /><span>{meta.address ?? "Bengaluru, India"}</span></div>
         <div className="flex gap-2"><Phone className="w-4 h-4 mt-0.5 text-primary shrink-0" /><span>{meta.whatsapp ?? "+91 99454 85104"}</span></div>
         <div className="flex gap-2"><Mail className="w-4 h-4 mt-0.5 text-primary shrink-0" /><span>{meta.email ?? "hello@abdi.studio"}</span></div>
