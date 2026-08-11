@@ -3,6 +3,8 @@ import { Menu, User, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
+import logoAsset from "@/assets/abdi-logo.png.asset.json";
+
 
 const nav = [
   { to: "/", label: "Home" },
