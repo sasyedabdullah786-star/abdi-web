@@ -35,16 +35,17 @@ export function WorkGrid({ kind, title, eyebrow, intro }: { kind: Kind; title: s
   return (
     <div className="container-luxe py-20">
       <div className="max-w-2xl mb-12">
-        <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">{eyebrow}</div>
-        <h1 className="font-display text-5xl md:text-6xl leading-[1.05]">{title}</h1>
+        <div className="mono-label text-primary mb-3">// {eyebrow}</div>
+        <h1 className="font-display font-bold uppercase text-5xl md:text-6xl leading-[1.05]">{title}</h1>
         {intro && <p className="mt-5 text-muted-foreground text-lg leading-relaxed">{intro}</p>}
       </div>
       {isLoading ? (
-        <div className="text-muted-foreground">Loading…</div>
+        <div className="mono-label text-muted-foreground">Loading…</div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border/60 p-16 text-center text-muted-foreground">
+        <div className="edge-cut border border-dashed border-border/60 p-16 text-center text-muted-foreground">
           Nothing here yet — add {kind === "service" ? "services" : kind === "portfolio" ? "portfolio pieces" : "projects"} from the admin panel.
         </div>
+
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((it) => <WorkCard key={it.id} item={it} kind={kind} />)}

@@ -34,55 +34,60 @@
   --color-ruby: var(--ruby);
   --color-ruby-glow: var(--ruby-glow);
   --color-sapphire: var(--sapphire);
-  --font-display: "Cormorant Garamond", serif;
+  --color-circuit: var(--circuit);
+  --font-display: "Chakra Petch", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.25rem;
 
-  /* Deep luxury onyx + gold + ruby */
-  --background: oklch(0.13 0.012 30);
-  --foreground: oklch(0.96 0.015 80);
+  /* Carbon + crimson circuitry (logo-derived) */
+  --background: oklch(0.11 0.008 260);
+  --foreground: oklch(0.95 0.005 250);
 
-  --card: oklch(0.17 0.015 30);
-  --card-foreground: oklch(0.96 0.015 80);
+  --card: oklch(0.155 0.011 260);
+  --card-foreground: oklch(0.95 0.005 250);
 
-  --popover: oklch(0.15 0.012 30);
-  --popover-foreground: oklch(0.96 0.015 80);
+  --popover: oklch(0.14 0.01 260);
+  --popover-foreground: oklch(0.95 0.005 250);
 
-  --primary: oklch(0.78 0.14 78);        /* gold */
-  --primary-foreground: oklch(0.15 0.012 30);
+  --primary: oklch(0.6 0.23 25);         /* crimson */
+  --primary-foreground: oklch(0.98 0.01 60);
 
-  --secondary: oklch(0.22 0.018 30);
-  --secondary-foreground: oklch(0.96 0.015 80);
+  --secondary: oklch(0.21 0.014 260);
+  --secondary-foreground: oklch(0.95 0.005 250);
 
-  --muted: oklch(0.2 0.012 30);
-  --muted-foreground: oklch(0.72 0.02 60);
+  --muted: oklch(0.19 0.01 260);
+  --muted-foreground: oklch(0.7 0.012 250);
 
-  --accent: oklch(0.55 0.22 25);         /* ruby */
-  --accent-foreground: oklch(0.98 0.01 80);
+  --accent: oklch(0.72 0.12 200);        /* circuit cyan */
+  --accent-foreground: oklch(0.12 0.01 260);
 
-  --destructive: oklch(0.55 0.22 25);
+  --destructive: oklch(0.6 0.23 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.28 0.02 60 / 0.5);
-  --input: oklch(0.25 0.02 60);
-  --ring: oklch(0.78 0.14 78);
+  --border: oklch(0.32 0.02 260 / 0.55);
+  --input: oklch(0.24 0.015 260);
+  --ring: oklch(0.6 0.23 25);
 
-  --gold: oklch(0.78 0.14 78);
-  --gold-soft: oklch(0.86 0.09 85);
-  --ruby: oklch(0.55 0.22 25);
-  --ruby-glow: oklch(0.62 0.26 22);
-  --sapphire: oklch(0.42 0.18 265);
+  /* legacy token names retargeted to the new palette */
+  --gold: oklch(0.62 0.24 25);
+  --gold-soft: oklch(0.74 0.18 40);
+  --ruby: oklch(0.5 0.22 22);
+  --ruby-glow: oklch(0.66 0.26 25);
+  --sapphire: oklch(0.72 0.12 200);
+  --circuit: oklch(0.72 0.12 200);
 
-  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.09 85), oklch(0.65 0.14 70));
-  --gradient-ruby: linear-gradient(135deg, oklch(0.62 0.26 22), oklch(0.35 0.18 22));
-  --gradient-luxe: linear-gradient(180deg, oklch(0.13 0.012 30) 0%, oklch(0.09 0.01 30) 100%);
-  --shadow-gold: 0 10px 40px -10px oklch(0.78 0.14 78 / 0.35);
-  --shadow-ruby: 0 20px 60px -20px oklch(0.55 0.22 25 / 0.6);
-  --shadow-card: 0 20px 50px -20px oklch(0 0 0 / 0.6);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.16 45), oklch(0.55 0.24 25));
+  --gradient-ruby: linear-gradient(135deg, oklch(0.66 0.26 25), oklch(0.3 0.16 22));
+  --gradient-luxe: linear-gradient(180deg, oklch(0.12 0.009 260) 0%, oklch(0.08 0.006 260) 100%);
+  --shadow-gold: 0 10px 40px -12px oklch(0.62 0.24 25 / 0.5);
+  --shadow-ruby: 0 20px 60px -20px oklch(0.5 0.22 22 / 0.6);
+  --shadow-card: 0 24px 60px -28px oklch(0 0 0 / 0.8);
 }
+
 
 @layer base {
   * { border-color: var(--color-border); }
@@ -96,9 +101,11 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
-  ::selection { background: var(--gold); color: var(--background); }
+  ::selection { background: var(--gold); color: var(--foreground); }
+
 }
 
 @utility container-luxe {
@@ -260,4 +267,63 @@ a:active, button:active { transform: translateY(1px); }
     animation: none !important;
   }
   .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Circuit / signal system (logo-derived) ---------- */
+
+@utility circuit-grid {
+  background-image:
+    linear-gradient(to right, oklch(0.72 0.12 200 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.72 0.12 200 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 75%);
+}
+
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    oklch(1 0 0 / 0.03) 0px,
+    oklch(1 0 0 / 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+@utility edge-cut {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+@keyframes glitch-shift {
+  0%, 92%, 100% { transform: none; opacity: 0; }
+  93% { transform: translate(-2px, 1px); opacity: 0.75; }
+  95% { transform: translate(2px, -1px); opacity: 0.6; }
+  97% { transform: translate(-1px, -2px); opacity: 0.5; }
+}
+.glitch { position: relative; display: inline-block; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before { color: var(--ruby-glow); animation: glitch-shift 5s infinite steps(1); }
+.glitch::after { color: var(--circuit); animation: glitch-shift 5s infinite steps(1) 0.06s; }
+
+@keyframes pulse-eye {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.pulse-eye { animation: pulse-eye 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after, .pulse-eye { animation: none !important; }
 }

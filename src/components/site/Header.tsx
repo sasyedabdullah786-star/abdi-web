@@ -3,6 +3,8 @@ import { Menu, User, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
+import logoAsset from "@/assets/abdi-logo.png.asset.json";
+
 
 const nav = [
   { to: "/", label: "Home" },
@@ -25,38 +27,41 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/40 backdrop-blur-xl bg-background/80">
       <div className="container-luxe flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[var(--gold-soft)] to-[var(--gold)] grid place-items-center text-primary-foreground font-display text-lg glow-gold">
-            A
+          <div className="relative w-11 h-11 edge-cut border border-primary/40 bg-card overflow-hidden">
+            <img src={logoAsset.url} alt={`${brandName} logo`} className="w-full h-full object-cover" width={44} height={44} />
+            <span className="absolute inset-0 scanlines opacity-60" />
           </div>
           <div className="leading-tight">
-            <div className="font-display text-xl text-gradient-gold tracking-wide">{brandName}</div>
-            <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{tagline}</div>
+            <div className="font-display text-xl font-bold tracking-[0.12em] uppercase text-gradient-gold">{brandName}</div>
+            <div className="mono-label text-muted-foreground">{tagline}</div>
           </div>
         </Link>
+
 
         <nav className="hidden lg:flex items-center gap-7">
           {nav.map((n) => (
             <Link key={n.to} to={n.to}
-              className="text-sm tracking-wide text-foreground/80 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
+              className="mono-label text-foreground/75 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
               activeProps={{ className: "text-primary" }} activeOptions={{ exact: n.to === "/" }}>
               {n.label}
             </Link>
           ))}
-          {isStaff && <Link to="/admin" className="text-sm text-primary">Admin</Link>}
+          {isStaff && <Link to="/admin" className="mono-label text-primary">Admin</Link>}
         </nav>
 
         <div className="flex items-center gap-2">
           {user ? (
-            <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 rounded-full border border-border hover:border-primary text-sm">Sign Out</button>
+            <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 edge-cut border border-border hover:border-primary mono-label">Sign Out</button>
           ) : (
-            <Link to="/login" className="hidden md:inline-flex items-center gap-2 px-4 h-10 rounded-full border border-border hover:border-primary text-sm">
+            <Link to="/login" className="hidden md:inline-flex items-center gap-2 px-4 h-10 edge-cut border border-border hover:border-primary mono-label">
               <User className="w-4 h-4" /> Sign In
             </Link>
           )}
           <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer"
-            className="hidden md:inline-flex items-center px-5 h-10 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium text-sm tracking-wide hover:opacity-90 transition glow-gold">
+            className="hidden md:inline-flex items-center px-5 h-10 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground mono-label hover:opacity-90 transition glow-gold">
             Start a Project
           </a>
+
           <button className="lg:hidden w-10 h-10 grid place-items-center" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X /> : <Menu />}
           </button>
