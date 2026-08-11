@@ -19,6 +19,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "@/lib/auth";
 import { useChatNotifications } from "@/lib/chat";
 import { useSiteContentValue } from "@/lib/site-content";
+import { Preloader } from "@/components/site/Preloader";
+import { PageTransition, ScrollReveal } from "@/components/site/Reveal";
 
 
 function NotFoundComponent() {
@@ -75,6 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" },
@@ -106,9 +109,13 @@ function RootComponent() {
         <LocaleProvider>
           <CartProvider>
             <div className="min-h-screen flex flex-col">
+              <Preloader />
+              <ScrollReveal />
               <Header />
               <main className="flex-1">
-                <Outlet />
+                <PageTransition>
+                  <Outlet />
+                </PageTransition>
               </main>
               <Footer />
               <ChatWidget />
