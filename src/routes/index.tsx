@@ -58,34 +58,37 @@ function Home() {
       <BannerCarousel />
 
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden border-b border-border/40">
         <div className="absolute inset-0 bg-luxe" />
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute inset-0 circuit-grid" />
+        <div className="absolute inset-0 scanlines opacity-40" />
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/12 blur-3xl pulse-eye" />
         <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-accent/10 blur-3xl" />
         <div className="container-luxe relative py-24 lg:py-36">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 text-xs uppercase tracking-[0.25em] text-primary mb-8">
-              <Sparkles className="w-3 h-3" /> {hero.eyebrow ?? "Independent · Bengaluru"}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 edge-cut border border-primary/40 bg-card/60 mono-label text-primary mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary pulse-eye" /> {hero.eyebrow ?? "Independent · Bengaluru"}
             </div>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight">
+            <h1 className="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight uppercase">
               {hero.title_line1 ?? "Websites that"}<br />
-              <span className="text-gradient-gold italic">{hero.title_line2 ?? "earn attention,"}</span><br />
-              <span className="text-foreground/80">{hero.title_line3 ?? "and keep it."}</span>
+              <span className="glitch text-gradient-gold" data-text={hero.title_line2 ?? "earn attention,"}>{hero.title_line2 ?? "earn attention,"}</span><br />
+              <span className="text-foreground/70">{hero.title_line3 ?? "and keep it."}</span>
             </h1>
             <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
               {hero.subtitle ?? "Abd'i is a one-craftsman studio building websites, stores, and brands for founders who refuse cookie-cutter. Every pixel hand-placed, every line of code hand-written."}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/services" className="inline-flex items-center gap-2 px-8 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide hover:opacity-90 glow-gold transition">
+              <Link to="/services" className="inline-flex items-center gap-2 px-8 h-12 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide uppercase text-sm hover:opacity-90 glow-gold transition">
                 {hero.cta_primary ?? "See Services"} <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/portfolio" className="inline-flex items-center px-8 h-12 rounded-full border border-border hover:border-primary hover:text-primary transition">
+              <Link to="/portfolio" className="inline-flex items-center px-8 h-12 edge-cut border border-border hover:border-primary hover:text-primary transition uppercase text-sm tracking-wide">
                 {hero.cta_secondary ?? "View Portfolio"}
               </Link>
             </div>
           </div>
         </div>
       </section>
+
 
       {/* SERVICES */}
       <section className="container-luxe py-24">
