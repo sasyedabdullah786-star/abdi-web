@@ -41,26 +41,27 @@ export function Header() {
         <nav className="hidden lg:flex items-center gap-7">
           {nav.map((n) => (
             <Link key={n.to} to={n.to}
-              className="text-sm tracking-wide text-foreground/80 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
+              className="mono-label text-foreground/75 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
               activeProps={{ className: "text-primary" }} activeOptions={{ exact: n.to === "/" }}>
               {n.label}
             </Link>
           ))}
-          {isStaff && <Link to="/admin" className="text-sm text-primary">Admin</Link>}
+          {isStaff && <Link to="/admin" className="mono-label text-primary">Admin</Link>}
         </nav>
 
         <div className="flex items-center gap-2">
           {user ? (
-            <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 rounded-full border border-border hover:border-primary text-sm">Sign Out</button>
+            <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 edge-cut border border-border hover:border-primary mono-label">Sign Out</button>
           ) : (
-            <Link to="/login" className="hidden md:inline-flex items-center gap-2 px-4 h-10 rounded-full border border-border hover:border-primary text-sm">
+            <Link to="/login" className="hidden md:inline-flex items-center gap-2 px-4 h-10 edge-cut border border-border hover:border-primary mono-label">
               <User className="w-4 h-4" /> Sign In
             </Link>
           )}
           <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer"
-            className="hidden md:inline-flex items-center px-5 h-10 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium text-sm tracking-wide hover:opacity-90 transition glow-gold">
+            className="hidden md:inline-flex items-center px-5 h-10 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground mono-label hover:opacity-90 transition glow-gold">
             Start a Project
           </a>
+
           <button className="lg:hidden w-10 h-10 grid place-items-center" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X /> : <Menu />}
           </button>
