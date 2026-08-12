@@ -17,7 +17,7 @@ export type WorkItem = {
 export function WorkCard({ item, kind }: { item: WorkItem; kind: "service" | "portfolio" | "project" }) {
   const showPrice = kind === "service" && item.price ? `From ${item.currency ?? "₹"}${item.price.toLocaleString()}` : null;
   return (
-    <Link to="/products/$slug" params={{ slug: item.slug }} className="group block">
+    <Link to="/products/$slug" params={{ slug: item.slug }} className="group lift-hover block">
       <div className="relative aspect-[4/3] overflow-hidden edge-cut bg-card border border-border/60 group-hover:border-primary/60 transition">
         {item.image ? (
           <img src={item.image} alt={item.name} loading="lazy"

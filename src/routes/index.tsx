@@ -73,8 +73,8 @@ function Home() {
         <div className="absolute inset-0 sweep-light" />
         <div className="absolute inset-0 circuit-grid" />
         <div className="absolute inset-0 scanlines opacity-40" />
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/12 blur-3xl pulse-eye" />
-        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/12 blur-3xl drift-glow" />
+        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-accent/10 blur-3xl drift-glow" style={{ animationDelay: "-7s" }} />
         <div className="container-luxe relative py-24 lg:py-36">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 edge-cut border border-primary/40 bg-card/60 mono-label text-primary mb-8">
@@ -114,7 +114,7 @@ function Home() {
           {services.map((s: any, i: number) => {
             const Icon = iconMap[s.icon] ?? Sparkles;
             return (
-              <div key={i} className="group relative edge-cut border border-border/60 bg-card/50 p-7 hover:border-primary/60 transition overflow-hidden">
+              <div key={i} className="group lift-hover relative edge-cut border border-border/60 bg-card/50 p-7 hover:border-primary/60 transition overflow-hidden">
                 <span className="absolute inset-0 circuit-grid opacity-0 group-hover:opacity-100 transition" />
                 <div className="relative w-12 h-12 edge-cut border border-primary/30 bg-primary/10 text-primary grid place-items-center mb-5 group-hover:border-primary transition">
                   <Icon className="w-5 h-5" />
