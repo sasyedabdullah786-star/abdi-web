@@ -205,6 +205,52 @@
 }
 .reveal-on-scroll.is-revealed { opacity: 1; transform: none; }
 
+/* ---------- Ambient background motion ---------- */
+
+@keyframes ken-burns {
+  0% { transform: scale(1.08) translate3d(0, 0, 0); }
+  50% { transform: scale(1.18) translate3d(-1.5%, -1.5%, 0); }
+  100% { transform: scale(1.08) translate3d(0, 0, 0); }
+}
+.ken-burns { animation: ken-burns 28s ease-in-out infinite; will-change: transform; }
+
+@keyframes sweep-light {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.sweep-light { overflow: hidden; pointer-events: none; }
+.sweep-light::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    oklch(0.66 0.26 25 / 0.05) 35%,
+    oklch(0.8 0.18 40 / 0.16) 50%,
+    oklch(0.72 0.12 200 / 0.06) 65%,
+    transparent 100%
+  );
+  filter: blur(14px);
+  animation: sweep-light 9s ease-in-out infinite;
+}
+
+@keyframes drift-glow {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(4%, -5%, 0) scale(1.14); opacity: 0.9; }
+}
+.drift-glow { animation: drift-glow 14s ease-in-out infinite; }
+
+/* Hover motion for cards and tiles */
+.group\/lift, .lift-hover { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease, border-color 0.3s ease; }
+.lift-hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-ruby); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 26s linear infinite; }
+
 /* Interactive polish */
 a, button { transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
 a:active, button:active { transform: translateY(1px); }
@@ -263,7 +309,7 @@ a:active, button:active { transform: translateY(1px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .logo-reveal, .logo-sheen, .loader-bar, .preloader-scan, .animate-fade-in, .float, .shimmer {
+  .page-enter, .logo-reveal, .logo-sheen, .loader-bar, .preloader-scan, .animate-fade-in, .float, .shimmer, .ken-burns, .drift-glow, .marquee-track, .sweep-light::after {
     animation: none !important;
   }
   .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
