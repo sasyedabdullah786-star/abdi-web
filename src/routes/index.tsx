@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { WorkCard, type WorkItem } from "@/components/site/WorkCard";
 import { BannerCarousel } from "@/components/site/BannerCarousel";
 import { useSiteContent } from "@/lib/site-content";
+import heroBg from "@/assets/hero-bg.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
