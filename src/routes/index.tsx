@@ -60,7 +60,17 @@ function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/40">
-        <div className="absolute inset-0 bg-luxe" />
+        <img
+          src={heroBg.url}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1088}
+          className="absolute inset-0 w-full h-full object-cover ken-burns opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60" />
+        <div className="absolute inset-0 sweep-light" />
         <div className="absolute inset-0 circuit-grid" />
         <div className="absolute inset-0 scanlines opacity-40" />
         <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/12 blur-3xl pulse-eye" />
