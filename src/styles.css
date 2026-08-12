@@ -309,7 +309,7 @@ a:active, button:active { transform: translateY(1px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .logo-reveal, .logo-sheen, .loader-bar, .preloader-scan, .animate-fade-in, .float, .shimmer {
+  .page-enter, .logo-reveal, .logo-sheen, .loader-bar, .preloader-scan, .animate-fade-in, .float, .shimmer, .ken-burns, .drift-glow, .marquee-track, .sweep-light::after {
     animation: none !important;
   }
   .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
