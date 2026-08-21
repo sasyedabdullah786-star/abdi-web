@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Trash2, Pencil, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { CURRENCIES, type Currency } from "@/lib/locale";
-import { storageProxyUrl } from "@/lib/uploads";
+import { uploadPhotoOrVideo } from "@/lib/uploads";
 import { friendlyAdminError } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/_admin/admin/products")({
@@ -28,18 +28,8 @@ function emptyProduct(): P {
   return { slug: "", name: "", price: 0, currency: "USD", availability: "In Stock", featured: false, gallery: [], stock: 1 };
 }
 
-async function uploadFile(bucket: string, file: File): Promise<string> {
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (!sessionData.session) throw new Error("Please sign in again before uploading.");
-  const maxSize = file.type.startsWith("video/") ? 80 * 1024 * 1024 : 12 * 1024 * 1024;
-  if (file.size > maxSize) throw new Error(file.type.startsWith("video/") ? "Video must be under 80MB." : "Image/certificate must be under 12MB.");
-  if (!file.type.startsWith("image/") && !file.type.startsWith("video/") && file.type !== "application/pdf") throw new Error("Only images, videos, and PDF certificates are allowed.");
-  const ext = file.name.split(".").pop() || "bin";
-  const folder = file.type.startsWith("video/") ? "videos" : file.type === "application/pdf" ? "certificates" : "images";
-  const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true, contentType: file.type || "application/octet-stream" });
-  if (error) throw error;
-  return storageProxyUrl(bucket, path);
+async function uploadFile(folder: string, file: File): Promise<string> {
+  return uploadPhotoOrVideo(file, { folder });
 }
 
 function friendlyError(error: unknown, fallback: string) {

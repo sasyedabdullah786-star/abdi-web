@@ -51,7 +51,13 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           {user ? (
-            <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 edge-cut border border-border hover:border-primary mono-label">Sign Out</button>
+            <div className="flex items-center gap-2">
+              <Link to="/profile" className="hidden md:inline-flex items-center gap-2 px-4 h-10 edge-cut border border-primary/50 hover:border-primary bg-primary/10 text-primary mono-label transition">
+                <User className="w-4 h-4" />
+                <span>Profile</span>
+              </Link>
+              <button onClick={() => signOut()} className="hidden md:inline-flex items-center px-4 h-10 edge-cut border border-border hover:border-primary mono-label text-muted-foreground hover:text-foreground">Sign Out</button>
+            </div>
           ) : (
             <Link to="/login" className="hidden md:inline-flex items-center gap-2 px-4 h-10 edge-cut border border-border hover:border-primary mono-label">
               <User className="w-4 h-4" /> Sign In
@@ -75,7 +81,10 @@ export function Header() {
             ))}
             {isStaff && <Link to="/admin" onClick={() => setOpen(false)} className="py-2 text-primary">Admin</Link>}
             {user ? (
-              <button onClick={() => { signOut(); setOpen(false); }} className="py-2 text-left text-foreground/80">Sign Out</button>
+              <>
+                <Link to="/profile" onClick={() => setOpen(false)} className="py-2 text-primary flex items-center gap-2">Profile & Activity</Link>
+                <button onClick={() => { signOut(); setOpen(false); }} className="py-2 text-left text-muted-foreground">Sign Out</button>
+              </>
             ) : (
               <Link to="/login" onClick={() => setOpen(false)} className="py-2 text-foreground/80">Sign In</Link>
             )}

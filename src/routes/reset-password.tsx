@@ -1,39 +1,29 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ShieldCheck, Gem } from "lucide-react";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Set New Password — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Authentication — Abd'i Studio" }] }),
   component: ResetPage,
 });
 
 function ResetPage() {
-  const navigate = useNavigate();
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true); setError("");
-    const { error } = await supabase.auth.updateUser({ password });
-    setLoading(false);
-    if (error) setError(error.message);
-    else navigate({ to: "/" });
-  }
-
   return (
-    <div className="container-luxe py-24 max-w-md">
-      <div className="text-center mb-10">
-        <h1 className="font-display text-4xl">Set New Password</h1>
+    <div className="container-luxe py-24 max-w-md text-center">
+      <div className="edge-cut border border-border/80 bg-card p-8 shadow-xl">
+        <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary mx-auto mb-4">
+          <Gem className="w-6 h-6" />
+        </div>
+        <h1 className="font-display text-2xl font-bold mb-2">Google Authentication</h1>
+        <p className="text-sm text-muted-foreground mb-6">
+          Passwords are no longer used. Your profile is securely accessed via Google Sign-In.
+        </p>
+        <Link
+          to="/login"
+          className="inline-flex items-center justify-center w-full h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-semibold text-sm shadow-md glow-gold hover:opacity-90 transition"
+        >
+          <ShieldCheck className="w-4 h-4 mr-2" /> Go to Sign In
+        </Link>
       </div>
-      <form onSubmit={onSubmit} className="space-y-5">
-        <input type="password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password" className="w-full h-12 px-4 rounded-md bg-card border border-border focus:border-primary outline-none" />
-        {error && <div className="text-sm text-destructive">{error}</div>}
-        <button disabled={loading} className="w-full h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium hover:opacity-90 disabled:opacity-50">
-          {loading ? "Saving…" : "Update Password"}
-        </button>
-      </form>
     </div>
   );
 }
