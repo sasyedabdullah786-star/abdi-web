@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TITLE = "AI Masterclass 2.0 — Really Maktoob";
 const DESC =
   "Private access to the Really Maktoob AI Masterclass 2.0 live session: practical AI tools, automation, content creation and productivity.";
 const PASSWORD = "abdiai9393iruthfnnfosisiso";
 const STORAGE_KEY = "maktoob_ai_masterclass_unlocked";
+const VIDEO_ID = "mWdfpBg0tYk";
 const WHATSAPP = "https://wa.me/919945485104?text=Hi%2C%20I%20need%20help%20with%20AI%20Masterclass%202.0";
 
 export const Route = createFileRoute(
@@ -41,10 +42,15 @@ function MasterclassPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY) === "1") setUnlocked(true);
   }, []);
+
+  useEffect(() => {
+    if (!unlocked) inputRef.current?.focus();
+  }, [unlocked]);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -53,156 +59,130 @@ function MasterclassPage() {
       setUnlocked(true);
       setError("");
     } else {
-      setError("Wrong password. Ask on WhatsApp for access.");
+      setError("Incorrect password. Tap Help to request access.");
     }
   }
 
   return (
-    <div className="wa-theme fixed inset-0 z-[70] flex flex-col overflow-hidden">
-      {/* Top bar */}
-      <header
-        className="flex items-center gap-3 px-4 py-3 shrink-0"
-        style={{ background: "var(--wa-panel)" }}
-      >
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-full text-lg"
-          style={{ background: "var(--wa-green)" }}
-        >
-          🤖
-        </div>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[15px] font-semibold leading-tight">
-            AI MASTERCLASS 2.0
-          </h1>
-          <p className="truncate text-[12px]" style={{ color: "var(--wa-muted)" }}>
-            Really Maktoob · online
-          </p>
-        </div>
-        <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full px-3 py-1.5 text-[12px] font-semibold text-black"
-          style={{ background: "var(--wa-green)" }}
-        >
-          Help
-        </a>
-      </header>
+    <div className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-[#050507] text-foreground">
+      {/* subtle circuit background */}
+      <div className="pointer-events-none fixed inset-0 circuit-grid opacity-40" />
+      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-primary/5 via-transparent to-accent/5" />
 
-      {/* Chat area */}
-      <main className="wa-wallpaper flex-1 overflow-y-auto px-3 py-4">
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-2.5">
-          <div className="mx-auto rounded-md px-3 py-1 text-[11px]" style={{ background: "var(--wa-bubble-in)", color: "var(--wa-muted)" }}>
-            Today
-          </div>
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-10">
+        {!unlocked ? (
+          <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <div className="overflow-hidden border border-border/60 bg-card/90 p-8 shadow-2xl backdrop-blur-sm edge-cut">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center bg-primary text-xl text-primary-foreground edge-cut">
+                  🤖
+                </div>
+                <div>
+                  <h1 className="font-display text-2xl font-bold uppercase leading-none tracking-wide">
+                    AI Masterclass 2.0
+                  </h1>
+                  <p className="mt-1 font-mono text-xs text-muted-foreground">
+                    REALLY MAKTOOB · PRIVATE ACCESS
+                  </p>
+                </div>
+              </div>
 
-          <Bubble>
-            <p className="font-semibold">AI MASTERCLASS 2.0 — REALLY MAKTOOB</p>
-            <p className="mt-1 text-[13px]" style={{ color: "var(--wa-muted)" }}>
-              Welcome! Here's what this course covers 👇
-            </p>
-          </Bubble>
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                Enter the password below to unlock the live session. If you don’t have one, tap Help on WhatsApp.
+              </p>
 
-          <Bubble>
-            <ul className="space-y-1.5 text-[14px]">
-              {POINTS.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </Bubble>
-
-          {!unlocked ? (
-            <Bubble out>
-              <p className="text-[14px] font-medium">🔒 This session is password protected.</p>
-              <form onSubmit={submit} className="mt-3 flex flex-col gap-2">
-                <input
-                  type="password"
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  placeholder="Enter password"
-                  aria-label="Session password"
-                  className="w-full rounded-full px-4 py-2.5 text-[14px] outline-none"
-                  style={{ background: "var(--wa-panel)", color: "var(--wa-text)" }}
-                />
+              <form onSubmit={submit} className="flex flex-col gap-4">
+                <div>
+                  <input
+                    ref={inputRef}
+                    type="password"
+                    value={value}
+                    onChange={(e) => setValue(e.currentTarget.value)}
+                    placeholder="Enter password"
+                    aria-label="Session password"
+                    className="w-full border border-border bg-background px-4 py-3 font-mono text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary edge-cut"
+                  />
+                  {error && (
+                    <p className="mt-2 text-xs text-destructive">{error}</p>
+                  )}
+                </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full px-4 py-2.5 text-[14px] font-semibold text-black"
-                  style={{ background: "var(--wa-green)" }}
+                  className="w-full bg-primary px-6 py-3 font-display text-sm font-semibold uppercase tracking-wide text-primary-foreground transition hover:bg-primary/90 edge-cut"
                 >
-                  Unlock class
+                  Unlock & Play
                 </button>
               </form>
-              {error && (
-                <p className="mt-2 text-[12px]" style={{ color: "#f4a3a3" }}>
-                  {error}
-                </p>
-              )}
-            </Bubble>
-          ) : (
-            <>
-              <Bubble>
-                <p className="mb-2 text-[14px] font-medium">🎥 Live class</p>
-                <div className="overflow-hidden rounded-lg" style={{ background: "#000" }}>
-                  <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
-                    <iframe
-                      className="absolute inset-0 h-full w-full"
-                      src="https://www.youtube.com/embed/mWdfpBg0tYk?rel=0&modestbranding=1"
-                      title="AI Masterclass 2.0 live session"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                    />
-                  </div>
+
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 border border-border bg-secondary/40 px-4 py-2.5 font-mono text-xs transition hover:bg-secondary edge-cut"
+              >
+                💬 Help on WhatsApp
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full animate-in fade-in zoom-in-95 duration-700">
+            <div className="mb-6 text-center">
+              <h1 className="font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+                AI Masterclass 2.0
+              </h1>
+              <p className="mt-2 font-mono text-sm text-muted-foreground">
+                REALLY MAKTOOB · LIVE SESSION
+              </p>
+            </div>
+
+            <div className="overflow-hidden border border-border bg-black shadow-2xl edge-cut">
+              <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`}
+                  title="AI Masterclass 2.0 live session"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <div className="border border-border/60 bg-card/60 p-6 backdrop-blur-sm edge-cut">
+                <h2 className="mb-4 font-display text-lg font-semibold uppercase tracking-wide">
+                  What you will learn
+                </h2>
+                <ul className="space-y-2.5 text-sm text-muted-foreground">
+                  {POINTS.map((p) => (
+                    <li key={p} className="flex gap-2">
+                      <span className="text-primary">▸</span>
+                      <span>{p.replace(/^\S+\s/, "")}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-between border border-border/60 bg-card/60 p-6 backdrop-blur-sm edge-cut">
+                <div>
+                  <h2 className="mb-2 font-display text-lg font-semibold uppercase tracking-wide">
+                    Need help?
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    Stuck or have questions during the session? Reach out on WhatsApp and we will assist you.
+                  </p>
                 </div>
-                <p className="mt-2 text-[12px]" style={{ color: "var(--wa-muted)" }}>
-                  Live + recorded access for your session.
-                </p>
-              </Bubble>
-              <Bubble out>
-                <p className="text-[14px]">✅ Access unlocked. Enjoy the masterclass!</p>
-              </Bubble>
-            </>
-          )}
-
-          <Bubble>
-            <p className="text-[14px]">Need help? Tap the button below to chat with us.</p>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-black"
-              style={{ background: "var(--wa-green)" }}
-            >
-              💬 Help session on WhatsApp
-            </a>
-            <p className="mt-2 text-[12px]" style={{ color: "var(--wa-muted)" }}>
-              +91 99454 85104
-            </p>
-          </Bubble>
-        </div>
-      </main>
-
-      <footer
-        className="shrink-0 px-4 py-3 text-center text-[11px]"
-        style={{ background: "var(--wa-panel)", color: "var(--wa-muted)" }}
-      >
-        Really Maktoob · AI Masterclass 2.0
-      </footer>
-    </div>
-  );
-}
-
-function Bubble({ children, out }: { children: React.ReactNode; out?: boolean }) {
-  return (
-    <div className={out ? "flex justify-end" : "flex justify-start"}>
-      <div
-        className="wa-bubble max-w-[88%] rounded-xl px-3.5 py-2.5 shadow-md"
-        style={{
-          background: out ? "var(--wa-bubble-out)" : "var(--wa-bubble-in)",
-          borderTopRightRadius: out ? 4 : undefined,
-          borderTopLeftRadius: out ? undefined : 4,
-        }}
-      >
-        {children}
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-primary px-5 py-3 font-display text-sm font-semibold uppercase tracking-wide text-primary-foreground transition hover:bg-primary/90 edge-cut"
+                >
+                  💬 Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
