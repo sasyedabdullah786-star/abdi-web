@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484RouteImport } from './routes/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
@@ -48,6 +49,12 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route =
+  Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484RouteImport.update({
+    id: '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484',
+    path: '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -157,6 +164,7 @@ const ApiPublicStorageSplatRoute = ApiPublicStorageSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484': typeof Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -182,6 +190,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484': typeof Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -209,6 +218,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_admin': typeof AdminRouteWithChildren
   '/about': typeof AboutRoute
+  '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484': typeof Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -287,6 +299,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_admin'
     | '/about'
+    | '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -314,6 +327,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AboutRoute: typeof AboutRoute
+  Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route: typeof Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
@@ -351,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484': {
+      id: '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
+      path: '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
+      fullPath: '/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484'
+      preLoaderRoute: typeof Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -529,6 +550,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AboutRoute: AboutRoute,
+  Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route:
+    Aimasterclass2yrururhrbfbfbfhfrururuu3674474848484Route,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
