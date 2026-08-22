@@ -373,3 +373,30 @@ a:active, button:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   .glitch::before, .glitch::after, .pulse-eye { animation: none !important; }
 }
+
+/* WhatsApp-style scoped theme (AI Masterclass page only) */
+.wa-theme {
+  --wa-bg: #0b141a;
+  --wa-panel: #111b21;
+  --wa-bubble-in: #202c33;
+  --wa-bubble-out: #005c4b;
+  --wa-green: #00a884;
+  --wa-text: #e9edef;
+  --wa-muted: #8696a0;
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--wa-bg);
+  color: var(--wa-text);
+}
+.wa-theme .wa-bubble { animation: wa-pop 0.32s ease-out both; }
+@keyframes wa-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.wa-wallpaper {
+  background-color: var(--wa-bg);
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-theme .wa-bubble { animation: none !important; }
+}
