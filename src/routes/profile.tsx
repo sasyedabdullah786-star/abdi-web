@@ -40,7 +40,8 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
-  const { user, userProfile, isSuperAdmin, isStaff, signOut, refreshProfile } = useAuth();
+  const { user: authUser, userProfile, isSuperAdmin, isStaff, signOut, refreshProfile } = useAuth();
+  const user = authUser!;
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState<"media" | "activity" | "settings">("media");
