@@ -4,9 +4,9 @@ import { Code2, Palette, Rocket, Heart } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Abd'i Studio" },
-      { name: "description", content: "Abd'i is a one-craftsman web & design studio led by Syed Abdulla, building agency-scale digital work for founders worldwide." },
-      { property: "og:title", content: "About Abd'i" },
+      { title: "About — ABDI X CODE Studio" },
+      { name: "description", content: "ABDI X CODE is a one-craftsman web & design studio led by Syed Abdulla, building agency-scale digital work for founders worldwide." },
+      { property: "og:title", content: "About ABDI X CODE" },
       { property: "og:description", content: "One craftsman, agency-scale work." },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -23,7 +23,7 @@ function About() {
           One craftsman. <span className="text-gradient-gold italic">Agency</span>-scale work.
         </h1>
         <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-          Abd'i is an independent web & design studio based in Bengaluru, working with founders, makers,
+          ABDI X CODE is an independent web & design studio based in Bengaluru, working with founders, makers,
           and small teams worldwide. We build websites, stores, brands, and the occasional weird thing —
           all by hand, all with intent.
         </p>
@@ -42,7 +42,7 @@ function About() {
             <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Founder & Lead</div>
             <h2 className="font-display text-4xl">Syed Abdulla</h2>
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              "I started Abd'i because the best digital work I've seen came from small, obsessive teams —
+              "I started ABDI X CODE because the best digital work I've seen came from small, obsessive teams —
               not from departments. My job is to give one founder the experience of working with that kind
               of team, without the overhead."
             </p>

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Gem } from "lucide-react";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Authentication — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Authentication — ABDI X CODE Studio" }] }),
   component: ResetPage,
 });
 

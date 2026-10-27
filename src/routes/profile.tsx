@@ -35,7 +35,7 @@ import {
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "User Profile & Media Vault — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "User Profile & Media Vault — ABDI X CODE Studio" }] }),
   component: ProfilePage,
 });
 

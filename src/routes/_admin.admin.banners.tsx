@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { friendlyAdminError } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/_admin/admin/banners")({
-  head: () => ({ meta: [{ title: "Manage Banners — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Manage Banners — ABDI X CODE Studio" }] }),
   component: BannersAdmin,
 });
 

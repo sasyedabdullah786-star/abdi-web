@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_admin/admin/orders")({
-  head: () => ({ meta: [{ title: "Orders — Abd'i Studio Admin" }] }),
+  head: () => ({ meta: [{ title: "Orders — ABDI X CODE Studio Admin" }] }),
   component: Orders,
 });
 

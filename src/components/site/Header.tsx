@@ -19,8 +19,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { user, isStaff, signOut } = useAuth();
   const meta = useSiteContentValue<any>("site_meta", {});
-  const brandName = meta?.brand_name || "Abd'i";
-  const tagline = meta?.tagline || "Web & Design Studio";
+  const brandName = meta?.brand_name || "ABDI X CODE";
+  const tagline = meta?.tagline || "Website Development Agency";
   const whatsapp = (meta?.whatsapp || "+919945485104").replace(/\D/g, "");
 
   return (

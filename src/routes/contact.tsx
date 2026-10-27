@@ -7,9 +7,9 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Abd'i Studio" },
-      { name: "description", content: "Start a project with Abd'i. WhatsApp +91 99454 85104 / hello@abdi.studio. Bengaluru, working worldwide." },
-      { property: "og:title", content: "Contact Abd'i" },
+      { title: "Contact — ABDI X CODE Studio" },
+      { name: "description", content: "Start a project with ABDI X CODE. WhatsApp +91 99454 85104 / hello@abdi.studio. Bengaluru, working worldwide." },
+      { property: "og:title", content: "Contact ABDI X CODE" },
       { property: "og:description", content: "WhatsApp, email, or the form — pick whichever's easiest." },
     ],
     links: [{ rel: "canonical", href: "/contact" }],

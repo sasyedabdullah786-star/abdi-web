@@ -37,7 +37,7 @@ export function Preloader() {
         <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden logo-reveal">
           <img
             src={logoAsset.url}
-            alt="Abd'i logo"
+            alt="ABDI X CODE logo"
             className="w-full h-full object-contain"
             width={224}
             height={224}

@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { storageProxyUrl } from "@/lib/uploads";
 
 export const Route = createFileRoute("/_admin/admin/site")({
-  head: () => ({ meta: [{ title: "Site Content — Abd'i Studio Super Admin" }] }),
+  head: () => ({ meta: [{ title: "Site Content — ABDI X CODE Studio Super Admin" }] }),
   component: SiteEditor,
 });
 

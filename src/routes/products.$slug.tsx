@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/products/$slug")({
   head: ({ params }) => ({
-    meta: [{ title: `${params.slug.replace(/-/g, " ")} — Abd'i Studio` }],
+    meta: [{ title: `${params.slug.replace(/-/g, " ")} — ABDI X CODE Studio` }],
     links: [{ rel: "canonical", href: `/products/${params.slug}` }],
   }),
   notFoundComponent: () => (
@@ -84,7 +84,7 @@ function ProductPage() {
     ["Certification", p.certification], ["Availability", p.availability],
   ];
 
-  const waMessage = encodeURIComponent(`Hello Abd'i Studio, I'm interested in the ${p.name} (${p.carat} ct, ${p.slug}).`);
+  const waMessage = encodeURIComponent(`Hello ABDI X CODE Studio, I'm interested in the ${p.name} (${p.carat} ct, ${p.slug}).`);
 
   return (
     <div className="container-luxe py-12">

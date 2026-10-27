@@ -6,7 +6,7 @@ import { Send } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_admin/admin/chat")({
-  head: () => ({ meta: [{ title: "Live Chat — Abd'i Studio Admin" }] }),
+  head: () => ({ meta: [{ title: "Live Chat — ABDI X CODE Studio Admin" }] }),
   component: AdminChat,
 });
 

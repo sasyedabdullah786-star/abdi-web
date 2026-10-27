@@ -107,7 +107,7 @@ export function useChatNotifications(userId: string | null, isStaff: boolean) {
       channel.on("postgres_changes" as any, { event: "INSERT", schema: "public", table: "messages", ...(filter ? { filter } : {}) }, (payload: any) => {
         const msg = payload.new as Message;
         if (isStaff && msg.sender_role === "user") notify("New customer chat", msg.body ?? "");
-        if (!isStaff && msg.sender_role === "admin") notify("Abd'i Studio replied", msg.body ?? "");
+        if (!isStaff && msg.sender_role === "admin") notify("ABDI X CODE Studio replied", msg.body ?? "");
       }).subscribe();
     })();
 

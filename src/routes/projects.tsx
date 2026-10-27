@@ -4,9 +4,9 @@ import { WorkGrid } from "@/components/site/WorkGrid";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — Abd'i Studio" },
-      { name: "description", content: "Live and in-flight projects from Abd'i Studio." },
-      { property: "og:title", content: "Projects — Abd'i Studio" },
+      { title: "Projects — ABDI X CODE Studio" },
+      { name: "description", content: "Live and in-flight projects from ABDI X CODE Studio." },
+      { property: "og:title", content: "Projects — ABDI X CODE Studio" },
       { property: "og:description", content: "Live and in-flight projects." },
     ],
     links: [{ rel: "canonical", href: "/projects" }],
