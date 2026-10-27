@@ -4,9 +4,9 @@ import { WorkGrid } from "@/components/site/WorkGrid";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Abd'i Studio" },
-      { name: "description", content: "Selected work — brands, products, and interfaces shipped by Abd'i." },
-      { property: "og:title", content: "Portfolio — Abd'i Studio" },
+      { title: "Portfolio — ABDI X CODE Studio" },
+      { name: "description", content: "Selected work — brands, products, and interfaces shipped by ABDI X CODE." },
+      { property: "og:title", content: "Portfolio — ABDI X CODE Studio" },
       { property: "og:description", content: "Selected work across web, commerce and identity." },
     ],
     links: [{ rel: "canonical", href: "/portfolio" }],

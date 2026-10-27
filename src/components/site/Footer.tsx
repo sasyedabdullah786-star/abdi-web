@@ -12,8 +12,8 @@ export function Footer() {
       <div className="absolute inset-0 circuit-grid opacity-50" />
       <div className="container-luxe relative py-20 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2 max-w-md">
-          <div className="font-display font-bold text-3xl uppercase tracking-[0.12em] text-gradient-gold">{meta.brand_name ?? "Abd'i"}</div>
-          <p className="mono-label text-muted-foreground mt-1">{meta.tagline ?? "Web & Design Studio"}</p>
+          <div className="font-display font-bold text-3xl uppercase tracking-[0.12em] text-gradient-gold">{meta.brand_name ?? "ABDI X CODE"}</div>
+          <p className="mono-label text-muted-foreground mt-1">{meta.tagline ?? "Website Development Agency"}</p>
           <p className="mt-6 text-muted-foreground leading-relaxed text-sm">
             {footer.tagline ?? "Custom web development, e-commerce, and brand design. Agency-scale digital craft, built by one founder."}
           </p>
@@ -54,7 +54,7 @@ export function Footer() {
 
       <div className="border-t border-border/40">
         <div className="container-luxe py-6 flex flex-col md:flex-row gap-3 justify-between text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} {footer.copyright ?? "Abd'i · All rights reserved"}</p>
+          <p>© {new Date().getFullYear()} {footer.copyright ?? "ABDI X CODE · All rights reserved"}</p>
           <p>Founder: Syed Abdulla</p>
         </div>
       </div>

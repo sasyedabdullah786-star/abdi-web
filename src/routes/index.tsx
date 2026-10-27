@@ -10,9 +10,9 @@ import heroBg from "@/assets/hero-bg.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Abd'i — Web & Design Studio" },
+      { title: "ABDI X CODE — Website Development Agency" },
       { name: "description", content: "Custom web development, e-commerce, and brand design. Agency-scale digital craft, built by one founder." },
-      { property: "og:title", content: "Abd'i — Web & Design Studio" },
+      { property: "og:title", content: "ABDI X CODE — Website Development Agency" },
       { property: "og:description", content: "Custom websites, e-commerce, and identity work by Syed Abdulla." },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -86,7 +86,7 @@ function Home() {
               <span className="text-foreground/70">{hero.title_line3 ?? "and keep it."}</span>
             </h1>
             <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              {hero.subtitle ?? "Abd'i is a one-craftsman studio building websites, stores, and brands for founders who refuse cookie-cutter. Every pixel hand-placed, every line of code hand-written."}
+              {hero.subtitle ?? "ABDI X CODE is a one-craftsman studio building websites, stores, and brands for founders who refuse cookie-cutter. Every pixel hand-placed, every line of code hand-written."}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/services" className="inline-flex items-center gap-2 px-8 h-12 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium tracking-wide uppercase text-sm hover:opacity-90 glow-gold transition">
@@ -165,7 +165,7 @@ function Home() {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {(content.testimonials ?? [
-            { q: "Abd'i shipped our entire storefront in three weeks. The codebase is the cleanest I've ever inherited.", a: "Aman Khurana", l: "Founder, Lumière" },
+            { q: "ABDI X CODE shipped our entire storefront in three weeks. The codebase is the cleanest I've ever inherited.", a: "Aman Khurana", l: "Founder, Lumière" },
             { q: "Felt like working with a full agency — but with one person who actually cared about the details.", a: "Rhea Iyer", l: "CEO, Maker.io" },
             { q: "Design, motion, and engineering in one head. Rare combination, delivered on time.", a: "Daniel Park", l: "CTO, Northkit" },
           ]).map((t: any) => (

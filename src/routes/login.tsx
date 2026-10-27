@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { ShieldCheck, Gem, Sparkles, CheckCircle2, Lock } from "lucide-react";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Authentication — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Authentication — ABDI X CODE Studio" }] }),
   component: LoginPage,
 });
 
@@ -54,7 +54,7 @@ function LoginPage() {
             <Gem className="w-8 h-8" />
           </div>
           <div className="text-xs uppercase tracking-[0.3em] text-primary font-medium mb-1">
-            Abd'i Studio Authentication
+            ABDI X CODE Studio Authentication
           </div>
           <h1 className="font-display text-3xl md:text-4xl font-bold">Sign In & Access</h1>
           <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">

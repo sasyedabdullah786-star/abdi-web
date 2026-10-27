@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Gem } from "lucide-react";
 
 export const Route = createFileRoute("/forgot-password")({
-  head: () => ({ meta: [{ title: "Authentication — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Authentication — ABDI X CODE Studio" }] }),
   component: ForgotPage,
 });
 
@@ -15,7 +15,7 @@ function ForgotPage() {
         </div>
         <h1 className="font-display text-2xl font-bold mb-2">Google Authentication</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Abd'i Studio uses Google Sign-In for modern, passwordless security. You do not need a password to access your account.
+          ABDI X CODE Studio uses Google Sign-In for modern, passwordless security. You do not need a password to access your account.
         </p>
         <Link
           to="/login"

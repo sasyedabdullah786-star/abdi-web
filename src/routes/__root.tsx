@@ -67,13 +67,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Abd'i — Web & Design Studio" },
+      { title: "ABDI X CODE — Website Development Agency" },
       { name: "description", content: "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman." },
       { name: "author", content: "Syed Abdulla" },
-      { property: "og:title", content: "Abd'i — Web & Design Studio" },
+      { property: "og:title", content: "ABDI X CODE — Website Development Agency" },
       { property: "og:description", content: "Custom web development, e-commerce, and brand design by Syed Abdulla." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Abd'i" },
+      { property: "og:site_name", content: "ABDI X CODE" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [

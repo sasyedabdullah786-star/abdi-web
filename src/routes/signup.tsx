@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { Sparkles, ShieldCheck, Gem, CheckCircle2, Lock } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({ meta: [{ title: "Join Collector's Circle — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Join Collector's Circle — ABDI X CODE Studio" }] }),
   component: SignupPage,
 });
 

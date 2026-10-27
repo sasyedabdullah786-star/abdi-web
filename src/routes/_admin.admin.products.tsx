@@ -9,7 +9,7 @@ import { uploadPhotoOrVideo } from "@/lib/uploads";
 import { friendlyAdminError } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/_admin/admin/products")({
-  head: () => ({ meta: [{ title: "Manage Products — Abd'i Studio" }] }),
+  head: () => ({ meta: [{ title: "Manage Products — ABDI X CODE Studio" }] }),
   component: ProductsAdmin,
 });
 
