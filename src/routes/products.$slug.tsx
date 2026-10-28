@@ -14,14 +14,14 @@ export const Route = createFileRoute("/products/$slug")({
   }),
   notFoundComponent: () => (
     <div className="container-luxe py-32 text-center">
-      <h1 className="font-display text-4xl">Stone not found</h1>
-      <Link to="/portfolio" className="mt-6 inline-block text-primary">← Back to shop</Link>
+      <h1 className="font-display text-4xl">Not found</h1>
+      <Link to="/portfolio" className="mt-6 inline-block text-primary">← Back to portfolio</Link>
     </div>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: ({ error }: { error: unknown }) => (
     <div className="container-luxe py-32 text-center">
       <h1 className="font-display text-3xl">Something went wrong</h1>
-      <p className="text-muted-foreground mt-2">{error.message}</p>
+      <p className="text-muted-foreground mt-2">{String((error as Error)?.message ?? error)}</p>
     </div>
   ),
   component: ProductPage,

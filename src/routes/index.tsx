@@ -6,6 +6,8 @@ import { WorkCard, type WorkItem } from "@/components/site/WorkCard";
 import { BannerCarousel } from "@/components/site/BannerCarousel";
 import { useSiteContent } from "@/lib/site-content";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import promoVideo from "@/assets/abdi-xcode-promo.mp4.asset.json";
+import showreelPoster from "@/assets/abdi-xcode-banner.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,6 +102,29 @@ function Home() {
         </div>
       </section>
 
+
+      {/* SHOWREEL */}
+      <section className="container-luxe py-24">
+        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+          <div>
+            <div className="mono-label text-primary mb-3">// Showreel</div>
+            <h2 className="font-display font-bold uppercase text-4xl md:text-5xl">Watch the work</h2>
+          </div>
+          <p className="max-w-md text-sm text-muted-foreground">A 30-second cut of recent builds — sites, stores and brand systems shipped end to end.</p>
+        </div>
+        <div className="group relative edge-cut overflow-hidden border border-primary/40 bg-card glow-card reveal-on-scroll">
+          <div className="absolute inset-0 circuit-grid opacity-40" />
+          <video
+            src={promoVideo.url}
+            poster={showreelPoster.url}
+            controls
+            preload="none"
+            playsInline
+            className="relative w-full aspect-video object-cover"
+          />
+          <div className="absolute inset-0 scanlines opacity-30 pointer-events-none" />
+        </div>
+      </section>
 
       {/* SERVICES */}
       <section className="container-luxe py-24">
