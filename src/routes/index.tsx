@@ -6,6 +6,8 @@ import { WorkCard, type WorkItem } from "@/components/site/WorkCard";
 import { BannerCarousel } from "@/components/site/BannerCarousel";
 import { useSiteContent } from "@/lib/site-content";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import promoVideo from "@/assets/abdi-xcode-promo.mp4.asset.json";
+import showreelPoster from "@/assets/abdi-xcode-banner.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({

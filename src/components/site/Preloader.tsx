@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/abdi-logo.png.asset.json";
+import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
 
 export function Preloader() {
   const [done, setDone] = useState(false);
