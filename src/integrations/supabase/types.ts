@@ -437,6 +437,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_media: {
+        Row: {
+          created_at: string
+          description: string | null
+          file_size: number | null
+          id: string
+          media_type: string
+          mime_type: string | null
+          title: string
+          url: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          file_size?: number | null
+          id?: string
+          media_type?: string
+          mime_type?: string | null
+          title?: string
+          url: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          file_size?: number | null
+          id?: string
+          media_type?: string
+          mime_type?: string | null
+          title?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
