@@ -142,7 +142,7 @@ function ProfilePage() {
     const typeLabel = isVideo ? "video" : "photo";
 
     try {
-      // 1. Upload to Firebase Storage with progress
+      // 1. Upload to cloud storage with progress
       const url = await uploadPhotoOrVideo(selectedFile, {
         folder: isVideo ? "user-videos" : "user-photos",
         onProgress: (pct) => setUploadProgress(pct),
@@ -150,7 +150,7 @@ function ProfilePage() {
 
       // 2. Save metadata to Firestore
       const newMedia = await saveUserMedia(user.id, user.email, {
-        title: mediaTitle.trim() || (isVideo ? "Gemstone Video" : "Gemstone Photo"),
+        title: mediaTitle.trim() || (isVideo ? "Project Video" : "Project Photo"),
         description: mediaDesc.trim(),
         mediaType: isVideo ? "video" : "photo",
         url,
@@ -163,11 +163,11 @@ function ProfilePage() {
         user.id,
         user.email,
         isVideo ? "upload_video" : "upload_photo",
-        `Uploaded Gemstone ${isVideo ? "Video" : "Photo"}`,
+        `Uploaded ${isVideo ? "Video" : "Photo"}`,
         `Added "${newMedia.title}" (${(selectedFile.size / (1024 * 1024)).toFixed(1)} MB)`
       );
 
-      toast.success(`Gemstone ${typeLabel} uploaded successfully!`);
+      toast.success(`${typeLabel} uploaded successfully!`);
 
       // Reset form
       setSelectedFile(null);
@@ -241,7 +241,7 @@ function ProfilePage() {
         user.email,
         "upload_photo",
         "Updated Profile Avatar",
-        "New avatar photo uploaded via Firebase Storage"
+        "New avatar photo uploaded"
       );
 
       await refreshProfile();
@@ -434,9 +434,9 @@ function ProfilePage() {
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-display text-xl font-bold">Upload Gemstone Photo or 360 Video</h2>
+                <h2 className="font-display text-xl font-bold">Upload a Photo or Video</h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Upload high-resolution images or videos of stones and custom inquiries to your private cloud vault.
+                  Upload high-resolution images or videos of your projects and custom work to your private media library.
                 </p>
               </div>
             </div>
@@ -491,14 +491,14 @@ function ProfilePage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-muted-foreground mb-1">
-                      Title / Gemstone Name
+                      Title
                     </label>
                     <input
                       type="text"
                       required
                       value={mediaTitle}
                       onChange={(e) => setMediaTitle(e.target.value)}
-                      placeholder="e.g. 5.2ct Royal Blue Sapphire (Natural)"
+                      placeholder="e.g. E-commerce Website for a Retail Brand"
                       className="w-full h-11 px-4 rounded-md bg-background border border-border focus:border-primary outline-none text-sm"
                     />
                   </div>
@@ -511,7 +511,7 @@ function ProfilePage() {
                       rows={3}
                       value={mediaDesc}
                       onChange={(e) => setMediaDesc(e.target.value)}
-                      placeholder="e.g. Cut from raw crystal, unheated, certified with GIA..."
+                      placeholder="e.g. Homepage redesign, custom features, delivery timeline..."
                       className="w-full p-3 rounded-md bg-background border border-border focus:border-primary outline-none text-sm resize-none"
                     />
                   </div>
@@ -519,7 +519,7 @@ function ProfilePage() {
                   {uploadingMedia && uploadProgress > 0 && (
                     <div className="space-y-1">
                       <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>Uploading to Firebase Cloud Storage…</span>
+                        <span>Uploading to your private media library…</span>
                         <span>{uploadProgress}%</span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-secondary overflow-hidden">
@@ -556,7 +556,7 @@ function ProfilePage() {
               <h3 className="font-display text-lg font-bold flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-primary" /> Your Uploaded Media ({mediaList.length})
               </h3>
-              <span className="text-xs text-muted-foreground">Stored securely in Firebase</span>
+              <span className="text-xs text-muted-foreground">Stored securely in your private media library</span>
             </div>
 
             {loadingMedia ? (
@@ -568,7 +568,7 @@ function ProfilePage() {
                 <Film className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-60" />
                 <p className="text-base font-semibold">No media uploaded yet</p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto">
-                  Use the upload tool above to store high-definition photos and 360-degree videos of your gemstones.
+                  Use the upload tool above to store high-definition photos and videos of your projects.
                 </p>
               </div>
             ) : (
