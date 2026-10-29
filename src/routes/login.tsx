@@ -1,10 +1,21 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { ShieldCheck, Gem, Sparkles, CheckCircle2, Lock } from "lucide-react";
+import { ShieldCheck, Code2, CheckCircle2, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Authentication — ABDI X CODE Studio" }] }),
+  head: () => ({
+    meta: [
+      { title: "Sign In — ABDI X CODE" },
+      { property: "og:title", content: "Sign In — ABDI X CODE" },
+      {
+        property: "og:description",
+        content: "Sign in with Google to access your ABDI X CODE dashboard, projects and inquiries.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: LoginPage,
 });
 
@@ -20,59 +31,55 @@ function GoogleIcon() {
 }
 
 function LoginPage() {
-  const { signInWithGoogle, user } = useAuth();
+  const { signInWithGoogle, user, loading } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
 
-  // If already logged in, redirect to profile or home
-  if (user) {
-    navigate({ to: "/profile" });
-    return null;
-  }
+  useEffect(() => {
+    if (!loading && user) navigate({ to: "/profile", replace: true });
+  }, [loading, user, navigate]);
 
   async function handleGoogleSignIn() {
-    setLoading(true);
+    setSigningIn(true);
     setError("");
-    const { error } = await signInWithGoogle();
-    setLoading(false);
-    if (error) {
-      setError(error.message);
-    } else {
-      navigate({ to: "/profile" });
+    const { error: err, redirected } = await signInWithGoogle();
+    setSigningIn(false);
+    if (err) {
+      setError(err.message || "Could not start Google sign-in. Please try again.");
+      return;
     }
+    if (!redirected) navigate({ to: "/profile" });
   }
 
   return (
     <div className="container-luxe py-20 max-w-lg">
       <div className="edge-cut border border-border/80 bg-gradient-to-b from-card via-card/90 to-background p-8 md:p-10 shadow-2xl relative overflow-hidden">
-        {/* Subtle decorative glow */}
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-primary/10 border border-primary/30 mb-4 text-primary glow-gold">
-            <Gem className="w-8 h-8" />
+            <Code2 className="w-8 h-8" />
           </div>
-          <div className="text-xs uppercase tracking-[0.3em] text-primary font-medium mb-1">
-            ABDI X CODE Studio Authentication
+          <div className="text-xs uppercase tracking-[0.3em] text-primary font-medium mb-1 mono-label">
+            ABDI X CODE — Website Development Agency
           </div>
-          <h1 className="font-display text-3xl md:text-4xl font-bold">Sign In & Access</h1>
+          <h1 className="font-display text-3xl md:text-4xl font-bold">Sign In</h1>
           <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">
-            Connect securely with your Google account to access your personal gemstone vault, inquiries, and collector privileges.
+            Sign in with your Google account to access your dashboard, project inquiries and client tools.
           </p>
         </div>
 
-        {/* Primary Google Sign-In Action */}
         <div className="space-y-4">
           <button
             type="button"
             onClick={handleGoogleSignIn}
-            disabled={loading}
+            disabled={signingIn}
             className="w-full h-14 rounded-full border-2 border-primary/40 bg-card hover:bg-card/80 hover:border-primary flex items-center justify-center gap-3 transition font-medium text-base shadow-lg glow-gold hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
           >
             <GoogleIcon />
             <span className="font-semibold">
-              {loading ? "Authenticating with Google…" : "Continue with Google"}
+              {signingIn ? "Authenticating…" : "Continue with Google"}
             </span>
           </button>
 
@@ -83,23 +90,18 @@ function LoginPage() {
           )}
         </div>
 
-        {/* Features / Assurance */}
         <div className="mt-8 pt-6 border-t border-border/60 space-y-3 text-xs text-muted-foreground">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
-            <span>Fast, passwordless 1-click Google authentication</span>
+            <span>Fast, passwordless 1-click Google sign-in</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0" />
-            <span>Direct access to 4K gemstone videos, photos & certificates</span>
+            <Zap className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <span>Track project inquiries, services and portfolio work</span>
           </div>
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <span>Automatic Super Admin verification for authorized collectors</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 text-primary/80 flex-shrink-0" />
-            <span>Encrypted and secured via Firebase Authentication</span>
+            <span>Staff and admin access verified on the server</span>
           </div>
         </div>
       </div>

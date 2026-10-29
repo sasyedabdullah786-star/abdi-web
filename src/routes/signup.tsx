@@ -1,10 +1,21 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { Sparkles, ShieldCheck, Gem, CheckCircle2, Lock } from "lucide-react";
+import { ShieldCheck, Code2, CheckCircle2, Zap, UserPlus } from "lucide-react";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({ meta: [{ title: "Join Collector's Circle — ABDI X CODE Studio" }] }),
+  head: () => ({
+    meta: [
+      { title: "Create Account — ABDI X CODE" },
+      { property: "og:title", content: "Create Account — ABDI X CODE" },
+      {
+        property: "og:description",
+        content: "Create your ABDI X CODE account with Google to manage projects, inquiries and uploads.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: SignupPage,
 });
 
@@ -20,26 +31,25 @@ function GoogleIcon() {
 }
 
 function SignupPage() {
-  const { signInWithGoogle, user } = useAuth();
+  const { signInWithGoogle, user, loading } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [signingUp, setSigningUp] = useState(false);
 
-  if (user) {
-    navigate({ to: "/profile" });
-    return null;
-  }
+  useEffect(() => {
+    if (!loading && user) navigate({ to: "/profile", replace: true });
+  }, [loading, user, navigate]);
 
   async function handleGoogleSignUp() {
-    setLoading(true);
+    setSigningUp(true);
     setError("");
-    const { error } = await signInWithGoogle();
-    setLoading(false);
-    if (error) {
-      setError(error.message);
-    } else {
-      navigate({ to: "/profile" });
+    const { error: err, redirected } = await signInWithGoogle();
+    setSigningUp(false);
+    if (err) {
+      setError(err.message || "Could not start Google sign-up. Please try again.");
+      return;
     }
+    if (!redirected) navigate({ to: "/profile" });
   }
 
   return (
@@ -49,28 +59,27 @@ function SignupPage() {
 
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-primary/10 border border-primary/30 mb-4 text-primary glow-gold">
-            <Gem className="w-8 h-8" />
+            <UserPlus className="w-8 h-8" />
           </div>
-          <div className="text-xs uppercase tracking-[0.3em] text-primary font-medium mb-1">
-            Exclusive Membership
+          <div className="text-xs uppercase tracking-[0.3em] text-primary font-medium mb-1 mono-label">
+            ABDI X CODE — Website Development Agency
           </div>
-          <h1 className="font-display text-3xl md:text-4xl font-bold">Join the Circle</h1>
+          <h1 className="font-display text-3xl md:text-4xl font-bold">Create Your Account</h1>
           <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto">
-            Create your collector account instantly with Google to preview rare gemstone acquisitions, upload stone media, and manage orders.
+            Create your account instantly with Google to track project inquiries, upload project media and manage your details.
           </p>
         </div>
 
-        {/* Primary Google Sign-Up Action */}
         <div className="space-y-4">
           <button
             type="button"
             onClick={handleGoogleSignUp}
-            disabled={loading}
+            disabled={signingUp}
             className="w-full h-14 rounded-full border-2 border-primary/40 bg-card hover:bg-card/80 hover:border-primary flex items-center justify-center gap-3 transition font-medium text-base shadow-lg glow-gold hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
           >
             <GoogleIcon />
             <span className="font-semibold">
-              {loading ? "Creating Account…" : "Join with Google"}
+              {signingUp ? "Creating Account…" : "Continue with Google"}
             </span>
           </button>
 
@@ -81,23 +90,22 @@ function SignupPage() {
           )}
         </div>
 
-        {/* Benefits list */}
         <div className="mt-8 pt-6 border-t border-border/60 space-y-3 text-xs text-muted-foreground">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
-            <span>Instant profile provisioning with Firestore sync</span>
+            <span>One-click account creation — no password to remember</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0" />
-            <span>Personal Gemstone Media & 360 Video Vault</span>
+            <Zap className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <span>Personal space for your project media and inquiries</span>
           </div>
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <span>Super Admin & collector verification automatically applied</span>
+            <span>Secure cloud sign-in — staff access verified on the server</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 text-primary/80 flex-shrink-0" />
-            <span>Encrypted cloud storage powered by Firebase</span>
+            <Code2 className="w-4 h-4 text-primary/80 flex-shrink-0" />
+            <span>Your data stays private to your account</span>
           </div>
         </div>
       </div>
