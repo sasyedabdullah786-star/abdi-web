@@ -10,7 +10,7 @@ import {
   syncUserProfile,
   type UserActivity,
   type UserMediaItem,
-} from "@/lib/firebase";
+} from "@/lib/user-data";
 import { uploadPhotoOrVideo } from "@/lib/uploads";
 import {
   Shield,
