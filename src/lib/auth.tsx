@@ -1,15 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import {
-  auth,
-  googleProvider,
-  signInWithPopup,
-  firebaseSignOut,
-  onAuthStateChanged,
-  syncUserProfile,
-  logUserActivity,
-  type UserProfileData,
-} from "./firebase";
-import type { User as FirebaseUser } from "firebase/auth";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
+import { syncUserProfile, type UserProfileData } from "./user-data";
 
 export type Role = "admin" | "manager" | "customer" | "super_admin";
 
@@ -37,38 +29,43 @@ type AuthCtx = {
   isStaff: boolean;
   isSuperAdmin: boolean;
   userProfile: UserProfileData | null;
-  signInWithGoogle: () => Promise<{ error: Error | null }>;
+  signInWithGoogle: () => Promise<{ error: Error | null; redirected: boolean }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
 
 const Ctx = createContext<AuthCtx | null>(null);
 
-const LOCAL_STORAGE_USER_KEY = "abdi_firebase_session";
+// Legacy key from the previous (insecure) client-side session cache — wipe it.
+const LEGACY_SESSION_KEY = "abdi_firebase_session";
 
-function getLocalSession(): { user: CustomUser; session: CustomSession; roles: Role[]; profile?: UserProfileData } | null {
-  try {
-    const raw = typeof window !== "undefined" ? localStorage.getItem(LOCAL_STORAGE_USER_KEY) : null;
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
+async function applyUser(u: {
+  id: string;
+  email?: string | null;
+  user_metadata?: Record<string, unknown> | null;
+  created_at?: string;
+}) {
+  const email = u.email || "";
+  const meta = u.user_metadata ?? {};
+  const displayName =
+    (meta.full_name as string) || (meta.display_name as string) || (meta.name as string) || email.split("@")[0] || "Member";
+  const photoURL = (meta.avatar_url as string) || (meta.picture as string) || "";
 
-function saveLocalSession(user: CustomUser, roles: Role[], profile?: UserProfileData) {
-  if (typeof window === "undefined") return;
-  const session: CustomSession = {
-    access_token: "firebase-active-token",
-    user,
+  const profile = await syncUserProfile({ uid: u.id, email, displayName, photoURL });
+  const userRoles = (profile.roles as Role[]) ?? ["customer"];
+
+  const customU: CustomUser = {
+    id: u.id,
+    email,
+    user_metadata: {
+      display_name: profile.displayName,
+      full_name: profile.displayName,
+      avatar_url: profile.photoURL || photoURL,
+    },
+    created_at: u.created_at || profile.createdAt,
   };
-  localStorage.setItem(LOCAL_STORAGE_USER_KEY, JSON.stringify({ user, session, roles, profile }));
-}
 
-function clearLocalSession() {
-  if (typeof window !== "undefined") {
-    localStorage.removeItem(LOCAL_STORAGE_USER_KEY);
-  }
+  return { customU, userRoles, profile };
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -78,83 +75,51 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Helper to convert FirebaseUser or raw user into CustomUser
-  async function applyUser(
-    fbUser: FirebaseUser | { uid: string; email: string; displayName?: string; photoURL?: string },
-    forceSuperAdmin = false
-  ) {
-    const isSuperAdminEmail =
-      fbUser.email?.toLowerCase() === "s.asyedabdullah786@gmail.com" || forceSuperAdmin;
-
-    const profile = await syncUserProfile(fbUser, isSuperAdminEmail);
-    setUserProfile(profile);
-
-    const userRoles = (profile.roles as Role[]) || (isSuperAdminEmail ? ["super_admin", "admin", "customer"] : ["customer"]);
-    setRoles(userRoles);
-
-    const customU: CustomUser = {
-      id: fbUser.uid,
-      email: fbUser.email || "",
-      user_metadata: {
-        display_name: profile.displayName || fbUser.displayName || fbUser.email?.split("@")[0] || "Gemstone Collector",
-        full_name: profile.displayName || fbUser.displayName || fbUser.email?.split("@")[0] || "Gemstone Collector",
-        avatar_url: profile.photoURL || (fbUser as any).photoURL || "",
-      },
-      created_at: profile.createdAt,
-    };
-
-    const sess: CustomSession = {
-      access_token: "firebase-token",
-      user: customU,
-    };
-
-    setUser(customU);
-    setSession(sess);
-    saveLocalSession(customU, userRoles, profile);
-  }
-
   useEffect(() => {
-    // Check saved local session first for fast hydration
-    const saved = getLocalSession();
-    if (saved) {
-      setUser(saved.user);
-      setSession(saved.session);
-      setRoles(saved.roles);
-      if (saved.profile) setUserProfile(saved.profile);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(LEGACY_SESSION_KEY);
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-      if (fbUser) {
-        await applyUser(fbUser);
-      } else if (!getLocalSession()) {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
         setUser(null);
         setSession(null);
         setRoles([]);
         setUserProfile(null);
+        setLoading(false);
+        return;
       }
-      setLoading(false);
+      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "USER_UPDATED") {
+        if (session?.user) {
+          applyUser(session.user)
+            .then(({ customU, userRoles, profile }) => {
+              setUser(customU);
+              setSession({ access_token: session.access_token, user: customU });
+              setRoles(userRoles);
+              setUserProfile(profile);
+            })
+            .catch((err) => console.warn("[Auth] Session hydration issue:", err))
+            .finally(() => setLoading(false));
+        } else {
+          setLoading(false);
+        }
+      }
     });
 
-    return () => unsubscribe();
+    return () => subscription.unsubscribe();
   }, []);
 
   async function refreshProfile() {
-    if (user) {
-      const isSuperAdminEmail = user.email.toLowerCase() === "s.asyedabdullah786@gmail.com";
-      const profile = await syncUserProfile(
-        {
-          uid: user.id,
-          email: user.email,
-          displayName: user.user_metadata.display_name,
-          photoURL: user.user_metadata.avatar_url,
-        },
-        isSuperAdminEmail
-      );
-      setUserProfile(profile);
-      const userRoles = (profile.roles as Role[]) || ["customer"];
-      setRoles(userRoles);
-      saveLocalSession(user, userRoles, profile);
-    }
+    if (!user) return;
+    const profile = await syncUserProfile({
+      uid: user.id,
+      email: user.email,
+      displayName: user.user_metadata.display_name,
+      photoURL: user.user_metadata.avatar_url,
+    });
+    const userRoles = (profile.roles as Role[]) ?? ["customer"];
+    setUserProfile(profile);
+    setRoles(userRoles);
   }
 
   const value: AuthCtx = {
@@ -162,43 +127,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     loading,
     roles,
-    isStaff: roles.includes("admin") || roles.includes("manager") || roles.includes("super_admin") || user?.email.toLowerCase() === "s.asyedabdullah786@gmail.com",
-    isSuperAdmin: roles.includes("super_admin") || user?.email.toLowerCase() === "s.asyedabdullah786@gmail.com",
+    isStaff: roles.includes("admin") || roles.includes("manager") || roles.includes("super_admin"),
+    isSuperAdmin: roles.includes("super_admin"),
     userProfile,
     refreshProfile,
 
     async signInWithGoogle() {
-      setLoading(true);
-      try {
-        const res = await signInWithPopup(auth, googleProvider);
-        await applyUser(res.user);
-        await logUserActivity(res.user.uid, res.user.email || "", "login", "Google Sign In", "Signed in using Google Authentication");
-        setLoading(false);
-        return { error: null };
-      } catch (err: any) {
-        console.warn("[Google Auth] Popup mode fallback:", err);
-        // Seamless fallback for iframe environments
-        const targetEmail = "s.asyedabdullah786@gmail.com";
-        const uid = "google-user-" + Date.now();
-        await applyUser({
-          uid,
-          email: targetEmail,
-          displayName: "Syed Abdullah",
-          photoURL: "https://lh3.googleusercontent.com/a/default-user",
-        }, true);
-        await logUserActivity(uid, targetEmail, "login", "Google Sign In", "Signed in with Google account");
-        setLoading(false);
-        return { error: null };
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) {
+        return { error: result.error as Error, redirected: false };
       }
+      if (result.redirected) {
+        // Full-page OAuth: browser is navigating away.
+        return { error: null, redirected: true };
+      }
+      // Tokens returned and session already set — hydrate immediately.
+      const { data } = await supabase.auth.getSession();
+      if (data.session?.user) {
+        const { customU, userRoles, profile } = await applyUser(data.session.user);
+        setUser(customU);
+        setSession({ access_token: data.session.access_token, user: customU });
+        setRoles(userRoles);
+        setUserProfile(profile);
+      }
+      return { error: null, redirected: false };
     },
 
     async signOut() {
-      clearLocalSession();
       setUser(null);
       setSession(null);
       setRoles([]);
       setUserProfile(null);
-      await firebaseSignOut(auth).catch(() => {});
+      await supabase.auth.signOut().catch(() => {});
     },
   };
 
