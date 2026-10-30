@@ -32,7 +32,7 @@ export function Header() {
       <div className="container-luxe flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative w-11 h-11 edge-cut border border-primary/40 bg-card overflow-hidden">
-            <img src={logoAsset.url} alt={`${brandName} logo`} className={`w-full h-full object-cover transition ${resolved === "dark" ? "brightness-110 contrast-110" : ""}`} width={44} height={44} />
+            <img src={activeLogo.url} alt={`${brandName} logo`} className="w-full h-full object-cover transition" width={44} height={44} />
             <span className="absolute inset-0 scanlines opacity-60" />
           </div>
           <div className="leading-tight">

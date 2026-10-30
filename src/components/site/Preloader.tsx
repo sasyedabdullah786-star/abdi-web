@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
+import nightLogoAsset from "@/assets/abdi-xcode-badge-night.png.asset.json";
+import { useTheme } from "@/lib/theme";
 
 export function Preloader() {
+  const { resolved } = useTheme();
+  const activeLogo = resolved === "dark" ? nightLogoAsset : logoAsset;
   const [done, setDone] = useState(false);
   const [hidden, setHidden] = useState(false);
 
