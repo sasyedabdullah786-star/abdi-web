@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
 import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
+import nightLogoAsset from "@/assets/abdi-xcode-badge-night.png.asset.json";
 
 
 const nav = [
@@ -19,6 +20,7 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const { resolved, setTheme } = useTheme();
+  const activeLogo = resolved === "dark" ? nightLogoAsset : logoAsset;
   const { user, isStaff, signOut } = useAuth();
   const meta = useSiteContentValue<any>("site_meta", {});
   const brandName = meta?.brand_name || "ABDI X CODE";
