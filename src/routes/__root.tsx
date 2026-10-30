@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AuthProvider } from "@/lib/auth";
+import { ThemeProvider } from "@/lib/theme";
 import { CartProvider } from "@/lib/cart";
 import { LocaleProvider } from "@/lib/locale";
 import { ChatWidget } from "@/components/site/ChatWidget";
@@ -118,7 +119,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
+      <ThemeProvider><AuthProvider>
         <LocaleProvider>
           <CartProvider>
             <div className="min-h-screen flex flex-col">
@@ -138,7 +139,7 @@ function RootComponent() {
             </div>
           </CartProvider>
         </LocaleProvider>
-      </AuthProvider>
+      </AuthProvider></ThemeProvider>
     </QueryClientProvider>
 
   );

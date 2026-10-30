@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, User, X } from "lucide-react";
+import { Menu, Moon, Sun, User, X } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
@@ -17,6 +18,7 @@ const nav = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { resolved, setTheme } = useTheme();
   const { user, isStaff, signOut } = useAuth();
   const meta = useSiteContentValue<any>("site_meta", {});
   const brandName = meta?.brand_name || "ABDI X CODE";
@@ -28,7 +30,7 @@ export function Header() {
       <div className="container-luxe flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative w-11 h-11 edge-cut border border-primary/40 bg-card overflow-hidden">
-            <img src={logoAsset.url} alt={`${brandName} logo`} className="w-full h-full object-cover" width={44} height={44} />
+            <img src={logoAsset.url} alt={`${brandName} logo`} className={`w-full h-full object-cover transition ${resolved === "dark" ? "brightness-110 contrast-110" : ""}`} width={44} height={44} />
             <span className="absolute inset-0 scanlines opacity-60" />
           </div>
           <div className="leading-tight">
@@ -50,6 +52,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button onClick={() => setTheme(resolved === "dark" ? "light" : "dark")} aria-label="Toggle day/night" className="w-10 h-10 grid place-items-center edge-cut border border-border hover:border-primary">{resolved === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}</button>
           {user ? (
             <div className="flex items-center gap-2">
               <Link to="/profile" className="hidden md:inline-flex items-center gap-2 px-4 h-10 edge-cut border border-primary/50 hover:border-primary bg-primary/10 text-primary mono-label transition">
