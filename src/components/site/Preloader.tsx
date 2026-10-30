@@ -48,6 +48,7 @@ export function Preloader() {
         <div className="text-[0.65rem] uppercase tracking-[0.5em] text-primary/80 animate-fade-in">
           Syed Abdullah
         </div>
+        <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.2em] uppercase text-gradient-gold animate-fade-in">ABDI X CODE</div>
 
         <div className="w-48 h-px bg-border overflow-hidden rounded-full">
           <span className="block h-full w-full bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent loader-bar" />

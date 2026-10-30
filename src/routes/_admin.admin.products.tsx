@@ -21,11 +21,12 @@ type P = {
   category_id?: string | null; image_url?: string | null; description?: string | null;
   featured?: boolean; availability?: string; color?: string | null; shape?: string | null;
   dimensions?: string | null; gallery?: string[]; certificate_url?: string | null;
-  video_url?: string | null; stock?: number;
+  video_url?: string | null; stock?: number; item_type?: string;
 };
+const TYPES = [["service","Services"],["portfolio","Portfolio"],["project","Projects"]] as const;
 
 function emptyProduct(): P {
-  return { slug: "", name: "", price: 0, currency: "USD", availability: "In Stock", featured: false, gallery: [], stock: 1 };
+  return { slug: "", name: "", price: 0, currency: "USD", availability: "In Stock", featured: false, gallery: [], stock: 1, item_type: "service" };
 }
 
 async function uploadFile(folder: string, file: File): Promise<string> {
@@ -42,6 +43,7 @@ function ProductsAdmin() {
   const qc = useQueryClient();
   const [editing, setEditing] = useState<P | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
+  const [tab, setTab] = useState<string>("service");
 
   const { data: products = [] } = useQuery({
     queryKey: ["admin-products"],
@@ -155,9 +157,10 @@ function ProductsAdmin() {
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
-        <h1 className="font-display text-4xl">Products</h1>
-        <button onClick={() => setEditing(emptyProduct())} className="px-5 h-10 rounded-full bg-primary text-primary-foreground text-sm">+ New Product</button>
+        <h1 className="font-display text-4xl">Services, Portfolio &amp; Projects</h1>
+        <button onClick={() => setEditing({ ...emptyProduct(), item_type: tab })} className="px-5 h-10 rounded-full bg-primary text-primary-foreground text-sm">+ Add New</button>
       </div>
+      <div className="flex gap-2 mb-6">{TYPES.map(([v,l]) => <button key={v} onClick={() => setTab(v)} className={`px-4 py-2 text-sm rounded-full border ${tab===v?"border-primary text-primary":"border-border"}`}>{l} ({products.filter((p:any)=>(p.item_type??"service")===v).length})</button>)}</div>
 
       <div className="rounded-lg border border-border/60 overflow-hidden">
         <table className="w-full text-sm">
@@ -165,7 +168,7 @@ function ProductsAdmin() {
             <tr><th className="text-left p-3">Image</th><th className="text-left p-3">Name</th><th className="text-left p-3">Price</th><th className="text-left p-3">Featured</th><th></th></tr>
           </thead>
           <tbody>
-            {products.map((p) => (
+            {products.filter((p: any) => (p.item_type ?? "service") === tab).map((p) => (
               <tr key={p.id} className="border-t border-border/40">
                 <td className="p-3">{p.image_url ? <img src={p.image_url} className="w-12 h-12 object-cover rounded" alt="" /> : <div className="w-12 h-12 bg-muted rounded" />}</td>
                 <td className="p-3"><div className="font-medium">{p.name}</div><div className="text-xs text-muted-foreground">{p.slug}</div></td>
@@ -173,7 +176,7 @@ function ProductsAdmin() {
                 <td className="p-3">{p.featured ? "★" : "—"}</td>
                 <td className="p-3 text-right">
                   <button onClick={() => setEditing(p)} className="p-2 hover:text-primary"><Pencil className="w-4 h-4" /></button>
-                  <button onClick={() => p.id && confirm("Delete this product?") && del.mutate(p.id)} className="p-2 hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                  <button onClick={() => p.id && confirm("Delete this item?") && del.mutate(p.id)} className="p-2 hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
                 </td>
               </tr>
             ))}
@@ -185,9 +188,10 @@ function ProductsAdmin() {
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur grid place-items-center p-4 overflow-y-auto" onClick={() => setEditing(null)}>
           <form onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); save.mutate(editing); }}
             className="bg-card border border-border rounded-lg p-6 w-full max-w-3xl my-8 space-y-4">
-            <h2 className="font-display text-2xl">{editing.id ? "Edit" : "New"} Product</h2>
+            <h2 className="font-display text-2xl">{editing.id ? "Edit" : "New"} Item</h2>
 
             <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Type"><select value={editing.item_type ?? "service"} onChange={(e) => setEditing({ ...editing, item_type: e.target.value })} className="input">{TYPES.map(([v,l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
               <Field label="Name"><input required value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} className="input" /></Field>
               <Field label="Slug"><input placeholder="Auto-created from name" value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} className="input" /></Field>
               <Field label="Currency">
@@ -195,14 +199,8 @@ function ProductsAdmin() {
                   {Object.keys(CURRENCIES).map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </Field>
-              <Field label="Price"><input type="number" step="0.01" required value={editing.price} onChange={(e) => setEditing({ ...editing, price: Number(e.target.value) })} className="input" /></Field>
-              <Field label="Stock"><input type="number" min="0" step="1" required value={editing.stock ?? 1} onChange={(e) => setEditing({ ...editing, stock: Number(e.target.value) })} className="input" /></Field>
-              <Field label="Carat"><input type="number" step="0.01" value={editing.carat ?? ""} onChange={(e) => setEditing({ ...editing, carat: e.target.value ? Number(e.target.value) : null })} className="input" /></Field>
-              <Field label="Origin"><input value={editing.origin ?? ""} onChange={(e) => setEditing({ ...editing, origin: e.target.value })} className="input" /></Field>
-              <Field label="Shape"><input value={editing.shape ?? ""} onChange={(e) => setEditing({ ...editing, shape: e.target.value })} className="input" /></Field>
-              <Field label="Colour"><input value={editing.color ?? ""} onChange={(e) => setEditing({ ...editing, color: e.target.value })} className="input" /></Field>
-              <Field label="Dimensions"><input value={editing.dimensions ?? ""} onChange={(e) => setEditing({ ...editing, dimensions: e.target.value })} className="input" /></Field>
-              <Field label="Certification"><input value={editing.certification ?? ""} onChange={(e) => setEditing({ ...editing, certification: e.target.value })} className="input" /></Field>
+              <Field label="Starting price"><input type="number" step="0.01" required value={editing.price} onChange={(e) => setEditing({ ...editing, price: Number(e.target.value) })} className="input" /></Field>
+              <Field label="Client / Tech stack"><input value={editing.dimensions ?? ""} onChange={(e) => setEditing({ ...editing, dimensions: e.target.value })} className="input" /></Field>
               <Field label="Treatment"><input value={editing.treatment ?? ""} onChange={(e) => setEditing({ ...editing, treatment: e.target.value })} className="input" /></Field>
               <Field label="Category">
                 <select value={editing.category_id ?? ""} onChange={(e) => setEditing({ ...editing, category_id: e.target.value || null })} className="input">
