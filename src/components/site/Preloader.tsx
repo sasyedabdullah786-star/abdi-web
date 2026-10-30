@@ -40,7 +40,7 @@ export function Preloader() {
       <div className="relative flex flex-col items-center gap-8">
         <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden logo-reveal">
           <img
-            src={logoAsset.url}
+            src={activeLogo.url}
             alt="ABDI X CODE logo"
             className="w-full h-full object-contain"
             width={224}
