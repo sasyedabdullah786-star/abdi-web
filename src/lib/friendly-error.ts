@@ -5,7 +5,8 @@ export function errorMessage(e: unknown, fallback = "Something went wrong"): str
   if (e instanceof Error) return e.message || fallback;
   if (typeof e === "object") {
     const obj = e as Record<string, unknown>;
-    const msg = obj.message ?? obj.error_description ?? obj.error ?? obj.msg ?? obj.hint ?? obj.details;
+    const msg =
+      obj.message ?? obj.error_description ?? obj.error ?? obj.msg ?? obj.hint ?? obj.details;
     if (typeof msg === "string" && msg) return msg;
     try {
       const s = JSON.stringify(e);

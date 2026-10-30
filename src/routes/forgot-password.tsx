@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck, Gem } from "lucide-react";
+import { ShieldCheck, Code2 } from "lucide-react";
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({ meta: [{ title: "Authentication — ABDI X CODE Studio" }] }),
@@ -11,11 +11,12 @@ function ForgotPage() {
     <div className="container-luxe py-24 max-w-md text-center">
       <div className="edge-cut border border-border/80 bg-card p-8 shadow-xl">
         <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary mx-auto mb-4">
-          <Gem className="w-6 h-6" />
+          <Code2 className="w-6 h-6" />
         </div>
         <h1 className="font-display text-2xl font-bold mb-2">Google Authentication</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          ABDI X CODE Studio uses Google Sign-In for modern, passwordless security. You do not need a password to access your account.
+          ABDI X CODE Studio uses Google Sign-In for modern, passwordless security. You do not need
+          a password to access your account.
         </p>
         <Link
           to="/login"

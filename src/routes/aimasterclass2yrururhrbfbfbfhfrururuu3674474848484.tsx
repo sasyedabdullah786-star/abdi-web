@@ -7,11 +7,10 @@ const DESC =
 const PASSWORD = "abdiai9393iruthfnnfosisiso";
 const STORAGE_KEY = "maktoob_ai_masterclass_unlocked";
 const VIDEO_ID = "mWdfpBg0tYk";
-const WHATSAPP = "https://wa.me/919945485104?text=Hi%2C%20I%20need%20help%20with%20AI%20Masterclass%202.0";
+const WHATSAPP =
+  "https://wa.me/919945485104?text=Hi%2C%20I%20need%20help%20with%20AI%20Masterclass%202.0";
 
-export const Route = createFileRoute(
-  "/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484",
-)({
+export const Route = createFileRoute("/aimasterclass2yrururhrbfbfbfhfrururuu3674474848484")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -88,7 +87,8 @@ function MasterclassPage() {
               </div>
 
               <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                Enter the password below to unlock the live session. If you don’t have one, tap Help on WhatsApp.
+                Enter the password below to unlock the live session. If you don’t have one, tap Help
+                on WhatsApp.
               </p>
 
               <form onSubmit={submit} className="flex flex-col gap-4">
@@ -102,9 +102,7 @@ function MasterclassPage() {
                     aria-label="Session password"
                     className="w-full border border-border bg-background px-4 py-3 font-mono text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary edge-cut"
                   />
-                  {error && (
-                    <p className="mt-2 text-xs text-destructive">{error}</p>
-                  )}
+                  {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
                 </div>
                 <button
                   type="submit"
@@ -168,7 +166,8 @@ function MasterclassPage() {
                     Need help?
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Stuck or have questions during the session? Reach out on WhatsApp and we will assist you.
+                    Stuck or have questions during the session? Reach out on WhatsApp and we will
+                    assist you.
                   </p>
                 </div>
                 <a

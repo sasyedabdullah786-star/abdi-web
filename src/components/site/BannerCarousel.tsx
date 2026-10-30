@@ -29,7 +29,10 @@ export function BannerCarousel() {
 
   const [idx, setIdx] = useState(0);
   const count = banners.length;
-  const go = useCallback((d: number) => setIdx((i) => (count ? (i + d + count) % count : 0)), [count]);
+  const go = useCallback(
+    (d: number) => setIdx((i) => (count ? (i + d + count) % count : 0)),
+    [count],
+  );
 
   useEffect(() => {
     if (idx >= count && count > 0) setIdx(0);
@@ -45,25 +48,48 @@ export function BannerCarousel() {
   if (count === 0) return null;
 
   return (
-    <section aria-label="Announcements" className="relative w-full overflow-hidden border-b border-border/40 bg-card/30">
-      <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${idx * 100}%)` }}>
+    <section
+      aria-label="Announcements"
+      className="relative w-full overflow-hidden border-b border-border/40 bg-card/30"
+    >
+      <div
+        className="flex transition-transform duration-700 ease-out"
+        style={{ transform: `translateX(-${idx * 100}%)` }}
+      >
         {banners.map((b) => {
           const inner = (
             <>
-              <img src={b.image_url} alt={b.title ?? "Banner"} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img
+                src={b.image_url}
+                alt={b.title ?? "Banner"}
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
               {(b.title || b.subtitle) && (
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent flex flex-col justify-end p-6 md:p-10">
-                  {b.title && <div className="font-display text-2xl md:text-4xl text-gradient-gold">{b.title}</div>}
-                  {b.subtitle && <div className="text-sm md:text-base text-muted-foreground mt-1 max-w-2xl">{b.subtitle}</div>}
+                  {b.title && (
+                    <div className="font-display text-2xl md:text-4xl text-gradient-gold">
+                      {b.title}
+                    </div>
+                  )}
+                  {b.subtitle && (
+                    <div className="text-sm md:text-base text-muted-foreground mt-1 max-w-2xl">
+                      {b.subtitle}
+                    </div>
+                  )}
                 </div>
               )}
             </>
           );
           const cls = "relative w-full shrink-0 aspect-[16/9] sm:aspect-[16/6] block";
           return b.link_url ? (
-            <a key={b.id} href={b.link_url} className={cls}>{inner}</a>
+            <a key={b.id} href={b.link_url} className={cls}>
+              {inner}
+            </a>
           ) : (
-            <div key={b.id} className={cls}>{inner}</div>
+            <div key={b.id} className={cls}>
+              {inner}
+            </div>
           );
         })}
       </div>

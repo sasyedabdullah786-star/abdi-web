@@ -51,7 +51,9 @@ function BannersAdmin() {
         setProgress(`${done + 1} / ${files.length}`);
         if (!file.type.startsWith("image/")) throw new Error(`"${file.name}" is not an image.`);
         const url = await uploadToBucket("product-images", file, "banners");
-        const { error } = await supabase.from("banners").insert({ image_url: url, sort_order: order++ });
+        const { error } = await supabase
+          .from("banners")
+          .insert({ image_url: url, sort_order: order++ });
         if (error) throw error;
         done++;
       }
@@ -71,7 +73,10 @@ function BannersAdmin() {
       const { error } = await supabase.from("banners").update(fields).eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin-banners"] }); qc.invalidateQueries({ queryKey: ["active-banners"] }); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-banners"] });
+      qc.invalidateQueries({ queryKey: ["active-banners"] });
+    },
     onError: (e) => toast.error(friendly(e, "Save failed")),
   });
 
@@ -80,7 +85,11 @@ function BannersAdmin() {
       const { error } = await supabase.from("banners").delete().eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin-banners"] }); qc.invalidateQueries({ queryKey: ["active-banners"] }); toast.success("Banner deleted"); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-banners"] });
+      qc.invalidateQueries({ queryKey: ["active-banners"] });
+      toast.success("Banner deleted");
+    },
     onError: (e) => toast.error(friendly(e, "Delete failed")),
   });
 
@@ -103,16 +112,25 @@ function BannersAdmin() {
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
           <h1 className="font-display text-4xl">Banners</h1>
-          <p className="text-sm text-muted-foreground mt-1">Homepage slideshow — rotates automatically with arrows. You can select several photos at once.</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            Homepage slideshow — rotates automatically with arrows. You can select several photos at
+            once.
+          </p>
         </div>
-        <label className={`inline-flex items-center gap-2 px-5 h-10 rounded-full bg-primary text-primary-foreground text-sm cursor-pointer ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
+        <label
+          className={`inline-flex items-center gap-2 px-5 h-10 rounded-full bg-primary text-primary-foreground text-sm cursor-pointer ${uploading ? "opacity-50 pointer-events-none" : ""}`}
+        >
           <Upload className="w-4 h-4" /> {uploading ? `Uploading ${progress}…` : "Upload banners"}
           <input
             type="file"
             accept="image/*"
             multiple
             className="hidden"
-            onChange={(e) => { const fs = Array.from(e.target.files ?? []); if (fs.length) handleUploadMany(fs); e.target.value = ""; }}
+            onChange={(e) => {
+              const fs = Array.from(e.target.files ?? []);
+              if (fs.length) handleUploadMany(fs);
+              e.target.value = "";
+            }}
           />
         </label>
       </div>
@@ -145,7 +163,15 @@ function BannersAdmin() {
 }
 
 function BannerRow({
-  banner, first, last, saving, onSave, onToggle, onDelete, onMoveUp, onMoveDown,
+  banner,
+  first,
+  last,
+  saving,
+  onSave,
+  onToggle,
+  onDelete,
+  onMoveUp,
+  onMoveDown,
 }: {
   banner: Banner;
   first: boolean;
@@ -163,25 +189,56 @@ function BannerRow({
   const [duration, setDuration] = useState(banner.duration_s ?? 4);
 
   return (
-    <div className={`rounded-lg border p-4 flex flex-col md:flex-row gap-4 ${banner.active ? "border-border/60 bg-card/40" : "border-border/40 bg-card/20 opacity-70"}`}>
-      <img src={banner.image_url} alt="" className="w-full md:w-56 aspect-[16/7] object-cover rounded border border-border/60" />
+    <div
+      className={`rounded-lg border p-4 flex flex-col md:flex-row gap-4 ${banner.active ? "border-border/60 bg-card/40" : "border-border/40 bg-card/20 opacity-70"}`}
+    >
+      <img
+        src={banner.image_url}
+        alt=""
+        className="w-full md:w-56 aspect-[16/7] object-cover rounded border border-border/60"
+      />
       <div className="flex-1 grid sm:grid-cols-2 gap-3">
         <label className="block sm:col-span-1">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">Title (optional)</span>
+          <span className="text-xs uppercase tracking-wider text-muted-foreground">
+            Title (optional)
+          </span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} className="input mt-1" />
         </label>
         <label className="block sm:col-span-1">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">Subtitle (optional)</span>
-          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="input mt-1" />
+          <span className="text-xs uppercase tracking-wider text-muted-foreground">
+            Subtitle (optional)
+          </span>
+          <input
+            value={subtitle}
+            onChange={(e) => setSubtitle(e.target.value)}
+            className="input mt-1"
+          />
         </label>
         <label className="block sm:col-span-1">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">Link (optional)</span>
-          <input placeholder="/services or https://…" value={link} onChange={(e) => setLink(e.target.value)} className="input mt-1" />
+          <span className="text-xs uppercase tracking-wider text-muted-foreground">
+            Link (optional)
+          </span>
+          <input
+            placeholder="/services or https://…"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            className="input mt-1"
+          />
         </label>
         <label className="block sm:col-span-1">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">Show for (seconds)</span>
-          <select value={duration} onChange={(e) => setDuration(Number(e.target.value))} className="input mt-1">
-            {[1, 2, 3, 4, 5].map((s) => <option key={s} value={s}>{s} second{s > 1 ? "s" : ""}</option>)}
+          <span className="text-xs uppercase tracking-wider text-muted-foreground">
+            Show for (seconds)
+          </span>
+          <select
+            value={duration}
+            onChange={(e) => setDuration(Number(e.target.value))}
+            className="input mt-1"
+          >
+            {[1, 2, 3, 4, 5].map((s) => (
+              <option key={s} value={s}>
+                {s} second{s > 1 ? "s" : ""}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -189,21 +246,51 @@ function BannerRow({
         <button
           type="button"
           disabled={saving}
-          onClick={() => onSave({ title: title.trim() || null, subtitle: subtitle.trim() || null, link_url: link.trim() || null, duration_s: duration })}
-          className="p-2 rounded hover:text-primary disabled:opacity-50" title="Save changes"
+          onClick={() =>
+            onSave({
+              title: title.trim() || null,
+              subtitle: subtitle.trim() || null,
+              link_url: link.trim() || null,
+              duration_s: duration,
+            })
+          }
+          className="p-2 rounded hover:text-primary disabled:opacity-50"
+          title="Save changes"
         >
           <Save className="w-4 h-4" />
         </button>
-        <button type="button" onClick={onToggle} className="p-2 rounded hover:text-primary" title={banner.active ? "Hide banner" : "Show banner"}>
+        <button
+          type="button"
+          onClick={onToggle}
+          className="p-2 rounded hover:text-primary"
+          title={banner.active ? "Hide banner" : "Show banner"}
+        >
           {banner.active ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
         </button>
-        <button type="button" onClick={onMoveUp} disabled={first} className="p-2 rounded hover:text-primary disabled:opacity-30" title="Move up">
+        <button
+          type="button"
+          onClick={onMoveUp}
+          disabled={first}
+          className="p-2 rounded hover:text-primary disabled:opacity-30"
+          title="Move up"
+        >
           <ArrowUp className="w-4 h-4" />
         </button>
-        <button type="button" onClick={onMoveDown} disabled={last} className="p-2 rounded hover:text-primary disabled:opacity-30" title="Move down">
+        <button
+          type="button"
+          onClick={onMoveDown}
+          disabled={last}
+          className="p-2 rounded hover:text-primary disabled:opacity-30"
+          title="Move down"
+        >
           <ArrowDown className="w-4 h-4" />
         </button>
-        <button type="button" onClick={onDelete} className="p-2 rounded hover:text-destructive" title="Delete">
+        <button
+          type="button"
+          onClick={onDelete}
+          className="p-2 rounded hover:text-destructive"
+          title="Delete"
+        >
           <Trash2 className="w-4 h-4" />
         </button>
       </div>

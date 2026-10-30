@@ -16,9 +16,7 @@ export function ScrollReveal() {
 
     const raf = window.setTimeout(() => {
       const targets = Array.from(
-        document.querySelectorAll<HTMLElement>(
-          "main section > *, main section > div > *",
-        ),
+        document.querySelectorAll<HTMLElement>("main section > *, main section > div > *"),
       ).filter((el) => !el.hasAttribute("data-revealed"));
 
       observer = new IntersectionObserver(

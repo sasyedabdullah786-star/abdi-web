@@ -9,7 +9,17 @@ const ITEM_TYPE_MAP: Record<Kind, string> = {
   project: "project",
 };
 
-export function WorkGrid({ kind, title, eyebrow, intro }: { kind: Kind; title: string; eyebrow: string; intro?: string }) {
+export function WorkGrid({
+  kind,
+  title,
+  eyebrow,
+  intro,
+}: {
+  kind: Kind;
+  title: string;
+  eyebrow: string;
+  intro?: string;
+}) {
   const itemType = ITEM_TYPE_MAP[kind];
   const { data: items = [], isLoading } = useQuery({
     queryKey: ["work", itemType],
@@ -17,15 +27,20 @@ export function WorkGrid({ kind, title, eyebrow, intro }: { kind: Kind; title: s
       // Tolerant query: not all rows may have item_type set yet
       const { data } = await supabase
         .from("products")
-        .select("id, slug, name, description, image_url, price, currency, item_type, categories(name)")
+        .select(
+          "id, slug, name, description, image_url, price, currency, item_type, categories(name)",
+        )
         .or(`item_type.eq.${itemType},item_type.is.null`)
         .order("featured", { ascending: false })
         .order("created_at", { ascending: false });
       const filtered = (data ?? []).filter((r: any) => !r.item_type || r.item_type === itemType);
       return filtered.map((r: any): WorkItem => ({
-        id: r.id, slug: r.slug, name: r.name,
+        id: r.id,
+        slug: r.slug,
+        name: r.name,
         category: r.categories?.name ?? null,
-        description: r.description, image: r.image_url,
+        description: r.description,
+        image: r.image_url,
         price: r.price ? Number(r.price) : null,
         currency: r.currency,
       }));
@@ -36,19 +51,24 @@ export function WorkGrid({ kind, title, eyebrow, intro }: { kind: Kind; title: s
     <div className="container-luxe py-20">
       <div className="max-w-2xl mb-12">
         <div className="mono-label text-primary mb-3">// {eyebrow}</div>
-        <h1 className="font-display font-bold uppercase text-5xl md:text-6xl leading-[1.05]">{title}</h1>
+        <h1 className="font-display font-bold uppercase text-5xl md:text-6xl leading-[1.05]">
+          {title}
+        </h1>
         {intro && <p className="mt-5 text-muted-foreground text-lg leading-relaxed">{intro}</p>}
       </div>
       {isLoading ? (
         <div className="mono-label text-muted-foreground">Loading…</div>
       ) : items.length === 0 ? (
         <div className="edge-cut border border-dashed border-border/60 p-16 text-center text-muted-foreground">
-          Nothing here yet — add {kind === "service" ? "services" : kind === "portfolio" ? "portfolio pieces" : "projects"} from the admin panel.
+          Nothing here yet — add{" "}
+          {kind === "service" ? "services" : kind === "portfolio" ? "portfolio pieces" : "projects"}{" "}
+          from the admin panel.
         </div>
-
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((it) => <WorkCard key={it.id} item={it} kind={kind} />)}
+          {items.map((it) => (
+            <WorkCard key={it.id} item={it} kind={kind} />
+          ))}
         </div>
       )}
     </div>

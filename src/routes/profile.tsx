@@ -31,11 +31,12 @@ import {
   Eye,
   X,
   Sparkles,
+  FolderKanban,
 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "User Profile & Media Vault — ABDI X CODE Studio" }] }),
+  head: () => ({ meta: [{ title: "Client Portal & Project Media — ABDI X CODE" }] }),
   component: ProfilePage,
 });
 
@@ -101,7 +102,7 @@ function ProfilePage() {
 
   if (!user) return null;
 
-  // Handle File selection for Media Vault
+  // Handle File selection for Client Media Library
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -142,15 +143,15 @@ function ProfilePage() {
     const typeLabel = isVideo ? "video" : "photo";
 
     try {
-      // 1. Upload to cloud storage with progress
+      // 1. Upload to cloud storage with progress using agency-media folder
       const url = await uploadPhotoOrVideo(selectedFile, {
-        folder: isVideo ? "user-videos" : "user-photos",
+        folder: "agency-media",
         onProgress: (pct) => setUploadProgress(pct),
       });
 
       // 2. Save metadata to Firestore
       const newMedia = await saveUserMedia(user.id, user.email, {
-        title: mediaTitle.trim() || (isVideo ? "Project Video" : "Project Photo"),
+        title: mediaTitle.trim() || (isVideo ? "Project Video Demo" : "Project Asset"),
         description: mediaDesc.trim(),
         mediaType: isVideo ? "video" : "photo",
         url,
@@ -163,11 +164,13 @@ function ProfilePage() {
         user.id,
         user.email,
         isVideo ? "upload_video" : "upload_photo",
-        `Uploaded ${isVideo ? "Video" : "Photo"}`,
-        `Added "${newMedia.title}" (${(selectedFile.size / (1024 * 1024)).toFixed(1)} MB)`
+        `Uploaded Project ${isVideo ? "Video" : "Asset"}`,
+        `Added "${newMedia.title}" (${(selectedFile.size / (1024 * 1024)).toFixed(1)} MB)`,
       );
 
-      toast.success(`${typeLabel} uploaded successfully!`);
+      toast.success(
+        `${typeLabel === "video" ? "Video" : "Asset"} uploaded to your project library!`,
+      );
 
       // Reset form
       setSelectedFile(null);
@@ -183,8 +186,8 @@ function ProfilePage() {
       ]);
       setMediaList(updatedMedia);
       setActivities(updatedActs);
-    } catch (err: any) {
-      toast.error(err.message || "Failed to upload media. Please try again.");
+    } catch (err: unknown) {
+      toast.error((err as Error)?.message || "Failed to upload media. Please try again.");
     } finally {
       setUploadingMedia(false);
       setUploadProgress(0);
@@ -203,11 +206,11 @@ function ProfilePage() {
         user.email,
         "profile_update",
         `Deleted ${item.mediaType}`,
-        `Removed "${item.title}" from vault`
+        `Removed "${item.title}" from project media`,
       );
       setMediaList((prev) => prev.filter((m) => m.id !== item.id));
-      toast.success("Media deleted from vault.");
-    } catch (err: any) {
+      toast.success("Media deleted from library.");
+    } catch {
       toast.error("Failed to delete media.");
     }
   }
@@ -224,7 +227,7 @@ function ProfilePage() {
 
     setUploadingAvatar(true);
     try {
-      const url = await uploadPhotoOrVideo(file, { folder: "user-avatars" });
+      const url = await uploadPhotoOrVideo(file, { folder: "portfolio-uploads" });
 
       await syncUserProfile(
         {
@@ -233,7 +236,7 @@ function ProfilePage() {
           displayName: user.user_metadata?.display_name,
           photoURL: url,
         },
-        isSuperAdmin
+        isSuperAdmin,
       );
 
       await logUserActivity(
@@ -241,13 +244,13 @@ function ProfilePage() {
         user.email,
         "upload_photo",
         "Updated Profile Avatar",
-        "New avatar photo uploaded"
+        "New avatar photo uploaded to client portal",
       );
 
       await refreshProfile();
       toast.success("Avatar photo updated!");
-    } catch (err: any) {
-      toast.error("Avatar upload failed: " + err.message);
+    } catch (err: unknown) {
+      toast.error("Avatar upload failed: " + ((err as Error)?.message || "Unknown error"));
     } finally {
       setUploadingAvatar(false);
     }
@@ -264,7 +267,7 @@ function ProfilePage() {
       user.email,
       "profile_update",
       "Updated Display Name",
-      `Display name set to: ${displayName}`
+      `Display name set to: ${displayName}`,
     );
 
     await refreshProfile();
@@ -311,7 +314,10 @@ function ProfilePage() {
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <span>{user.user_metadata?.display_name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}</span>
+                  <span>
+                    {user.user_metadata?.display_name?.[0]?.toUpperCase() ||
+                      user.email[0].toUpperCase()}
+                  </span>
                 )}
               </div>
               <button
@@ -346,8 +352,8 @@ function ProfilePage() {
                     Staff Admin
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium uppercase bg-secondary text-muted-foreground border border-border">
-                    Collector
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium uppercase bg-primary/10 text-primary border border-primary/30">
+                    Client Partner
                   </span>
                 )}
               </div>
@@ -359,10 +365,10 @@ function ProfilePage() {
               </p>
               <div className="flex items-center gap-4 text-xs text-muted-foreground/80 mt-2">
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" /> Account ID: {user.id.substring(0, 12)}…
+                  <Clock className="w-3.5 h-3.5" /> Client ID: {user.id.substring(0, 12)}…
                 </span>
                 {userProfile?.createdAt && (
-                  <span>Member since: {new Date(userProfile.createdAt).toLocaleDateString()}</span>
+                  <span>Client since: {new Date(userProfile.createdAt).toLocaleDateString()}</span>
                 )}
               </div>
             </div>
@@ -374,7 +380,8 @@ function ProfilePage() {
                 to="/admin"
                 className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 h-10 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-semibold text-xs uppercase tracking-wider glow-gold hover:opacity-90 transition"
               >
-                <Shield className="w-4 h-4" /> Admin Console <ExternalLink className="w-3 h-3 ml-0.5" />
+                <Shield className="w-4 h-4" /> Admin Console{" "}
+                <ExternalLink className="w-3 h-3 ml-0.5" />
               </Link>
             )}
             <button
@@ -382,7 +389,7 @@ function ProfilePage() {
                 signOut();
                 navigate({ to: "/" });
               }}
-              className="inline-flex items-center gap-2 px-4 h-10 edge-cut border border-border hover:border-destructive text-muted-foreground hover:text-destructive text-xs uppercase tracking-wider transition"
+              className="inline-flex items-center gap-2 px-4 h-10 edge-cut border border-border hover:border-destructive text-muted-foreground hover:text-destructive text-xs uppercase tracking-wider transition cursor-pointer"
             >
               <LogOut className="w-4 h-4" /> Sign Out
             </button>
@@ -394,17 +401,17 @@ function ProfilePage() {
       <div className="flex border-b border-border mb-8 gap-6 overflow-x-auto">
         <button
           onClick={() => setActiveTab("media")}
-          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition ${
+          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition cursor-pointer ${
             activeTab === "media"
               ? "border-primary text-primary font-bold"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          <Film className="w-4 h-4" /> Photo & Video Vault ({mediaList.length})
+          <FolderKanban className="w-4 h-4" /> Project Media &amp; Assets ({mediaList.length})
         </button>
         <button
           onClick={() => setActiveTab("activity")}
-          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition ${
+          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition cursor-pointer ${
             activeTab === "activity"
               ? "border-primary text-primary font-bold"
               : "border-transparent text-muted-foreground hover:text-foreground"
@@ -414,17 +421,17 @@ function ProfilePage() {
         </button>
         <button
           onClick={() => setActiveTab("settings")}
-          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition ${
+          className={`pb-3 text-sm font-medium flex items-center gap-2 border-b-2 whitespace-nowrap transition cursor-pointer ${
             activeTab === "settings"
               ? "border-primary text-primary font-bold"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          <Settings className="w-4 h-4" /> Profile Settings
+          <Settings className="w-4 h-4" /> Client Settings
         </button>
       </div>
 
-      {/* TAB 1: Photo & Video Media Vault */}
+      {/* TAB 1: Project Media Library */}
       {activeTab === "media" && (
         <div className="space-y-8">
           {/* Upload Widget */}
@@ -434,9 +441,10 @@ function ProfilePage() {
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-display text-xl font-bold">Upload a Photo or Video</h2>
+                <h2 className="font-display text-xl font-bold">Upload Project Media &amp; Demos</h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Upload high-resolution images or videos of your projects and custom work to your private media library.
+                  Upload project screenshots, architecture wireframes, or demo recordings to your
+                  private client workspace.
                 </p>
               </div>
             </div>
@@ -463,9 +471,19 @@ function ProfilePage() {
                     {previewUrl ? (
                       <div className="relative w-full aspect-video max-h-36 rounded-md overflow-hidden bg-black/40 flex items-center justify-center border border-border/60">
                         {selectedFile?.type.startsWith("video/") ? (
-                          <video src={previewUrl} className="w-full h-full object-contain" autoPlay muted loop />
+                          <video
+                            src={previewUrl}
+                            className="w-full h-full object-contain"
+                            autoPlay
+                            muted
+                            loop
+                          />
                         ) : (
-                          <img src={previewUrl} alt="Preview" className="w-full h-full object-contain" />
+                          <img
+                            src={previewUrl}
+                            alt="Preview"
+                            className="w-full h-full object-contain"
+                          />
                         )}
                         <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] bg-background/80 text-foreground font-mono">
                           {selectedFile?.name}
@@ -478,7 +496,9 @@ function ProfilePage() {
                           <span className="text-xs text-border">+</span>
                           <VideoIcon className="w-6 h-6 text-cyan-400" />
                         </div>
-                        <p className="text-sm font-medium text-foreground">Click to browse or drop file here</p>
+                        <p className="text-sm font-medium text-foreground">
+                          Click to browse or drop project asset here
+                        </p>
                         <p className="text-xs text-muted-foreground mt-1">
                           Supports MP4, WebM, QuickTime MOV, JPG, PNG, WEBP
                         </p>
@@ -491,27 +511,27 @@ function ProfilePage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-muted-foreground mb-1">
-                      Title
+                      Asset Title
                     </label>
                     <input
                       type="text"
                       required
                       value={mediaTitle}
                       onChange={(e) => setMediaTitle(e.target.value)}
-                      placeholder="e.g. E-commerce Website for a Retail Brand"
+                      placeholder="e.g. Dashboard Redesign Demo Clip"
                       className="w-full h-11 px-4 rounded-md bg-background border border-border focus:border-primary outline-none text-sm"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-muted-foreground mb-1">
-                      Notes / Description (Optional)
+                      Notes / Milestone Description (Optional)
                     </label>
                     <textarea
                       rows={3}
                       value={mediaDesc}
                       onChange={(e) => setMediaDesc(e.target.value)}
-                      placeholder="e.g. Homepage redesign, custom features, delivery timeline..."
+                      placeholder="e.g. Milestone 2 user flow review, requested features, or UI notes..."
                       className="w-full p-3 rounded-md bg-background border border-border focus:border-primary outline-none text-sm resize-none"
                     />
                   </div>
@@ -519,7 +539,7 @@ function ProfilePage() {
                   {uploadingMedia && uploadProgress > 0 && (
                     <div className="space-y-1">
                       <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>Uploading to your private media library…</span>
+                        <span>Uploading to project repository…</span>
                         <span>{uploadProgress}%</span>
                       </div>
                       <div className="w-full h-2 rounded-full bg-secondary overflow-hidden">
@@ -541,7 +561,7 @@ function ProfilePage() {
                     ) : (
                       <>
                         <Upload className="w-4 h-4" />
-                        <span>Upload to Cloud Vault</span>
+                        <span>Upload Project Media</span>
                       </>
                     )}
                   </button>
@@ -554,21 +574,25 @@ function ProfilePage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display text-lg font-bold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" /> Your Uploaded Media ({mediaList.length})
+                <Sparkles className="w-4 h-4 text-primary" /> Your Project Assets (
+                {mediaList.length})
               </h3>
-              <span className="text-xs text-muted-foreground">Stored securely in your private media library</span>
+              <span className="text-xs text-muted-foreground">
+                Stored securely in your client repository
+              </span>
             </div>
 
             {loadingMedia ? (
               <div className="p-12 text-center text-muted-foreground border border-border/50 rounded-lg">
-                Loading your media vault…
+                Loading your project media library…
               </div>
             ) : mediaList.length === 0 ? (
               <div className="p-12 text-center border border-border/50 edge-cut bg-card/40">
                 <Film className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-60" />
                 <p className="text-base font-semibold">No media uploaded yet</p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto">
-                  Use the upload tool above to store high-definition photos and videos of your projects.
+                  Use the upload tool above to store mockups, screen recordings, and assets for your
+                  web build.
                 </p>
               </div>
             ) : (
@@ -597,7 +621,7 @@ function ProfilePage() {
                             </button>
                           </div>
                           <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/80 text-white flex items-center gap-1">
-                            <VideoIcon className="w-3 h-3" /> Video
+                            <VideoIcon className="w-3 h-3" /> Video Demo
                           </span>
                         </>
                       ) : (
@@ -616,7 +640,7 @@ function ProfilePage() {
                             </span>
                           </button>
                           <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/80 text-white flex items-center gap-1">
-                            <ImageIcon className="w-3 h-3" /> Photo
+                            <ImageIcon className="w-3 h-3" /> Image Asset
                           </span>
                         </>
                       )}
@@ -624,8 +648,8 @@ function ProfilePage() {
                       {/* Delete button */}
                       <button
                         onClick={() => handleDeleteMedia(item)}
-                        className="absolute top-2 right-2 p-1.5 rounded-full bg-background/80 hover:bg-destructive text-muted-foreground hover:text-destructive-foreground opacity-0 group-hover:opacity-100 transition"
-                        title="Delete media"
+                        className="absolute top-2 right-2 p-1.5 rounded-full bg-background/80 hover:bg-destructive text-muted-foreground hover:text-destructive-foreground opacity-0 group-hover:opacity-100 transition cursor-pointer"
+                        title="Delete asset"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -636,7 +660,9 @@ function ProfilePage() {
                       <div>
                         <h4 className="font-semibold text-sm line-clamp-1">{item.title}</h4>
                         {item.description && (
-                          <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{item.description}</p>
+                          <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                            {item.description}
+                          </p>
                         )}
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-muted-foreground/70 pt-3 mt-3 border-t border-border/40">
@@ -658,7 +684,7 @@ function ProfilePage() {
       {activeTab === "activity" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="font-display text-lg font-semibold">Your Live Activity History</h2>
+            <h2 className="font-display text-lg font-semibold">Your Project Activity History</h2>
             <span className="text-xs text-muted-foreground">Logged securely in Firestore</span>
           </div>
 
@@ -671,7 +697,7 @@ function ProfilePage() {
               <Activity className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
               <p className="text-sm font-medium">No activity recorded yet.</p>
               <p className="text-xs text-muted-foreground mt-1">
-                Your sign-ins, photo uploads, video uploads, and inquiries will appear here.
+                Your sign-ins, project asset uploads, and service inquiries will appear here.
               </p>
             </div>
           ) : (
@@ -706,7 +732,7 @@ function ProfilePage() {
       {/* TAB 3: Profile Settings */}
       {activeTab === "settings" && (
         <div className="max-w-xl edge-cut border border-border/80 bg-card p-6 md:p-8">
-          <h2 className="font-display text-lg font-semibold mb-4">Account Information</h2>
+          <h2 className="font-display text-lg font-semibold mb-4">Client Portal Information</h2>
           {successMsg && (
             <div className="p-3 mb-4 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm">
               {successMsg}
@@ -714,7 +740,9 @@ function ProfilePage() {
           )}
           <form onSubmit={handleUpdateProfile} className="space-y-4">
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">Display Name</label>
+              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+                Display Name
+              </label>
               <input
                 type="text"
                 required
@@ -724,7 +752,9 @@ function ProfilePage() {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">Google Email</label>
+              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+                Google Email
+              </label>
               <input
                 type="email"
                 disabled
@@ -733,7 +763,9 @@ function ProfilePage() {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground">Role Permissions</label>
+              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+                Portal Access Role
+              </label>
               <div className="mt-1.5 flex gap-2 flex-wrap">
                 {userProfile?.roles?.map((r) => (
                   <span
@@ -769,7 +801,7 @@ function ProfilePage() {
               <h3 className="font-semibold text-base">{previewItem.title}</h3>
               <button
                 onClick={() => setPreviewItem(null)}
-                className="p-1 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition"
+                className="p-1 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

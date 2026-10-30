@@ -3,7 +3,11 @@ import { createContext, useContext, useEffect, useState } from "react";
 type Theme = "light" | "dark" | "system";
 const KEY = "abdi-theme";
 
-const ThemeContext = createContext<{ theme: Theme; setTheme: (t: Theme) => void; resolved: "light" | "dark" }>({
+const ThemeContext = createContext<{
+  theme: Theme;
+  setTheme: (t: Theme) => void;
+  resolved: "light" | "dark";
+}>({
   theme: "system",
   setTheme: () => {},
   resolved: "light",
@@ -22,22 +26,27 @@ function apply(theme: Theme): "light" | "dark" {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "system";
-    return (localStorage.getItem(KEY) as Theme) || "system";
-  });
-  const [resolved, setResolved] = useState<"light" | "dark">(() => {
-    if (theme === "system") return typeof window !== "undefined" && systemPrefersDark() ? "dark" : "light";
-    return theme;
-  });
+  const [theme, setThemeState] = useState<Theme>("system");
+  const [resolved, setResolved] = useState<"light" | "dark">("dark");
+
+  useEffect(() => {
+    const saved = (localStorage.getItem(KEY) as Theme) || "system";
+    setThemeState(saved);
+    setResolved(apply(saved));
+
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      const current = (localStorage.getItem(KEY) as Theme) || "system";
+      if (current === "system") {
+        setResolved(apply("system"));
+      }
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     setResolved(apply(theme));
-    if (theme !== "system") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => setResolved(apply("system"));
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, [theme]);
 
   const setTheme = (t: Theme) => {
@@ -45,7 +54,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(t);
   };
 
-  return <ThemeContext.Provider value={{ theme, setTheme, resolved }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, resolved }}>{children}</ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

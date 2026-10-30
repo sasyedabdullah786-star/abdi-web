@@ -23,7 +23,9 @@ export const generateSiteCopy = createServerFn({ method: "POST" })
       model,
       system:
         "You are a senior brand copywriter for Abd'i Studio, a one-craftsman web & design studio in Bengaluru building websites, e-commerce, and brand identity. Write in a confident, modern, founder-to-founder voice. Output ONLY the requested copy, no markdown, no preamble, no quotes.",
-      prompt: data.context ? `Existing content for context:\n${data.context}\n\nTask: ${data.prompt}` : data.prompt,
+      prompt: data.context
+        ? `Existing content for context:\n${data.context}\n\nTask: ${data.prompt}`
+        : data.prompt,
     });
 
     return { text: text.trim() };

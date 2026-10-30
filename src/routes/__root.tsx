@@ -14,7 +14,6 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "@/lib/theme";
-import { CartProvider } from "@/lib/cart";
 import { LocaleProvider } from "@/lib/locale";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Toaster } from "@/components/ui/sonner";
@@ -24,7 +23,6 @@ import { useSiteContentValue } from "@/lib/site-content";
 import { Preloader } from "@/components/site/Preloader";
 import { PageTransition, ScrollReveal } from "@/components/site/Reveal";
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -32,10 +30,13 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-display text-gradient-gold">404</h1>
         <h2 className="mt-4 text-xl text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          This page slipped through our vault. Let's get you back to the collection.
+          This page was not found. Let's get you back to our studio portfolio.
         </p>
         <div className="mt-6">
-          <Link to="/" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+          >
             Return Home
           </Link>
         </div>
@@ -51,12 +52,25 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-display text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Something went wrong. Please try again.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong. Please try again.
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground hover:opacity-90">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground hover:opacity-90"
+          >
             Try again
           </button>
-          <a href="/" className="rounded-full border border-border px-5 py-2 text-sm hover:bg-accent/10">Go home</a>
+          <a
+            href="/"
+            className="rounded-full border border-border px-5 py-2 text-sm hover:bg-accent/10"
+          >
+            Go home
+          </a>
         </div>
       </div>
     </div>
@@ -69,10 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ABDI X CODE — Website Development Agency" },
-      { name: "description", content: "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman." },
+      {
+        name: "description",
+        content:
+          "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman.",
+      },
       { name: "author", content: "Syed Abdulla" },
       { property: "og:title", content: "ABDI X CODE — Website Development Agency" },
-      { property: "og:description", content: "Custom web development, e-commerce, and brand design by Syed Abdulla." },
+      {
+        property: "og:description",
+        content: "Custom web development, e-commerce, and brand design by Syed Abdulla.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ABDI X CODE" },
       { name: "twitter:card", content: "summary" },
@@ -82,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -96,7 +120,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: 'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}' }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}',
+          }}
+        />
       </head>
       <body>
         {children}
@@ -122,9 +151,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider><AuthProvider>
-        <LocaleProvider>
-          <CartProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <LocaleProvider>
             <div className="min-h-screen flex flex-col">
               <Preloader />
               <ScrollReveal />
@@ -140,11 +169,10 @@ function RootComponent() {
               <Toaster richColors position="top-center" />
               <WhatsAppFab />
             </div>
-          </CartProvider>
-        </LocaleProvider>
-      </AuthProvider></ThemeProvider>
+          </LocaleProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
-
   );
 }
 

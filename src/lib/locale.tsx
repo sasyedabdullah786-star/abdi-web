@@ -35,27 +35,40 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const c = (typeof window !== "undefined" && localStorage.getItem("currency")) as Currency | null;
-    const l = (typeof window !== "undefined" && localStorage.getItem("language")) as Language | null;
+    const c = (typeof window !== "undefined" &&
+      localStorage.getItem("currency")) as Currency | null;
+    const l = (typeof window !== "undefined" &&
+      localStorage.getItem("language")) as Language | null;
     if (c && c in CURRENCIES) setCurrencyState(c);
     if (l && l in LANGUAGES) setLanguageState(l);
   }, []);
 
-  const setCurrency = (c: Currency) => { setCurrencyState(c); localStorage.setItem("currency", c); };
+  const setCurrency = (c: Currency) => {
+    setCurrencyState(c);
+    localStorage.setItem("currency", c);
+  };
   const setLanguage = (l: Language) => {
-    setLanguageState(l); localStorage.setItem("language", l);
+    setLanguageState(l);
+    localStorage.setItem("language", l);
     if (typeof document !== "undefined") document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   };
 
   const formatPrice = (amount: number, sourceCurrency: Currency | string | null = "USD") => {
-    const source = sourceCurrency && sourceCurrency in CURRENCIES ? CURRENCIES[sourceCurrency as Currency] : CURRENCIES.USD;
+    const source =
+      sourceCurrency && sourceCurrency in CURRENCIES
+        ? CURRENCIES[sourceCurrency as Currency]
+        : CURRENCIES.USD;
     const target = CURRENCIES[currency];
     const v = (amount / source.rate) * target.rate;
     const symbol = target.symbol;
-    return `${symbol}${v.toLocaleString(undefined, { maximumFractionDigits: v < 10 ? 2 : 0 })}`;
+    return `${symbol}${v.toLocaleString("en-US", { maximumFractionDigits: v < 10 ? 2 : 0 })}`;
   };
 
-  return <LocaleCtx.Provider value={{ currency, language, setCurrency, setLanguage, formatPrice }}>{children}</LocaleCtx.Provider>;
+  return (
+    <LocaleCtx.Provider value={{ currency, language, setCurrency, setLanguage, formatPrice }}>
+      {children}
+    </LocaleCtx.Provider>
+  );
 }
 
 export function useLocale() {

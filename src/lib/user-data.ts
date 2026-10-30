@@ -10,7 +10,14 @@ export interface UserActivity {
   id?: string;
   userId: string;
   userEmail: string;
-  type: "login" | "upload_photo" | "upload_video" | "inquiry" | "order" | "profile_update" | "admin_action";
+  type:
+    | "login"
+    | "upload_photo"
+    | "upload_video"
+    | "inquiry"
+    | "order"
+    | "profile_update"
+    | "admin_action";
   title: string;
   description: string;
   timestamp: string;
@@ -48,7 +55,7 @@ export async function logUserActivity(
   userEmail: string,
   type: UserActivity["type"],
   title: string,
-  description: string
+  description: string,
 ) {
   try {
     if (typeof window === "undefined" || !userId) return;
@@ -85,7 +92,7 @@ export async function getUserActivities(userId: string): Promise<UserActivity[]>
 export async function saveUserMedia(
   userId: string,
   userEmail: string,
-  media: Omit<UserMediaItem, "id" | "userId" | "userEmail" | "createdAt">
+  media: Omit<UserMediaItem, "id" | "userId" | "userEmail" | "createdAt">,
 ): Promise<UserMediaItem> {
   const item: UserMediaItem = {
     userId,
@@ -158,7 +165,7 @@ export async function deleteUserMedia(mediaId: string): Promise<void> {
 export async function syncUserProfile(
   user: { uid: string; email: string; displayName?: string; photoURL?: string },
   // Kept for call-site compatibility; roles now come only from the database.
-  _isSuperAdminOverride = false
+  _isSuperAdminOverride = false,
 ): Promise<UserProfileData> {
   const uid = user.uid;
   const email = user.email || "";

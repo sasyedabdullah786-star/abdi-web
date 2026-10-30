@@ -11,5 +11,12 @@ export const Route = createFileRoute("/projects")({
     ],
     links: [{ rel: "canonical", href: "/projects" }],
   }),
-  component: () => <WorkGrid kind="project" eyebrow="In motion" title="Projects" intro="Live builds and ongoing engagements." />,
+  component: () => (
+    <WorkGrid
+      kind="project"
+      eyebrow="In motion"
+      title="Projects"
+      intro="Live builds and ongoing engagements."
+    />
+  ),
 });

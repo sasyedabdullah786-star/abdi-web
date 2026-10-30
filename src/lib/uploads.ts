@@ -8,22 +8,22 @@ export function storageProxyUrl(bucket: string, path: string) {
 export type MediaUploadType = "photo" | "video" | "certificate" | "banner";
 
 export interface UploadOptions {
+  bucket?: string;
   folder?: string;
   onProgress?: (progressPercent: number) => void;
   maxSizeBytes?: number;
 }
 
-/** Upload a photo, video or PDF to Lovable Cloud storage. */
-export async function uploadPhotoOrVideo(
-  file: File,
-  options: UploadOptions = {}
-): Promise<string> {
+/** Upload agency media, project assets, photos, videos or documents to storage. */
+export async function uploadPhotoOrVideo(file: File, options: UploadOptions = {}): Promise<string> {
   const isVideo = file.type.startsWith("video/");
   const isPdf = file.type === "application/pdf";
   const isImage = file.type.startsWith("image/");
 
   if (!isImage && !isVideo && !isPdf) {
-    throw new Error("Only images (JPEG, PNG, WEBP), videos (MP4, WEBM, MOV), and PDF certificates are supported.");
+    throw new Error(
+      "Only images (JPEG, PNG, WEBP), videos (MP4, WEBM, MOV), and PDF documents are supported.",
+    );
   }
 
   // Max sizes: 100MB for video, 20MB for images/PDFs
@@ -33,13 +33,19 @@ export async function uploadPhotoOrVideo(
   if (file.size > maxAllowed) {
     const sizeInMB = Math.round(maxAllowed / (1024 * 1024));
     throw new Error(
-      isVideo ? `Video exceeds the ${sizeInMB}MB limit. Please upload a smaller video clip.` : `File exceeds the ${sizeInMB}MB limit. Please compress the file and try again.`
+      isVideo
+        ? `Video exceeds the ${sizeInMB}MB limit. Please upload a smaller video clip.`
+        : `File exceeds the ${sizeInMB}MB limit. Please compress the file and try again.`,
     );
   }
 
-  const bucket = isPdf ? "certificates" : "product-images";
-  const folder = options.folder || (isVideo ? "videos" : isPdf ? "certificates" : "photos");
-  const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+  // Default shared storage bucket is product-images
+  const bucket = options.bucket || "product-images";
+  // Default storage folders: agency-media for general uploads and portfolio-uploads for documents/media
+  const folder =
+    options.folder || (isVideo ? "agency-media" : isPdf ? "portfolio-uploads" : "agency-media");
+  const ext =
+    (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
 
   options.onProgress?.(15);
@@ -53,7 +59,8 @@ export async function uploadPhotoOrVideo(
       });
       if (!error) {
         options.onProgress?.(100);
-        return storageProxyUrl(bucket, path);
+        const { data: pubData } = supabase.storage.from(bucket).getPublicUrl(path);
+        return pubData?.publicUrl || storageProxyUrl(bucket, path);
       }
       console.warn("[Upload] Storage upload error, using inline fallback:", error);
     }
@@ -80,5 +87,9 @@ export async function uploadPhotoOrVideo(
 
 /** Legacy adapter for bucket upload */
 export async function uploadToBucket(bucket: string, file: File, folder: string): Promise<string> {
-  return uploadPhotoOrVideo(file, { folder });
+  return uploadPhotoOrVideo(file, {
+    bucket: bucket || "product-images",
+    folder: folder || "agency-media",
+  });
 }
+

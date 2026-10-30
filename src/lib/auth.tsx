@@ -48,7 +48,11 @@ async function applyUser(u: {
   const email = u.email || "";
   const meta = u.user_metadata ?? {};
   const displayName =
-    (meta.full_name as string) || (meta.display_name as string) || (meta.name as string) || email.split("@")[0] || "Member";
+    (meta.full_name as string) ||
+    (meta.display_name as string) ||
+    (meta.name as string) ||
+    email.split("@")[0] ||
+    "Member";
   const photoURL = (meta.avatar_url as string) || (meta.picture as string) || "";
 
   const profile = await syncUserProfile({ uid: u.id, email, displayName, photoURL });
@@ -80,7 +84,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem(LEGACY_SESSION_KEY);
     }
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT") {
         setUser(null);
         setSession(null);
