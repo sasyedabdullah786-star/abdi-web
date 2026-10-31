@@ -14,7 +14,7 @@ export interface UploadOptions {
   maxSizeBytes?: number;
 }
 
-/** Upload agency media, project assets, photos, videos or documents to storage. */
+/** Upload agency media, project assets, photos, videos or documents directly to Supabase Storage. */
 export async function uploadPhotoOrVideo(file: File, options: UploadOptions = {}): Promise<string> {
   const isVideo = file.type.startsWith("video/");
   const isPdf = file.type === "application/pdf";
@@ -48,41 +48,30 @@ export async function uploadPhotoOrVideo(file: File, options: UploadOptions = {}
     (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
 
-  options.onProgress?.(15);
+  options.onProgress?.(20);
 
-  try {
-    const { data: sess } = await supabase.auth.getSession();
-    if (sess?.session) {
-      const { error } = await supabase.storage.from(bucket).upload(path, file, {
-        upsert: true,
-        contentType: file.type || "application/octet-stream",
-      });
-      if (!error) {
-        options.onProgress?.(100);
-        const { data: pubData } = supabase.storage.from(bucket).getPublicUrl(path);
-        return pubData?.publicUrl || storageProxyUrl(bucket, path);
-      }
-      console.warn("[Upload] Storage upload error, using inline fallback:", error);
-    }
-  } catch (err) {
-    console.warn("[Upload] Storage unavailable, using inline fallback:", err);
+  const { data: sess } = await supabase.auth.getSession();
+  if (!sess?.session) {
+    throw new Error("Authentication required: Please sign in to upload media to cloud storage.");
   }
 
-  options.onProgress?.(60);
+  options.onProgress?.(50);
 
-  // Resilient fallback: embed the file inline so the workflow never fails.
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      options.onProgress?.(100);
-      resolve(reader.result as string);
-    };
-    reader.onerror = () => {
-      options.onProgress?.(100);
-      resolve(URL.createObjectURL(file));
-    };
-    reader.readAsDataURL(file);
+  const { error } = await supabase.storage.from(bucket).upload(path, file, {
+    upsert: true,
+    contentType: file.type || "application/octet-stream",
   });
+
+  if (error) {
+    console.error("[Upload] Supabase Storage upload error:", error);
+    throw new Error(`Cloud storage upload failed: ${error.message}`);
+  }
+
+  options.onProgress?.(100);
+
+  const { data: pubData } = supabase.storage.from(bucket).getPublicUrl(path);
+  // Return the public URL if accessible, otherwise the storage proxy URL
+  return pubData?.publicUrl || storageProxyUrl(bucket, path);
 }
 
 /** Legacy adapter for bucket upload */
@@ -92,4 +81,3 @@ export async function uploadToBucket(bucket: string, file: File, folder: string)
     folder: folder || "agency-media",
   });
 }
-

@@ -64,6 +64,12 @@ export function BannerCarousel() {
                 alt={b.title ?? "Banner"}
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.includes("/assets/brand/abdi-xcode-banner.png")) {
+                    target.src = "/assets/brand/abdi-xcode-banner.png";
+                  }
+                }}
               />
               {(b.title || b.subtitle) && (
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent flex flex-col justify-end p-6 md:p-10">

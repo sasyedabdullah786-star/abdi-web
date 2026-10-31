@@ -820,6 +820,12 @@ function ProfilePage() {
                   src={previewItem.url}
                   alt={previewItem.title}
                   className="w-full max-h-[70vh] object-contain"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.src.includes("/assets/brand/abdi-xcode-banner.png")) {
+                      target.src = "/assets/brand/abdi-xcode-banner.png";
+                    }
+                  }}
                 />
               )}
             </div>

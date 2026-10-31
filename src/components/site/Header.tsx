@@ -32,11 +32,17 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative w-11 h-11 edge-cut border border-primary/40 bg-card overflow-hidden">
             <img
-              src={activeLogo.url}
+              src={activeLogo?.url || "/assets/brand/abdi-xcode-badge.png"}
               alt={`${brandName} logo`}
               className="w-full h-full object-cover transition"
               width={44}
               height={44}
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (!target.src.includes("/assets/brand/abdi-xcode-badge.png")) {
+                  target.src = "/assets/brand/abdi-xcode-badge.png";
+                }
+              }}
             />
             <span className="absolute inset-0 scanlines opacity-60" />
           </div>

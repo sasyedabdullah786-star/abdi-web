@@ -15,7 +15,6 @@ function createSupabaseClient() {
     process.env.SUPABASE_PUBLISHABLE_KEY ||
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNseXdmem9senhvaHJ3a252am1rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2OTI4OTEsImV4cCI6MjA5NzI2ODg5MX0.C3JLlrnrF55JGA5wQ_KkN9knVlblot7IN2iWipof4Uo";
 
-
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
       storage: brokeredPreviewStorage(),

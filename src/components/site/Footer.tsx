@@ -96,14 +96,9 @@ export function Footer() {
       <div className="border-t border-border/40">
         <div className="container-luxe py-6 flex flex-col sm:flex-row gap-3 justify-between items-center text-xs text-muted-foreground">
           <p>{`© ${new Date().getFullYear()} ${footer.copyright ?? "ABDI X CODE · All rights reserved"}`}</p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-mono text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Lovable Cloud Connected (clywfzolzxohrwknvjmk)</span>
-          </div>
           <p>Founder: Syed Abdulla</p>
         </div>
       </div>
-
     </footer>
   );
 }

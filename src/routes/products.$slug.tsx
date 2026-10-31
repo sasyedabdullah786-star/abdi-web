@@ -197,7 +197,17 @@ function ProductPage() {
         <div className="order-1 lg:order-2">
           <div className="relative aspect-video lg:aspect-[4/3] rounded-lg overflow-hidden bg-card border border-border/60 glow-card">
             {allImages[active] ? (
-              <img src={allImages[active]} alt={p.name} className="w-full h-full object-cover" />
+              <img
+                src={allImages[active]}
+                alt={p.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.includes("/assets/brand/abdi-xcode-banner.png")) {
+                    target.src = "/assets/brand/abdi-xcode-banner.png";
+                  }
+                }}
+              />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                 <Code2 className="w-16 h-16 text-primary/40" />
@@ -216,7 +226,12 @@ function ProductPage() {
               <div className="p-3 bg-secondary/50 text-xs text-muted-foreground font-mono flex items-center gap-2">
                 <Terminal className="w-3.5 h-3.5 text-primary" /> Architecture &amp; Demo Video
               </div>
-              <video controls src={p.videoUrl} className="w-full" />
+              <video
+                controls
+                src={p.videoUrl}
+                poster="/assets/brand/abdi-xcode-banner.png"
+                className="w-full"
+              />
             </div>
           )}
         </div>

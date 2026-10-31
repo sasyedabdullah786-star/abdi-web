@@ -40,11 +40,17 @@ export function Preloader() {
       <div className="relative flex flex-col items-center gap-8">
         <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden logo-reveal">
           <img
-            src={activeLogo.url}
+            src={activeLogo?.url || "/assets/brand/abdi-xcode-badge.png"}
             alt="ABDI X CODE logo"
             className="w-full h-full object-contain"
             width={224}
             height={224}
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (!target.src.includes("/assets/brand/abdi-xcode-badge.png")) {
+                target.src = "/assets/brand/abdi-xcode-badge.png";
+              }
+            }}
           />
           <span className="absolute inset-0 logo-sheen" />
         </div>

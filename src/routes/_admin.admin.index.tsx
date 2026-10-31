@@ -42,7 +42,7 @@ function Dash() {
       const elapsed = Math.round(performance.now() - start);
       if (error) throw error;
       setPingMs(elapsed);
-      toast.success(`Lovable Cloud Backend responded in ${elapsed}ms! Live database is healthy.`);
+      toast.success(`Production Backend responded in ${elapsed}ms! Live database is healthy.`);
       refetch();
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Connection check failed";
@@ -57,7 +57,7 @@ function Dash() {
       <div>
         <h1 className="font-display text-4xl">Dashboard</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Overview of agency services, inquiries, and shared Lovable Cloud database status.
+          Overview of agency services, inquiries, and shared cloud database status.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ function Dash() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                 <h2 className="font-display font-semibold text-lg text-emerald-400">
-                  Lovable Cloud Database Connected
+                  Production Cloud Database Connected
                 </h2>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   LIVE
@@ -109,7 +109,9 @@ function Dash() {
               disabled={testingPing || isFetching}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono transition disabled:opacity-50 cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${testingPing || isFetching ? "animate-spin" : ""}`} />
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${testingPing || isFetching ? "animate-spin" : ""}`}
+              />
               {testingPing ? "Pinging..." : "Test Live Connection"}
             </button>
           </div>

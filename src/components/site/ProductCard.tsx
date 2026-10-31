@@ -11,10 +11,16 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative aspect-square overflow-hidden rounded-lg bg-card border border-border/60 glow-card">
           <img
-            src={product.image}
+            src={product.image || "/assets/brand/abdi-xcode-banner.png"}
             alt={product.name}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (!target.src.includes("/assets/brand/abdi-xcode-banner.png")) {
+                target.src = "/assets/brand/abdi-xcode-banner.png";
+              }
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-background/70 backdrop-blur text-[10px] uppercase tracking-wider text-primary border border-primary/30">

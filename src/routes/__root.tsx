@@ -120,10 +120,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              '#lovable-badge, #lovable-badge *, #lovable-badge-close, #lovable-badge-container, [id*="lovable-badge"], [class*="lovable-badge"], .lovable-badge, a[href*="lovable.dev"], div:has(> a[href*="lovable.dev"]), div:has(> [id*="lovable-badge"]) { display: none !important; visibility: hidden !important; pointer-events: none !important; opacity: 0 !important; width: 0 !important; height: 0 !important; max-width: 0 !important; max-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; clip: rect(0,0,0,0) !important; overflow: hidden !important; }',
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}',
+              'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){};(()=>{const r=()=>{const e=document.querySelectorAll("#lovable-badge, #lovable-badge-close, #lovable-badge-container, [id*=\\"lovable-badge\\"], [class*=\\"lovable-badge\\"], .lovable-badge, a[href*=\\"lovable.dev\\"]");e.forEach(el=>{const p=el.closest("[id*=\\"lovable\\"]")||el;p.remove()})};r();if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",r)}new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true})})();',
           }}
         />
       </head>

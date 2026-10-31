@@ -3,6 +3,12 @@
 
 @source "../src";
 
+#lovable-badge {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -443,4 +449,30 @@ a:active, button:active { transform: translateY(1px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wa-theme .wa-bubble { animation: none !important; }
+}
+
+/* Completely remove the Lovable branding widget, parent container, and floating close button */
+#lovable-badge,
+#lovable-badge *,
+#lovable-badge-close,
+#lovable-badge-container,
+[id*="lovable-badge"],
+[class*="lovable-badge"],
+.lovable-badge,
+a[href*="lovable.dev"],
+div:has(> a[href*="lovable.dev"]),
+div:has(> [id*="lovable-badge"]) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  overflow: hidden !important;
 }
