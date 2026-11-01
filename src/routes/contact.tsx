@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, MessageCircle, Clock, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Magnetic } from "@/components/site/Magnetic";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "WhatsApp, email, or the form — pick whichever's easiest.",
       },
+      { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
@@ -52,21 +54,29 @@ function Contact() {
   }
 
   return (
-    <div className="container-luxe py-20">
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <div className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Start a project</div>
-        <h1 className="font-display text-5xl md:text-6xl">Let's talk</h1>
-        <p className="mt-5 text-muted-foreground">
+    <div className="container-luxe py-20 lg:py-28">
+      <div className="max-w-3xl mb-16">
+        <div className="mono-label text-primary mb-3 eyebrow-rule">// Start a project</div>
+        <h1 className="reveal-in font-display font-bold uppercase leading-[1.0] tracking-tight text-5xl md:text-7xl">
+          <span className="reveal-mask">
+            <span className="reveal-line">Let's talk.</span>
+          </span>
+        </h1>
+        <p className="mt-6 text-muted-foreground text-lg max-w-2xl leading-relaxed">
           Tell us about your idea, your deadline, and your dream stack. We reply within 24 hours.
         </p>
       </div>
 
       <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10">
-        <div className="rounded-2xl border border-border/60 bg-card/40 p-8 md:p-10">
-          <h2 className="font-display text-2xl mb-6">Send an inquiry</h2>
+        <div className="edge-cut border border-border/60 bg-card/40 p-8 md:p-10">
+          <h2 className="font-display font-semibold uppercase tracking-wide text-xl mb-7">
+            Send an inquiry
+          </h2>
           {sent ? (
             <div className="py-16 text-center">
-              <div className="text-gradient-gold font-display text-3xl">Thank you</div>
+              <div className="text-gradient-gold font-display text-3xl font-bold uppercase">
+                Thank you
+              </div>
               <p className="text-muted-foreground mt-3">We'll respond within 24 hours.</p>
             </div>
           ) : (
@@ -82,23 +92,25 @@ function Contact() {
                 placeholder="e.g. Marketing site, Shopify store, brand identity"
               />
               <div>
-                <label className="block text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
+                <label className="block mono-label text-muted-foreground mb-2">
                   Tell us more
                 </label>
                 <textarea
                   name="message"
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg bg-background border border-border focus:border-primary focus:outline-none transition"
+                  className="w-full px-4 py-3 edge-cut bg-background border border-border focus:border-primary focus:outline-none transition"
                 />
               </div>
-              <button
-                type="submit"
-                disabled={busy}
-                className="mt-2 inline-flex justify-center items-center h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium glow-gold hover:opacity-90 disabled:opacity-50"
-              >
-                {busy ? "Sending…" : "Send inquiry"}
-              </button>
+              <Magnetic className="mt-2 justify-self-start">
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="inline-flex justify-center items-center gap-2 h-12 px-9 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-medium uppercase text-sm tracking-[0.08em] glow-gold disabled:opacity-50"
+                >
+                  {busy ? "Sending…" : "Send inquiry"} <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </Magnetic>
             </form>
           )}
         </div>
@@ -144,12 +156,10 @@ function Input({
 }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <label className="block text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-        {label}
-      </label>
+      <label className="block mono-label text-muted-foreground mb-2">{label}</label>
       <input
         {...props}
-        className="w-full px-4 h-11 rounded-lg bg-background border border-border focus:border-primary focus:outline-none transition"
+        className="w-full px-4 h-11 edge-cut bg-background border border-border focus:border-primary focus:outline-none transition"
       />
     </div>
   );
@@ -167,12 +177,12 @@ function ContactCard({
   link?: string;
 }) {
   const inner = (
-    <div className="flex gap-4 p-5 rounded-xl border border-border/60 bg-card/40 hover:border-primary/50 transition">
-      <div className="w-10 h-10 rounded-full bg-primary/10 text-primary grid place-items-center shrink-0">
+    <div className="flex gap-4 p-5 edge-cut border border-border/60 bg-card/40 hover:border-primary/50 transition group">
+      <div className="w-10 h-10 edge-cut bg-primary/10 text-primary grid place-items-center shrink-0 group-hover:bg-primary/20 transition">
         <Icon className="w-4 h-4" />
       </div>
-      <div>
-        <div className="text-xs uppercase tracking-[0.2em] text-primary mb-1">{title}</div>
+      <div className="min-w-0">
+        <div className="mono-label text-primary mb-1">{title}</div>
         {lines.map((l) => (
           <div key={l} className="text-sm text-foreground/85">
             {l}

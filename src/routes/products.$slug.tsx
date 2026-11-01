@@ -195,7 +195,7 @@ function ProductPage() {
 
         {/* Main Media Showcase */}
         <div className="order-1 lg:order-2">
-          <div className="relative aspect-video lg:aspect-[4/3] rounded-lg overflow-hidden bg-card border border-border/60 glow-card">
+          <div className="relative aspect-video lg:aspect-[4/3] edge-cut overflow-hidden bg-card border border-border/60 glow-card">
             {allImages[active] ? (
               <img
                 src={allImages[active]}
@@ -246,10 +246,8 @@ function ProductPage() {
             <span className="text-primary font-mono text-xs">{p.availability}</span>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 text-xs text-primary">
-            <span className="text-amber-400">★★★★★</span>
-            <span className="text-muted-foreground">Verified ABDI X CODE Engineering Standard</span>
-          </div>
+          <div className="mt-4 hidden" aria-hidden="true" />
+
 
           {/* Pricing & Scope Card */}
           <div className="mt-6 rounded-lg border border-border/60 bg-card/60 p-5 shadow-lg">
@@ -294,14 +292,14 @@ function ProductPage() {
               href={`https://wa.me/919945485104?text=${waMessage}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-semibold glow-gold hover:opacity-90 transition text-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 h-12 edge-cut bg-gradient-to-r from-[var(--gold-soft)] to-[var(--gold)] text-primary-foreground font-semibold glow-gold hover:opacity-90 transition text-sm cursor-pointer uppercase tracking-[0.08em]"
             >
               <MessageCircle className="w-4 h-4" /> Inquire on WhatsApp
             </a>
 
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full border border-primary/50 text-primary hover:bg-primary/10 transition text-sm font-medium"
+              className="inline-flex items-center justify-center gap-2 px-7 h-12 edge-cut border border-primary/50 text-primary hover:bg-primary/10 transition text-sm font-medium"
             >
               <span>Schedule Discovery Call</span>
               <ArrowRight className="w-4 h-4" />
@@ -309,14 +307,14 @@ function ProductPage() {
 
             <button
               onClick={handleShare}
-              className="inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full border border-border hover:border-primary hover:text-primary transition text-xs text-muted-foreground"
+              className="inline-flex items-center justify-center gap-2 px-5 h-10 edge-cut border border-border hover:border-primary hover:text-primary transition text-xs text-muted-foreground"
             >
               <Share2 className="w-3.5 h-3.5" /> Share Service Link
             </button>
           </div>
 
           {/* Specifications Table */}
-          <div className="mt-8 rounded-xl border border-border/60 overflow-hidden bg-card/40">
+          <div className="mt-8 edge-cut border border-border/60 overflow-hidden bg-card/40">
             <div className="px-5 py-3 bg-secondary/40 text-xs uppercase tracking-[0.2em] text-primary font-semibold flex items-center gap-2">
               <Layers className="w-3.5 h-3.5" /> Service / Project Details
             </div>
