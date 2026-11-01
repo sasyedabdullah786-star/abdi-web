@@ -48,13 +48,15 @@ export function WorkGrid({
   });
 
   return (
-    <div className="container-luxe py-20">
-      <div className="max-w-2xl mb-12">
-        <div className="mono-label text-primary mb-3">// {eyebrow}</div>
-        <h1 className="font-display font-bold uppercase text-5xl md:text-6xl leading-[1.05]">
+    <div className="container-luxe py-20 lg:py-28">
+      <div className="max-w-3xl mb-14">
+        <div className="mono-label text-primary mb-3 eyebrow-rule">// {eyebrow}</div>
+        <h1 className="font-display font-bold uppercase text-5xl md:text-7xl leading-[1.0] tracking-tight">
           {title}
         </h1>
-        {intro && <p className="mt-5 text-muted-foreground text-lg leading-relaxed">{intro}</p>}
+        {intro && (
+          <p className="mt-6 text-muted-foreground text-lg leading-relaxed max-w-2xl">{intro}</p>
+        )}
       </div>
       {isLoading ? (
         <div className="mono-label text-muted-foreground">Loading…</div>
@@ -65,7 +67,7 @@ export function WorkGrid({
           from the admin panel.
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
           {items.map((it) => (
             <WorkCard key={it.id} item={it} kind={kind} />
           ))}

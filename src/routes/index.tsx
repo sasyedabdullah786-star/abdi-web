@@ -137,7 +137,7 @@ function Home() {
       {/* TESTIMONIALS */}
       <section className="container-luxe py-24">
         <div className="text-center mb-12">
-          <div className="mono-label text-primary mb-3 justify-center eyebrow-rule justify-center after:hidden">// Signal from clients</div>
+          <div className="mono-label text-primary mb-3">// Signal from clients</div>
           <h2 className="font-display font-bold uppercase text-4xl md:text-6xl leading-[1.02]">
             From the founders we've built for
           </h2>
@@ -191,7 +191,7 @@ function Home() {
               <Magnetic>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-9 h-13 h-12 edge-cut bg-primary text-primary-foreground font-medium uppercase text-sm tracking-[0.08em] glow-gold"
+                  className="inline-flex items-center gap-2 px-9 h-12 edge-cut bg-primary text-primary-foreground font-medium uppercase text-sm tracking-[0.08em] glow-gold"
                 >
                   {cta.primary ?? "Start your project"} <ArrowRight className="w-4 h-4" />
                 </Link>
