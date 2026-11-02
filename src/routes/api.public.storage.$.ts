@@ -29,14 +29,17 @@ function getMimeType(path: string): string {
   }
 }
 
-function handleRangeBuffer(
-  buf: Uint8Array,
-  contentType: string,
-  rangeHeader: string | null,
-): Response {
-  const total = buf.length;
+function bufferToArrayBuffer(buf: Uint8Array): ArrayBuffer {
+  return buf.buffer.slice(
+    buf.byteOffset,
+    buf.byteOffset + buf.byteLength,
+  ) as ArrayBuffer;
+}
+
+function handleRangeBuffer(data: ArrayBuffer, contentType: string, rangeHeader: string | null): Response {
+  const total = data.byteLength;
   if (!rangeHeader || !rangeHeader.startsWith("bytes=")) {
-    return new Response(buf, {
+    return new Response(data, {
       status: 200,
       headers: {
         "content-type": contentType,
@@ -53,7 +56,7 @@ function handleRangeBuffer(
   const end = parts[1] ? parseInt(parts[1], 10) : total - 1;
   const boundedEnd = Math.min(Math.max(start, end), total - 1);
   const chunkSize = boundedEnd - start + 1;
-  const chunk = buf.subarray(start, boundedEnd + 1);
+  const chunk = data.slice(start, boundedEnd + 1);
 
   return new Response(chunk, {
     status: 206,
@@ -90,8 +93,7 @@ export const Route = createFileRoute("/api/public/storage/$")({
           const { data, error } = await supabaseAdmin.storage.from(bucket).download(path);
           if (!error && data) {
             const arr = await data.arrayBuffer();
-            const buf = new Uint8Array(arr);
-            return handleRangeBuffer(buf, data.type || mimeType, rangeHeader);
+            return handleRangeBuffer(arr, data.type || mimeType, rangeHeader);
           }
         } catch (e) {
           console.warn("[Storage API] Direct Supabase download attempt:", e);
@@ -125,9 +127,8 @@ export const Route = createFileRoute("/api/public/storage/$")({
 
               if (res.ok || res.status === 206) {
                 const arr = await res.arrayBuffer();
-                const buf = new Uint8Array(arr);
                 const ct = res.headers.get("content-type") || mimeType;
-                return handleRangeBuffer(buf, ct, rangeHeader);
+                return handleRangeBuffer(arr, ct, rangeHeader);
               }
             }
           }
@@ -144,16 +145,14 @@ export const Route = createFileRoute("/api/public/storage/$")({
         if (isVideo) {
           const videoPath = join(process.cwd(), "public/assets/brand/abdi-xcode-promo.mp4");
           if (fs.existsSync(videoPath)) {
-            const buf = fs.readFileSync(videoPath);
-            return handleRangeBuffer(new Uint8Array(buf), "video/mp4", rangeHeader);
+            return handleRangeBuffer(bufferToArrayBuffer(fs.readFileSync(videoPath)), "video/mp4", rangeHeader);
           }
         }
 
         if (isImage) {
           const imgPath = join(process.cwd(), "public/assets/brand/abdi-xcode-banner.png");
           if (fs.existsSync(imgPath)) {
-            const buf = fs.readFileSync(imgPath);
-            return handleRangeBuffer(new Uint8Array(buf), "image/png", rangeHeader);
+            return handleRangeBuffer(bufferToArrayBuffer(fs.readFileSync(imgPath)), "image/png", rangeHeader);
           }
         }
 

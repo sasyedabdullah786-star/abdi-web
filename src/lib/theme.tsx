@@ -27,7 +27,13 @@ function apply(theme: Theme): "light" | "dark" {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("dark");
+  // Initial resolved value mirrors the blocking head script: the .dark class
+  // is applied to <html> before first paint, so read it instead of guessing.
+  const [resolved, setResolved] = useState<"light" | "dark">(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light",
+  );
 
   useEffect(() => {
     const saved = (localStorage.getItem(KEY) as Theme) || "system";
