@@ -8,40 +8,47 @@ import { useTheme } from "@/lib/theme";
 export function Preloader() {
   const { resolved } = useTheme();
   const isDark = resolved === "dark";
-  const activeLogo = isDark ? nightLogoAsset : logoAsset;
   const revealVideo = isDark ? revealNight : revealDay;
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  // `ready` activates the cinematic video layer (client-only, motion allowed).
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
 
-  // Cinematic reveal: hide when the video finishes (or on tap to skip).
+  // Activate the video after mount so the theme (already applied pre-paint
+  // by the head script) picks the right reveal — no theme flash.
   useEffect(() => {
-    if (videoFailed) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setReady(true);
+  }, []);
+
+  // Video lifecycle: hide the intro when the reveal ends. Safety cap so the
+  // visitor is never trapped behind the intro.
+  useEffect(() => {
+    if (!ready) return;
     const v = videoRef.current;
     if (!v) return;
-
     const finish = () => setDone(true);
     v.addEventListener("ended", finish);
-    // Safety cap: never trap the visitor behind the intro.
     const cap = setTimeout(finish, 9500);
     return () => {
       v.removeEventListener("ended", finish);
       clearTimeout(cap);
     };
-  }, [videoFailed]);
+  }, [ready]);
 
-  // Static logo fallback timing (reduced-motion or video error).
+  // Static branded fallback timing (SSR, reduced motion, or video error).
   useEffect(() => {
-    if (!videoFailed) return;
+    if (ready) return;
     const t1 = setTimeout(() => setDone(true), 2200);
     const t2 = setTimeout(() => setHidden(true), 3000);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [videoFailed]);
+  }, [ready]);
 
   // Fade-out window: remove from DOM once the fade completes.
   useEffect(() => {
@@ -59,8 +66,6 @@ export function Preloader() {
 
   if (hidden) return null;
 
-  const showVideo = !videoFailed;
-
   return (
     <div
       className={`fixed inset-0 z-[100] grid place-items-center bg-background transition-opacity duration-700 ${
@@ -70,7 +75,50 @@ export function Preloader() {
       onClick={() => setDone(true)}
       role="presentation"
     >
-      {showVideo ? (
+      {/* Static branded layer — renders on the server, correct logo via CSS */}
+      <div
+        className={`absolute inset-0 grid place-items-center transition-opacity duration-700 ${
+          playing ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <div className="absolute inset-0 preloader-scan" />
+        <div className="absolute w-[520px] h-[520px] max-w-[90vw] max-h-[90vw] rounded-full bg-primary/10 blur-3xl animate-pulse" />
+
+        <div className="relative flex flex-col items-center gap-8">
+          <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden logo-reveal">
+            <img
+              src={logoAsset?.url || "/assets/brand/abdi-xcode-badge.png"}
+              alt="ABDI X CODE logo"
+              className="w-full h-full object-contain dark:hidden"
+              width={224}
+              height={224}
+            />
+            <img
+              src={nightLogoAsset?.url || "/assets/brand/abdi-xcode-badge.png"}
+              alt=""
+              className="hidden dark:block w-full h-full object-contain"
+              width={224}
+              height={224}
+              aria-hidden="true"
+            />
+            <span className="absolute inset-0 logo-sheen" />
+          </div>
+
+          <div className="text-[0.65rem] uppercase tracking-[0.5em] text-primary/80 animate-fade-in">
+            Syed Abdullah
+          </div>
+          <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.2em] uppercase text-gradient-gold animate-fade-in">
+            ABDI X CODE
+          </div>
+
+          <div className="w-48 h-px bg-border overflow-hidden rounded-full">
+            <span className="block h-full w-full bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent loader-bar" />
+          </div>
+        </div>
+      </div>
+
+      {/* Cinematic reveal video layer */}
+      {ready && (
         <video
           ref={videoRef}
           key={revealVideo.url}
@@ -81,44 +129,16 @@ export function Preloader() {
           preload="auto"
           disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback"
+          onPlaying={() => setPlaying(true)}
           onEnded={() => setDone(true)}
-          onError={() => setVideoFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+          onError={() => {
+            setReady(false);
+            setPlaying(false);
+          }}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+            playing ? "opacity-100" : "opacity-0"
+          }`}
         />
-      ) : (
-        <>
-          <div className="absolute inset-0 preloader-scan" />
-          <div className="absolute w-[520px] h-[520px] max-w-[90vw] max-h-[90vw] rounded-full bg-primary/10 blur-3xl animate-pulse" />
-          <div className="relative flex flex-col items-center gap-8">
-            <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden logo-reveal">
-              <img
-                src={activeLogo?.url || "/assets/brand/abdi-xcode-badge.png"}
-                alt="ABDI X CODE logo"
-                className="w-full h-full object-contain"
-                width={224}
-                height={224}
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (!target.src.includes("/assets/brand/abdi-xcode-badge.png")) {
-                    target.src = "/assets/brand/abdi-xcode-badge.png";
-                  }
-                }}
-              />
-              <span className="absolute inset-0 logo-sheen" />
-            </div>
-
-            <div className="text-[0.65rem] uppercase tracking-[0.5em] text-primary/80 animate-fade-in">
-              Syed Abdullah
-            </div>
-            <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.2em] uppercase text-gradient-gold animate-fade-in">
-              ABDI X CODE
-            </div>
-
-            <div className="w-48 h-px bg-border overflow-hidden rounded-full">
-              <span className="block h-full w-full bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent loader-bar" />
-            </div>
-          </div>
-        </>
       )}
 
       {/* Skip affordance */}
