@@ -46,23 +46,8 @@ function Home() {
     { n: "24h", l: "Avg. reply time" },
   ];
   const cta = content.cta_section ?? {};
-  const testimonials = content.testimonials ?? [
-    {
-      q: "ABDI X CODE shipped our entire storefront in three weeks. The codebase is the cleanest I've ever inherited.",
-      a: "Aman Khurana",
-      l: "Founder, Lumière",
-    },
-    {
-      q: "Felt like working with a full agency — but with one person who actually cared about the details.",
-      a: "Rhea Iyer",
-      l: "CEO, Maker.io",
-    },
-    {
-      q: "Design, motion, and engineering in one head. Rare combination, delivered on time.",
-      a: "Daniel Park",
-      l: "CTO, Northkit",
-    },
-  ];
+  const showreel = content.showreel ?? {};
+  const testimonials = Array.isArray(content.testimonials) ? content.testimonials : [];
 
   const { data: portfolio = [] } = useQuery({
     queryKey: ["home-portfolio"],

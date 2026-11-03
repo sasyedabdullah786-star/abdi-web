@@ -30,6 +30,7 @@ import { Route as AdminAdminIndexRouteImport } from './routes/_admin.admin.index
 import { Route as AdminAdminBannersRouteImport } from './routes/_admin.admin.banners'
 import { Route as AdminAdminCategoriesRouteImport } from './routes/_admin.admin.categories'
 import { Route as AdminAdminChatRouteImport } from './routes/_admin.admin.chat'
+import { Route as AdminAdminHomepageRouteImport } from './routes/_admin.admin.homepage'
 import { Route as AdminAdminOrdersRouteImport } from './routes/_admin.admin.orders'
 import { Route as AdminAdminProductsRouteImport } from './routes/_admin.admin.products'
 import { Route as AdminAdminSiteRouteImport } from './routes/_admin.admin.site'
@@ -140,6 +141,11 @@ const AdminAdminChatRoute = AdminAdminChatRouteImport.update({
   path: '/admin/chat',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminHomepageRoute = AdminAdminHomepageRouteImport.update({
+  id: '/admin/homepage',
+  path: '/admin/homepage',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminOrdersRoute = AdminAdminOrdersRouteImport.update({
   id: '/admin/orders',
   path: '/admin/orders',
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
+  '/admin/homepage': typeof AdminAdminHomepageRoute
   '/admin/orders': typeof AdminAdminOrdersRoute
   '/admin/products': typeof AdminAdminProductsRoute
   '/admin/site': typeof AdminAdminSiteRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
+  '/admin/homepage': typeof AdminAdminHomepageRoute
   '/admin/orders': typeof AdminAdminOrdersRoute
   '/admin/products': typeof AdminAdminProductsRoute
   '/admin/site': typeof AdminAdminSiteRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/_admin/admin/banners': typeof AdminAdminBannersRoute
   '/_admin/admin/categories': typeof AdminAdminCategoriesRoute
   '/_admin/admin/chat': typeof AdminAdminChatRoute
+  '/_admin/admin/homepage': typeof AdminAdminHomepageRoute
   '/_admin/admin/orders': typeof AdminAdminOrdersRoute
   '/_admin/admin/products': typeof AdminAdminProductsRoute
   '/_admin/admin/site': typeof AdminAdminSiteRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
+    | '/admin/homepage'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/site'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
+    | '/admin/homepage'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/site'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/_admin/admin/banners'
     | '/_admin/admin/categories'
     | '/_admin/admin/chat'
+    | '/_admin/admin/homepage'
     | '/_admin/admin/orders'
     | '/_admin/admin/products'
     | '/_admin/admin/site'
@@ -493,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminChatRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/homepage': {
+      id: '/_admin/admin/homepage'
+      path: '/admin/homepage'
+      fullPath: '/admin/homepage'
+      preLoaderRoute: typeof AdminAdminHomepageRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/orders': {
       id: '/_admin/admin/orders'
       path: '/admin/orders'
@@ -528,6 +547,7 @@ interface AdminRouteChildren {
   AdminAdminBannersRoute: typeof AdminAdminBannersRoute
   AdminAdminCategoriesRoute: typeof AdminAdminCategoriesRoute
   AdminAdminChatRoute: typeof AdminAdminChatRoute
+  AdminAdminHomepageRoute: typeof AdminAdminHomepageRoute
   AdminAdminOrdersRoute: typeof AdminAdminOrdersRoute
   AdminAdminProductsRoute: typeof AdminAdminProductsRoute
   AdminAdminSiteRoute: typeof AdminAdminSiteRoute
@@ -538,6 +558,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminBannersRoute: AdminAdminBannersRoute,
   AdminAdminCategoriesRoute: AdminAdminCategoriesRoute,
   AdminAdminChatRoute: AdminAdminChatRoute,
+  AdminAdminHomepageRoute: AdminAdminHomepageRoute,
   AdminAdminOrdersRoute: AdminAdminOrdersRoute,
   AdminAdminProductsRoute: AdminAdminProductsRoute,
   AdminAdminSiteRoute: AdminAdminSiteRoute,

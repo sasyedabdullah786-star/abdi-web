@@ -6,6 +6,15 @@ import dmjShot from "@/assets/project-dmj.jpg";
 import azeezShot from "@/assets/project-azeez.jpg";
 import type { WorkItem } from "@/components/site/WorkCard";
 
+export type FeaturedEntry = {
+  name: string;
+  tag: string;
+  img?: string;
+  label?: string;
+  body?: string;
+  slug?: string;
+};
+
 type CaseStudy = {
   name: string;
   tag: string;
@@ -30,6 +39,8 @@ const FEATURED: CaseStudy[] = [
     body: "A luxury gemstone storefront with an editorial dark identity.",
   },
 ];
+
+const FALLBACK_IMGS = [dmjShot, azeezShot];
 
 function CaseFrame({
   c,
@@ -80,8 +91,36 @@ function CaseFrame({
   );
 }
 
-export function Showcase({ items }: { items: WorkItem[] }) {
-  const extra = items.slice(0, 2);
+export function Showcase({
+  items,
+  featured,
+}: {
+  items: WorkItem[];
+  featured?: FeaturedEntry[];
+}) {
+  const configured = (featured ?? []).filter((f) => f && f.name);
+
+  const cases: (CaseStudy & { slug?: string })[] =
+    configured.length > 0
+      ? configured.map((f, i) => ({
+          name: f.name,
+          tag: f.tag || "Project",
+          img: f.img || FALLBACK_IMGS[i % FALLBACK_IMGS.length],
+          label: f.label || f.name.toLowerCase().replace(/\s+/g, "-"),
+          body: f.body || "Designed and built by ABDI X CODE.",
+          slug: f.slug || undefined,
+        }))
+      : [
+          ...FEATURED.map((c) => ({ ...c })),
+          ...items.slice(0, 2).map((it) => ({
+            name: it.name,
+            tag: it.category ?? "Project",
+            img: it.image ?? "",
+            label: it.slug,
+            body: it.description ?? "Designed and built by ABDI X CODE.",
+            slug: it.slug,
+          })),
+        ];
 
   return (
     <section className="container-luxe py-24 lg:py-32">
@@ -98,26 +137,12 @@ export function Showcase({ items }: { items: WorkItem[] }) {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
-        {FEATURED.map((c) => (
-          <CaseFrame key={c.name} c={c} size="half" />
-        ))}
-        {extra.map((it) => (
-          <CaseFrame
-            key={it.id}
-            c={{
-              name: it.name,
-              tag: it.category ?? "Project",
-              img: it.image ?? "",
-              label: it.slug,
-              body: it.description ?? "Designed and built by ABDI X CODE.",
-              slug: it.slug,
-            }}
-            size="half"
-          />
+        {cases.map((c, i) => (
+          <CaseFrame key={`${c.name}-${i}`} c={c} size="half" />
         ))}
       </div>
 
-      {extra.length === 0 && (
+      {cases.length === 0 && (
         <p className="mono-label text-muted-foreground mt-10">
           More builds are added from the studio admin as they ship.
         </p>
