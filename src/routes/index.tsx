@@ -89,8 +89,8 @@ function Home() {
         </div>
         <div className="group relative edge-cut overflow-hidden border border-primary/40 bg-card glow-card">
           <video
-            src={promoVideo.url}
-            poster={showreelPoster.url}
+            src={showreel.video_url || promoVideo.url}
+            poster={showreel.poster_url || showreelPoster.url}
             controls
             preload="none"
             playsInline
@@ -105,7 +105,7 @@ function Home() {
       <ServicesIndex services={content.services} />
 
       {/* SELECTED WORK */}
-      <Showcase items={portfolio} />
+      <Showcase items={portfolio} featured={content.featured_work} />
 
       {/* PROCESS */}
       <ProcessJourney />
@@ -120,16 +120,17 @@ function Home() {
       <CountUpStats stats={stats} />
 
       {/* TESTIMONIALS */}
-      <section className="container-luxe py-24">
-        <div className="text-center mb-12">
-          <div className="mono-label text-primary mb-3">// Signal from clients</div>
-          <h2 className="font-display font-bold uppercase text-4xl md:text-6xl leading-[1.02]">
-            From the founders we've built for
-          </h2>
-        </div>
-        <div className="quote-marquee quote-fade overflow-hidden">
-          <div className="quote-track py-2">
-            {[...testimonials, ...testimonials].map((t: any, i: number) => (
+      {testimonials.length > 0 && (
+        <section className="container-luxe py-24">
+          <div className="text-center mb-12">
+            <div className="mono-label text-primary mb-3">// Signal from clients</div>
+            <h2 className="font-display font-bold uppercase text-4xl md:text-6xl leading-[1.02]">
+              From the founders we've built for
+            </h2>
+          </div>
+          <div className="quote-marquee quote-fade overflow-hidden">
+            <div className="quote-track py-2">
+              {[...testimonials, ...testimonials].map((t: any, i: number) => (
               <figure
                 key={`${t.a}-${i}`}
                 className="w-[20rem] sm:w-[24rem] shrink-0 edge-cut border border-border/60 bg-card/60 p-7"
