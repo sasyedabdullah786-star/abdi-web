@@ -148,7 +148,8 @@ function Home() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* FINAL CTA */}
       <section className="container-luxe pb-28 pt-4">
