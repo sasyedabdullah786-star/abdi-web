@@ -73,13 +73,22 @@ function AdminLayout() {
           Live Chat
         </Link>
         {isSuperAdmin && (
-          <Link
-            to="/admin/site"
-            className="px-4 py-2 text-sm rounded-full border border-primary/40 text-primary hover:bg-primary/10"
-            activeProps={{ className: "bg-primary/10" }}
-          >
-            ✦ Site Content
-          </Link>
+          <>
+            <Link
+              to="/admin/homepage"
+              className="px-4 py-2 text-sm rounded-full border border-primary/40 text-primary hover:bg-primary/10"
+              activeProps={{ className: "bg-primary/10" }}
+            >
+              ✦ Homepage Media
+            </Link>
+            <Link
+              to="/admin/site"
+              className="px-4 py-2 text-sm rounded-full border border-primary/40 text-primary hover:bg-primary/10"
+              activeProps={{ className: "bg-primary/10" }}
+            >
+              ✦ Site Content
+            </Link>
+          </>
         )}
       </div>
       <Outlet />

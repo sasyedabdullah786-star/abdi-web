@@ -46,23 +46,8 @@ function Home() {
     { n: "24h", l: "Avg. reply time" },
   ];
   const cta = content.cta_section ?? {};
-  const testimonials = content.testimonials ?? [
-    {
-      q: "ABDI X CODE shipped our entire storefront in three weeks. The codebase is the cleanest I've ever inherited.",
-      a: "Aman Khurana",
-      l: "Founder, Lumière",
-    },
-    {
-      q: "Felt like working with a full agency — but with one person who actually cared about the details.",
-      a: "Rhea Iyer",
-      l: "CEO, Maker.io",
-    },
-    {
-      q: "Design, motion, and engineering in one head. Rare combination, delivered on time.",
-      a: "Daniel Park",
-      l: "CTO, Northkit",
-    },
-  ];
+  const showreel = content.showreel ?? {};
+  const testimonials = Array.isArray(content.testimonials) ? content.testimonials : [];
 
   const { data: portfolio = [] } = useQuery({
     queryKey: ["home-portfolio"],
@@ -104,8 +89,8 @@ function Home() {
         </div>
         <div className="group relative edge-cut overflow-hidden border border-primary/40 bg-card glow-card">
           <video
-            src={promoVideo.url}
-            poster={showreelPoster.url}
+            src={showreel.video_url || promoVideo.url}
+            poster={showreel.poster_url || showreelPoster.url}
             controls
             preload="none"
             playsInline
@@ -120,7 +105,7 @@ function Home() {
       <ServicesIndex services={content.services} />
 
       {/* SELECTED WORK */}
-      <Showcase items={portfolio} />
+      <Showcase items={portfolio} featured={content.featured_work} />
 
       {/* PROCESS */}
       <ProcessJourney />
@@ -135,16 +120,17 @@ function Home() {
       <CountUpStats stats={stats} />
 
       {/* TESTIMONIALS */}
-      <section className="container-luxe py-24">
-        <div className="text-center mb-12">
-          <div className="mono-label text-primary mb-3">// Signal from clients</div>
-          <h2 className="font-display font-bold uppercase text-4xl md:text-6xl leading-[1.02]">
-            From the founders we've built for
-          </h2>
-        </div>
-        <div className="quote-marquee quote-fade overflow-hidden">
-          <div className="quote-track py-2">
-            {[...testimonials, ...testimonials].map((t: any, i: number) => (
+      {testimonials.length > 0 && (
+        <section className="container-luxe py-24">
+          <div className="text-center mb-12">
+            <div className="mono-label text-primary mb-3">// Signal from clients</div>
+            <h2 className="font-display font-bold uppercase text-4xl md:text-6xl leading-[1.02]">
+              From the founders we've built for
+            </h2>
+          </div>
+          <div className="quote-marquee quote-fade overflow-hidden">
+            <div className="quote-track py-2">
+              {[...testimonials, ...testimonials].map((t: any, i: number) => (
               <figure
                 key={`${t.a}-${i}`}
                 className="w-[20rem] sm:w-[24rem] shrink-0 edge-cut border border-border/60 bg-card/60 p-7"
@@ -162,7 +148,8 @@ function Home() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* FINAL CTA */}
       <section className="container-luxe pb-28 pt-4">
