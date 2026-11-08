@@ -53,7 +53,11 @@ function AdminPages() {
   const [pages, setPages] = useState<CustomPage[]>([]);
   const [sel, setSel] = useState<string | null>(null);
 
-  useEffect(() => setPages(Array.isArray(stored) ? stored : []), [stored]);
+  const storedJson = JSON.stringify(stored ?? []);
+  useEffect(() => {
+    const s = JSON.parse(storedJson);
+    setPages(Array.isArray(s) ? s : []);
+  }, [storedJson]);
 
   const page = pages.find((p) => p.id === sel);
   const update = (patch: Partial<CustomPage>) =>
