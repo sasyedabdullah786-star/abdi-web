@@ -25,6 +25,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin.admin.index'
 import { Route as AdminAdminBannersRouteImport } from './routes/_admin.admin.banners'
@@ -32,6 +33,7 @@ import { Route as AdminAdminCategoriesRouteImport } from './routes/_admin.admin.
 import { Route as AdminAdminChatRouteImport } from './routes/_admin.admin.chat'
 import { Route as AdminAdminHomepageRouteImport } from './routes/_admin.admin.homepage'
 import { Route as AdminAdminOrdersRouteImport } from './routes/_admin.admin.orders'
+import { Route as AdminAdminPagesRouteImport } from './routes/_admin.admin.pages'
 import { Route as AdminAdminProductsRouteImport } from './routes/_admin.admin.products'
 import { Route as AdminAdminSiteRouteImport } from './routes/_admin.admin.site'
 import { Route as ApiPublicStorageSplatRouteImport } from './routes/api.public.storage.$'
@@ -116,6 +118,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PSlugRoute = PSlugRouteImport.update({
+  id: '/p/$slug',
+  path: '/p/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -151,6 +158,11 @@ const AdminAdminOrdersRoute = AdminAdminOrdersRouteImport.update({
   path: '/admin/orders',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminPagesRoute = AdminAdminPagesRouteImport.update({
+  id: '/admin/pages',
+  path: '/admin/pages',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminProductsRoute = AdminAdminProductsRouteImport.update({
   id: '/admin/products',
   path: '/admin/products',
@@ -183,12 +195,14 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
   '/admin/homepage': typeof AdminAdminHomepageRoute
   '/admin/orders': typeof AdminAdminOrdersRoute
+  '/admin/pages': typeof AdminAdminPagesRoute
   '/admin/products': typeof AdminAdminProductsRoute
   '/admin/site': typeof AdminAdminSiteRoute
   '/admin/': typeof AdminAdminIndexRoute
@@ -210,12 +224,14 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
   '/admin/homepage': typeof AdminAdminHomepageRoute
   '/admin/orders': typeof AdminAdminOrdersRoute
+  '/admin/pages': typeof AdminAdminPagesRoute
   '/admin/products': typeof AdminAdminProductsRoute
   '/admin/site': typeof AdminAdminSiteRoute
   '/admin': typeof AdminAdminIndexRoute
@@ -239,12 +255,14 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/_admin/admin/banners': typeof AdminAdminBannersRoute
   '/_admin/admin/categories': typeof AdminAdminCategoriesRoute
   '/_admin/admin/chat': typeof AdminAdminChatRoute
   '/_admin/admin/homepage': typeof AdminAdminHomepageRoute
   '/_admin/admin/orders': typeof AdminAdminOrdersRoute
+  '/_admin/admin/pages': typeof AdminAdminPagesRoute
   '/_admin/admin/products': typeof AdminAdminProductsRoute
   '/_admin/admin/site': typeof AdminAdminSiteRoute
   '/_admin/admin/': typeof AdminAdminIndexRoute
@@ -268,12 +286,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/p/$slug'
     | '/products/$slug'
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
     | '/admin/homepage'
     | '/admin/orders'
+    | '/admin/pages'
     | '/admin/products'
     | '/admin/site'
     | '/admin/'
@@ -295,12 +315,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/p/$slug'
     | '/products/$slug'
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
     | '/admin/homepage'
     | '/admin/orders'
+    | '/admin/pages'
     | '/admin/products'
     | '/admin/site'
     | '/admin'
@@ -323,12 +345,14 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/terms'
+    | '/p/$slug'
     | '/products/$slug'
     | '/_admin/admin/banners'
     | '/_admin/admin/categories'
     | '/_admin/admin/chat'
     | '/_admin/admin/homepage'
     | '/_admin/admin/orders'
+    | '/_admin/admin/pages'
     | '/_admin/admin/products'
     | '/_admin/admin/site'
     | '/_admin/admin/'
@@ -352,6 +376,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  PSlugRoute: typeof PSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ApiPublicStorageSplatRoute: typeof ApiPublicStorageSplatRoute
 }
@@ -470,6 +495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/p/$slug': {
+      id: '/p/$slug'
+      path: '/p/$slug'
+      fullPath: '/p/$slug'
+      preLoaderRoute: typeof PSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
@@ -519,6 +551,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminOrdersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/pages': {
+      id: '/_admin/admin/pages'
+      path: '/admin/pages'
+      fullPath: '/admin/pages'
+      preLoaderRoute: typeof AdminAdminPagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/products': {
       id: '/_admin/admin/products'
       path: '/admin/products'
@@ -549,6 +588,7 @@ interface AdminRouteChildren {
   AdminAdminChatRoute: typeof AdminAdminChatRoute
   AdminAdminHomepageRoute: typeof AdminAdminHomepageRoute
   AdminAdminOrdersRoute: typeof AdminAdminOrdersRoute
+  AdminAdminPagesRoute: typeof AdminAdminPagesRoute
   AdminAdminProductsRoute: typeof AdminAdminProductsRoute
   AdminAdminSiteRoute: typeof AdminAdminSiteRoute
   AdminAdminIndexRoute: typeof AdminAdminIndexRoute
@@ -560,6 +600,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminChatRoute: AdminAdminChatRoute,
   AdminAdminHomepageRoute: AdminAdminHomepageRoute,
   AdminAdminOrdersRoute: AdminAdminOrdersRoute,
+  AdminAdminPagesRoute: AdminAdminPagesRoute,
   AdminAdminProductsRoute: AdminAdminProductsRoute,
   AdminAdminSiteRoute: AdminAdminSiteRoute,
   AdminAdminIndexRoute: AdminAdminIndexRoute,
@@ -585,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  PSlugRoute: PSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ApiPublicStorageSplatRoute: ApiPublicStorageSplatRoute,
 }

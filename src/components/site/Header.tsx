@@ -4,6 +4,7 @@ import { useTheme } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
+import { usePublishedPages } from "@/lib/custom-pages";
 import { Magnetic } from "@/components/site/Magnetic";
 import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
 import nightLogoAsset from "@/assets/abdi-xcode-badge-night.png.asset.json";
@@ -24,6 +25,7 @@ export function Header() {
   const activeLogo = resolved === "dark" ? nightLogoAsset : logoAsset;
   const { user, isStaff, signOut } = useAuth();
   const meta = useSiteContentValue<any>("site_meta", {});
+  const customNav = usePublishedPages().filter((p) => p.show_in_header);
   const brandName = meta?.brand_name || "ABDI X CODE";
   const tagline = meta?.tagline || "Website Development Agency";
   const whatsapp = (meta?.whatsapp || "+919945485104").replace(/\D/g, "");
@@ -81,6 +83,11 @@ export function Header() {
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
+            </Link>
+          ))}
+          {customNav.map((p) => (
+            <Link key={p.id} to="/p/$slug" params={{ slug: p.slug }} className="mono-label text-foreground/75 hover:text-primary" activeProps={{ className: "text-primary" }}>
+              {p.title}
             </Link>
           ))}
           {isStaff && (
@@ -155,6 +162,17 @@ export function Header() {
                 style={{ animation: `hero-rise 0.45s cubic-bezier(0.22,1,0.36,1) ${i * 0.05}s both` }}
               >
                 {n.label}
+              </Link>
+            ))}
+            {customNav.map((p) => (
+              <Link
+                key={p.id}
+                to="/p/$slug"
+                params={{ slug: p.slug }}
+                onClick={() => setOpen(false)}
+                className="py-3.5 border-b border-border/30 text-foreground/85 font-display uppercase tracking-[0.14em] text-lg"
+              >
+                {p.title}
               </Link>
             ))}
             {isStaff && (

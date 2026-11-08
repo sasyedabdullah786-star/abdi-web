@@ -82,6 +82,13 @@ function AdminLayout() {
               ✦ Homepage Media
             </Link>
             <Link
+              to="/admin/pages"
+              className="px-4 py-2 text-sm rounded-full border border-primary/40 text-primary hover:bg-primary/10"
+              activeProps={{ className: "bg-primary/10" }}
+            >
+              ✦ Pages
+            </Link>
+            <Link
               to="/admin/site"
               className="px-4 py-2 text-sm rounded-full border border-primary/40 text-primary hover:bg-primary/10"
               activeProps={{ className: "bg-primary/10" }}
