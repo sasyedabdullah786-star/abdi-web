@@ -3,12 +3,25 @@ import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
 import nightLogoAsset from "@/assets/abdi-xcode-badge-night.png.asset.json";
 import revealNight from "@/assets/abdi-xcode-reveal-night.mp4.asset.json";
 import revealDay from "@/assets/abdi-xcode-reveal-day.mp4.asset.json";
+import revealMobileNight from "@/assets/abdi-xcode-reveal-mobile-night.mp4.asset.json";
+import revealMobileDay from "@/assets/abdi-xcode-reveal-mobile-day.mp4.asset.json";
 import { useTheme } from "@/lib/theme";
 
 export function Preloader() {
   const { resolved } = useTheme();
   const isDark = resolved === "dark";
-  const revealVideo = isDark ? revealNight : revealDay;
+  const [portrait, setPortrait] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(orientation: portrait), (max-width: 767px)");
+    setPortrait(mq.matches);
+  }, []);
+  const revealVideo = portrait
+    ? isDark
+      ? revealMobileNight
+      : revealMobileDay
+    : isDark
+      ? revealNight
+      : revealDay;
 
   const videoRef = useRef<HTMLVideoElement>(null);
   // `ready` activates the cinematic video layer (client-only, motion allowed).

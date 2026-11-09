@@ -1,0 +1,1 @@
+CREATE POLICY "Anyone can submit inquiry" ON public.orders FOR INSERT TO anon, authenticated WITH CHECK ((user_id IS NULL OR user_id = auth.uid()) AND total = 0);
