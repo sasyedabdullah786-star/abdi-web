@@ -28,6 +28,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin.admin.index'
+import { Route as AdminAdminAboutRouteImport } from './routes/_admin.admin.about'
 import { Route as AdminAdminBannersRouteImport } from './routes/_admin.admin.banners'
 import { Route as AdminAdminCategoriesRouteImport } from './routes/_admin.admin.categories'
 import { Route as AdminAdminChatRouteImport } from './routes/_admin.admin.chat'
@@ -133,6 +134,11 @@ const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminAboutRoute = AdminAdminAboutRouteImport.update({
+  id: '/admin/about',
+  path: '/admin/about',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminBannersRoute = AdminAdminBannersRouteImport.update({
   id: '/admin/banners',
   path: '/admin/banners',
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/admin/about': typeof AdminAdminAboutRoute
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/admin/about': typeof AdminAdminAboutRoute
   '/admin/banners': typeof AdminAdminBannersRoute
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/chat': typeof AdminAdminChatRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/p/$slug': typeof PSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/_admin/admin/about': typeof AdminAdminAboutRoute
   '/_admin/admin/banners': typeof AdminAdminBannersRoute
   '/_admin/admin/categories': typeof AdminAdminCategoriesRoute
   '/_admin/admin/chat': typeof AdminAdminChatRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/p/$slug'
     | '/products/$slug'
+    | '/admin/about'
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/p/$slug'
     | '/products/$slug'
+    | '/admin/about'
     | '/admin/banners'
     | '/admin/categories'
     | '/admin/chat'
@@ -347,6 +358,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/p/$slug'
     | '/products/$slug'
+    | '/_admin/admin/about'
     | '/_admin/admin/banners'
     | '/_admin/admin/categories'
     | '/_admin/admin/chat'
@@ -516,6 +528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/about': {
+      id: '/_admin/admin/about'
+      path: '/admin/about'
+      fullPath: '/admin/about'
+      preLoaderRoute: typeof AdminAdminAboutRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/banners': {
       id: '/_admin/admin/banners'
       path: '/admin/banners'
@@ -583,6 +602,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAdminAboutRoute: typeof AdminAdminAboutRoute
   AdminAdminBannersRoute: typeof AdminAdminBannersRoute
   AdminAdminCategoriesRoute: typeof AdminAdminCategoriesRoute
   AdminAdminChatRoute: typeof AdminAdminChatRoute
@@ -595,6 +615,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminAboutRoute: AdminAdminAboutRoute,
   AdminAdminBannersRoute: AdminAdminBannersRoute,
   AdminAdminCategoriesRoute: AdminAdminCategoriesRoute,
   AdminAdminChatRoute: AdminAdminChatRoute,

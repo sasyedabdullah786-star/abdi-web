@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WorkGrid } from "@/components/site/WorkGrid";
+import { useSiteContentValue } from "@/lib/site-content";
+import { SERVICES_DEFAULT, SERVICES_KEY } from "@/lib/page-copy";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -15,12 +17,10 @@ export const Route = createFileRoute("/services")({
     ],
     links: [{ rel: "canonical", href: "/services" }],
   }),
-  component: () => (
-    <WorkGrid
-      kind="service"
-      eyebrow="What we do"
-      title="Services"
-      intro="From a single landing page to an entire commerce stack — pick a starting point or talk to us about the whole thing."
-    />
-  ),
+  component: ServicesPage,
 });
+
+function ServicesPage() {
+  const c = { ...SERVICES_DEFAULT, ...useSiteContentValue<any>(SERVICES_KEY, {}) };
+  return <WorkGrid kind="service" eyebrow={c.eyebrow} title={c.title} intro={c.intro} />;
+}
