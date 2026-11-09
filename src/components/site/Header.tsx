@@ -64,7 +64,7 @@ export function Header() {
             <span className="absolute inset-0 scanlines opacity-60" />
           </div>
           <div className="leading-tight min-w-0">
-            <div className="font-display text-lg md:text-xl font-bold tracking-[0.12em] uppercase text-gradient-gold truncate">
+            <div className="font-display text-base sm:text-lg md:text-xl font-bold tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap uppercase text-gradient-gold truncate">
               {brandName}
             </div>
             <div className="mono-label text-muted-foreground hidden sm:block truncate">
@@ -129,7 +129,7 @@ export function Header() {
               <User className="w-4 h-4" /> Sign In
             </Link>
           )}
-          <Magnetic className="hidden md:inline-flex">
+          <div className="hidden md:block"><Magnetic>
             <a
               href={`https://wa.me/${whatsapp}`}
               target="_blank"
@@ -138,7 +138,7 @@ export function Header() {
             >
               Start a Project
             </a>
-          </Magnetic>
+          </Magnetic></div>
 
           <button
             className="lg:hidden w-10 h-10 grid place-items-center"

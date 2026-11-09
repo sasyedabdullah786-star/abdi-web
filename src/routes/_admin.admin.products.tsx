@@ -369,8 +369,10 @@ function ProductsAdmin() {
                   className="input"
                 />
               </Field>
-              <Field label="Treatment">
+              <Field label="Live website URL">
                 <input
+                  type="url"
+                  placeholder="https://"
                   value={editing.treatment ?? ""}
                   onChange={(e) => setEditing({ ...editing, treatment: e.target.value })}
                   className="input"
