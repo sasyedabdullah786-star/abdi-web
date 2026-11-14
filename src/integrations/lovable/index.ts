@@ -1,72 +1,33 @@
-import type { OAuthProvider } from "@lovable.dev/cloud-auth-js";
+import type { Provider } from "@supabase/supabase-js";
 import { supabase } from "../supabase/client";
+
+// Sign-in now goes straight through Supabase Auth (no Lovable-hosted login broker),
+// so it works on any host. The export keeps the old shape so callers need no changes.
+// Setup required: enable the Google provider in Supabase and add this site's address
+// under Authentication > URL Configuration (Site URL and Redirect URLs).
 
 type SignInOptions = {
   redirect_uri?: string;
   extraParams?: Record<string, string>;
 };
 
-let _authInstance: any = null;
-
-async function getAuthClient() {
-  if (typeof window === "undefined") {
-    throw new Error("OAuth authentication is only supported in browser environments.");
-  }
-  if (!_authInstance) {
-    try {
-      const { createLovableAuth } = await import("@lovable.dev/cloud-auth-js");
-      _authInstance = createLovableAuth();
-    } catch (e) {
-      console.warn("[Auth] Failed to load @lovable.dev/cloud-auth-js:", e);
-      return null;
-    }
-  }
-  return _authInstance;
-}
-
 export const lovable = {
   auth: {
-    signInWithOAuth: async (provider: OAuthProvider, opts?: SignInOptions) => {
-      try {
-        const client = await getAuthClient();
-        if (client) {
-          const result = await client.signInWithOAuth(provider, {
-            ...opts,
-            extraParams: {
-              ...opts?.extraParams,
-            },
-          });
-
-          if (result.redirected || result.error) {
-            return result;
-          }
-
-          if (result.tokens) {
-            try {
-              await supabase.auth.setSession(result.tokens);
-            } catch (e) {
-              return { error: e instanceof Error ? e : new Error(String(e)) };
-            }
-          }
-          return result;
-        }
-      } catch (err) {
-        console.warn("[OAuth] Lovable auth error, falling back to direct Supabase OAuth:", err);
-      }
-
-      // Fallback directly to Supabase client OAuth
+    signInWithOAuth: async (provider: Provider, opts?: SignInOptions) => {
       const redirectTo =
         opts?.redirect_uri || (typeof window !== "undefined" ? window.location.origin : undefined);
       const res = await supabase.auth.signInWithOAuth({
-        provider: provider as any,
+        provider,
         options: {
           redirectTo,
+          queryParams: opts?.extraParams,
         },
       });
 
       if (res.error) {
-        return { error: res.error, redirected: false };
+        return { error: res.error as Error, redirected: false };
       }
+      // Full-page redirect to the provider; the browser is navigating away.
       return { error: null, redirected: true };
     },
   },

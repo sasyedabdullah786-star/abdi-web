@@ -1,30 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
-
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data: products } = await supabaseAdmin
-          .from("products")
-          .select("slug")
-          .order("updated_at", { ascending: false });
+      GET: async ({ request }) => {
+        // Absolute URLs are required by search engines; use whatever address served this request.
+        const origin = new URL(request.url).origin;
+
+        let slugs: string[] = [];
+        try {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data: products } = await supabaseAdmin
+            .from("products")
+            .select("slug")
+            .order("updated_at", { ascending: false });
+          slugs = (products ?? []).map((p) => p.slug);
+        } catch (e) {
+          console.warn("[sitemap] Could not load products:", e);
+        }
+
         const paths = [
           "/",
           "/services",
           "/about",
           "/contact",
-          "/about",
-          ...(products ?? []).map((p) => `/products/${p.slug}`),
+          "/privacy",
+          "/terms",
+          ...slugs.map((s) => `/products/${encodeURIComponent(s)}`),
         ];
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
           ...paths.map(
-            (p) => `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq></url>`,
+            (p) => `  <url><loc>${origin}${p}</loc><changefreq>weekly</changefreq></url>`,
           ),
           `</urlset>`,
         ].join("\n");
