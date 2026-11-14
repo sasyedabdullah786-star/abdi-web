@@ -1,0 +1,13 @@
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -fsS "https://jsjcwoboohmtebxedbrq.supabase.co/rest/v1/site_content?select=key&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzamN3b2Jvb2htdGVieGVkYnJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNDk5NjQsImV4cCI6MjEwMjgyNTk2NH0.atci5SUs-qF5pUeODtnqMAi0t55QQw3_kN36PoXcl0k"
