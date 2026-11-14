@@ -23,10 +23,12 @@ import { useSiteContentValue } from "@/lib/site-content";
 import { Preloader } from "@/components/site/Preloader";
 import { PageTransition, ScrollReveal } from "@/components/site/Reveal";
 
-// Public address of the deployed site, set as VITE_SITE_URL at build time
-// (for example https://yourname.workers.dev). Needed because social-preview
-// images must be absolute URLs. Without it, those tags are simply left out.
-const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/+$/, "");
+// Public address of the deployed site. Social-preview images must be absolute URLs.
+// VITE_SITE_URL (build variable) overrides this default - set it when you move to a custom domain.
+const DEFAULT_SITE_URL = "https://abdi-x-code.s-asyedabdullah786.workers.dev";
+const SITE_URL = (
+  ((import.meta.env.VITE_SITE_URL as string | undefined) || DEFAULT_SITE_URL) as string
+).replace(/\/+$/, "");
 const SITE_DESCRIPTION =
   "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman.";
 
