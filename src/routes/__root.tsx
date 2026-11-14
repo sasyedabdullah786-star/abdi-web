@@ -23,6 +23,26 @@ import { useSiteContentValue } from "@/lib/site-content";
 import { Preloader } from "@/components/site/Preloader";
 import { PageTransition, ScrollReveal } from "@/components/site/Reveal";
 
+// Public address of the deployed site, set as VITE_SITE_URL at build time
+// (for example https://yourname.workers.dev). Needed because social-preview
+// images must be absolute URLs. Without it, those tags are simply left out.
+const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/+$/, "");
+const SITE_DESCRIPTION =
+  "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman.";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "ABDI X CODE",
+  description: SITE_DESCRIPTION,
+  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` } : {}),
+  telephone: "+919945485104",
+  founder: { "@type": "Person", name: "Syed Abdulla" },
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  areaServed: "IN",
+  serviceType: ["Website development", "E-commerce development", "Brand and graphic design"],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -85,10 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ABDI X CODE — Website Development Agency" },
       {
         name: "description",
-        content:
-          "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman.",
+        content: SITE_DESCRIPTION,
       },
       { name: "author", content: "Syed Abdulla" },
+      { name: "theme-color", content: "#0b0b10" },
       { property: "og:title", content: "ABDI X CODE — Website Development Agency" },
       {
         property: "og:description",
@@ -96,7 +116,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ABDI X CODE" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:locale", content: "en_IN" },
+      ...(SITE_URL
+        ? [
+            { property: "og:image", content: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` },
+            { name: "twitter:image", content: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` },
+          ]
+        : []),
+      { name: "twitter:card", content: SITE_URL ? "summary_large_image" : "summary" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -120,6 +147,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
         <style
           dangerouslySetInnerHTML={{
             __html:
