@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const ALLOWED_BUCKETS = new Set(["product-images", "certificates"]);
+const FALLBACK_SUPABASE_URL = "https://jsjcwoboohmtebxedbrq.supabase.co";
 
 function getMimeType(path: string): string {
   const ext = (path.split(".").pop() || "").toLowerCase();
@@ -27,13 +28,6 @@ function getMimeType(path: string): string {
     default:
       return "application/octet-stream";
   }
-}
-
-function bufferToArrayBuffer(buf: Uint8Array): ArrayBuffer {
-  return buf.buffer.slice(
-    buf.byteOffset,
-    buf.byteOffset + buf.byteLength,
-  ) as ArrayBuffer;
 }
 
 function handleRangeBuffer(data: ArrayBuffer, contentType: string, rangeHeader: string | null): Response {
@@ -87,7 +81,7 @@ export const Route = createFileRoute("/api/public/storage/$")({
         const rangeHeader = request?.headers?.get("range") ?? null;
         const mimeType = getMimeType(path);
 
-        // 1. Attempt to stream directly from Supabase Storage using admin/server client
+        // 1. Stream directly from Supabase Storage using the server client.
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data, error } = await supabaseAdmin.storage.from(bucket).download(path);
@@ -99,63 +93,23 @@ export const Route = createFileRoute("/api/public/storage/$")({
           console.warn("[Storage API] Direct Supabase download attempt:", e);
         }
 
-        // 2. Attempt fetching from Supabase Storage authenticated or public endpoint
+        // 2. Fetch from the public storage endpoint (buckets are public).
         try {
           const supabaseUrl =
-            process.env.SUPABASE_URL ||
-            process.env.VITE_SUPABASE_URL ||
-            "https://clywfzolzxohrwknvjmk.supabase.co";
-          const apiKey =
-            process.env.SUPABASE_SERVICE_ROLE_KEY ||
-            process.env.SUPABASE_PUBLISHABLE_KEY ||
-            process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-          if (apiKey) {
-            const endpoints = [
-              `${supabaseUrl}/storage/v1/object/public/${bucket}/${path}`,
-              `${supabaseUrl}/storage/v1/object/authenticated/${bucket}/${path}`,
-            ];
-
-            for (const ep of endpoints) {
-              const res = await fetch(ep, {
-                headers: {
-                  apikey: apiKey,
-                  Authorization: `Bearer ${apiKey}`,
-                  ...(rangeHeader ? { Range: rangeHeader } : {}),
-                },
-              });
-
-              if (res.ok || res.status === 206) {
-                const arr = await res.arrayBuffer();
-                const ct = res.headers.get("content-type") || mimeType;
-                return handleRangeBuffer(arr, ct, rangeHeader);
-              }
-            }
+            process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || FALLBACK_SUPABASE_URL;
+          const res = await fetch(`${supabaseUrl}/storage/v1/object/public/${bucket}/${path}`, {
+            headers: rangeHeader ? { Range: rangeHeader } : {},
+          });
+          if (res.ok || res.status === 206) {
+            const arr = await res.arrayBuffer();
+            const ct = res.headers.get("content-type") || mimeType;
+            return handleRangeBuffer(arr, ct, rangeHeader);
           }
         } catch (e) {
-          console.warn("[Storage API] Authenticated fetch attempt:", e);
+          console.warn("[Storage API] Public fetch attempt:", e);
         }
 
-        // 3. Fallback for built-in agency demo media (e.g. initial demo showcase or brand showcase)
-        const isVideo = /\.(mp4|webm|mov)$/i.test(path);
-        const isImage = /\.(jpg|jpeg|png|webp|svg)$/i.test(path);
-        const fs = await import("node:fs");
-        const { join } = await import("node:path");
-
-        if (isVideo) {
-          const videoPath = join(process.cwd(), "public/assets/brand/abdi-xcode-promo.mp4");
-          if (fs.existsSync(videoPath)) {
-            return handleRangeBuffer(bufferToArrayBuffer(fs.readFileSync(videoPath)), "video/mp4", rangeHeader);
-          }
-        }
-
-        if (isImage) {
-          const imgPath = join(process.cwd(), "public/assets/brand/abdi-xcode-banner.png");
-          if (fs.existsSync(imgPath)) {
-            return handleRangeBuffer(bufferToArrayBuffer(fs.readFileSync(imgPath)), "image/png", rangeHeader);
-          }
-        }
-
+        // Local-file fallbacks were removed: Cloudflare Workers have no file system.
         return new Response("Object not found in storage", { status: 404 });
       },
     },
