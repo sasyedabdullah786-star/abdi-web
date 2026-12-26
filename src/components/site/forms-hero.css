@@ -1,0 +1,45 @@
+.forms-hero { display: grid; grid-template-columns: minmax(0, 1fr); }
+.forms-intro { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; padding-top: 6rem; }
+.forms-intro h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 0.98; text-wrap: balance; }
+.forms-intro p { max-width: 32rem; margin-top: 1.5rem; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.6; }
+.forms-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.forms-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border: 1px solid var(--border); border-radius: 8px; font-weight: 500; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.forms-btn-main { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.forms-btn:active { transform: scale(0.97); }
+
+.forms-stage { grid-column: 1; grid-row: 2 / span 3; position: sticky; top: 4.5rem; height: 46svh; display: grid; place-items: center; align-self: start; }
+.forms-object { position: relative; width: min(100%, 44svh, 40rem); aspect-ratio: 1; }
+
+/* One surface changes shape; only clip-path and opacity animate */
+.forms-object::before { content: ""; position: absolute; inset: 0; background: var(--secondary); clip-path: inset(12% 3% round 28px); transition: clip-path 600ms cubic-bezier(0.77, 0, 0.175, 1); }
+.forms-stage[data-active="1"] .forms-object::before { clip-path: inset(0 18% round 36px); }
+.forms-stage[data-active="2"] .forms-object::before { clip-path: inset(19% 0 round 8px); }
+
+.forms-face { position: absolute; inset: 14% 6%; overflow: hidden; border-radius: 16px; opacity: 0; transition: opacity 200ms ease; }
+.forms-face[data-on="true"] { opacity: 1; transition: opacity 300ms ease 250ms; }
+.forms-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.forms-face:nth-child(3) { inset: 21% 2%; border-radius: 4px; }
+
+.forms-chat { inset: 6% 22%; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.forms-bubble { align-self: flex-end; padding: 0.6rem 0.9rem; border-radius: 16px 16px 4px 16px; background: var(--primary); color: var(--primary-foreground); font-size: 0.875rem; }
+.forms-chat i { height: 10px; border-radius: 9px; background: var(--muted-foreground); opacity: 0.25; }
+.forms-chat i:nth-of-type(3) { width: 60%; }
+.forms-chat small { color: var(--muted-foreground); }
+
+.forms-step { grid-column: 1; min-height: 80svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 3rem; }
+.forms-step h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+.forms-step p { max-width: 26rem; margin-top: 0.75rem; color: var(--muted-foreground); line-height: 1.6; }
+.forms-step a { margin-top: 0.5rem; padding: 0.75rem 0; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; align-self: flex-start; }
+
+@media (min-width: 1024px) {
+  .forms-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
+  .forms-intro { min-height: 100svh; grid-column: 1; grid-row: 1; }
+  .forms-stage { grid-column: 2; grid-row: 1 / span 4; top: 0; height: 100svh; }
+  .forms-object { width: min(100%, 80svh); }
+  .forms-step { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forms-object::before, .forms-btn { transition: none; }
+  .forms-face[data-on="true"] { transition-delay: 0s; }
+}
