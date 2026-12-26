@@ -1,0 +1,43 @@
+/* One orange, five strengths. html prefix wins over styles.css defaults. */
+html:root {
+  --o100: #ff5a1f; --o75: #ff8b61; --o50: #ffb599; --o25: #ffd6c6; --o10: #ffefe9;
+  --ink: #2a1208; --link: #9a2f08;
+  --radius: 0.5rem;
+  --background: var(--o10); --foreground: var(--ink);
+  --card: #fff8f5; --card-foreground: var(--ink);
+  --popover: #fff8f5; --popover-foreground: var(--ink);
+  --primary: var(--o100); --primary-foreground: var(--ink);
+  --secondary: var(--o25); --secondary-foreground: var(--ink);
+  --muted: var(--o25); --muted-foreground: #6b3a28;
+  --accent: var(--o50); --accent-foreground: var(--ink);
+  --border: rgb(42 18 8 / 0.16); --input: var(--o25); --ring: var(--link);
+  --gold: var(--o100); --gold-soft: var(--o100); --ruby: var(--ink); --ruby-glow: var(--o100);
+  --sapphire: var(--o50); --circuit: var(--o100);
+  --gradient-gold: linear-gradient(var(--o100), var(--o100));
+  --gradient-ruby: linear-gradient(var(--o100), var(--o100));
+  --gradient-luxe: linear-gradient(var(--o10), var(--o10));
+  --shadow-gold: none; --shadow-ruby: none;
+}
+html:root.dark {
+  --ink: #fff0ea; --link: #ff8b61;
+  --background: #1a0e09; --foreground: var(--ink);
+  --card: #27160e; --popover: #27160e; --primary-foreground: #2a1208;
+  --secondary: #3a1f13; --muted: #3a1f13; --muted-foreground: #e0b8a8; --input: #3a1f13;
+  --accent: #5a2a16; --border: rgb(255 240 234 / 0.16);
+}
+html h1, html h2, html h3, html h4 { font-family: var(--font-sans); }
+html .text-primary { color: var(--link); }
+html .text-gradient-gold, html .text-gradient-ruby { background: none; color: var(--link); }
+html .circuit-grid, html .scanlines, html .sweep-light, html .drift-glow { display: none; }
+html .edge-cut { clip-path: none; border-radius: 8px; }
+html .mono-label { font-family: var(--font-sans); letter-spacing: 0.02em; text-transform: none; font-size: 0.875rem; }
+
+.site-head { position: sticky; top: 0; z-index: 50; background: var(--background); border-bottom: 1px solid var(--border); }
+.site-bar { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; }
+.site-brand { display: flex; align-items: center; gap: 0.625rem; margin-right: auto; font-weight: 600; white-space: nowrap; }
+.site-brand img { width: 2.5rem; height: 2.5rem; border-radius: 999px; }
+.site-nav { display: none; gap: 1.75rem; }
+.site-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; }
+.site-menu { display: flex; flex-direction: column; padding-block: 1rem 1.5rem; max-height: calc(100svh - 4.5rem); overflow-y: auto; }
+.site-menu > * { padding-block: 0.875rem; border-bottom: 1px solid var(--border); font-size: 1.5rem; text-align: left; }
+@media (min-width: 1024px) { .site-nav { display: flex; } .site-toggle, .site-menu { display: none; } }
