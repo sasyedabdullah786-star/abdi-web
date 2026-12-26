@@ -54,43 +54,53 @@ function Home() {
         <Link to="/contact" className="home-btn">Start a project</Link>
       </section>
 
-      <section className="container-luxe home-work" aria-label="Selected work">
-        <a className="home-case home-wide" href="https://dailymoneyjournal-abdi.lovable.app/">
+      <section className="container-luxe" aria-label="Selected work">
+        <a className="home-case" href="https://dailymoneyjournal-abdi.lovable.app/">
           <img src={dmjShot} alt="Daily Money Journal website" width={1280} height={800} />
-          <h2>Daily Money Journal</h2>
-          <p>Our product. A simple diary for where your money went.</p>
+          <div>
+            <h2>Daily Money Journal</h2>
+            <p>Our product. A simple diary for where your money went.</p>
+          </div>
         </a>
         <a className="home-case" href="https://alipur.ai.studio">
-          <div className="home-type">Alipur AI</div>
-          <h2>Alipur AI</h2>
-          <p>Our product. Local knowledge and conversation for the Alipur community.</p>
+          <div className="home-type" aria-hidden="true">Alipur AI</div>
+          <div>
+            <h2>Alipur AI</h2>
+            <p>Our product. Local knowledge and conversation for the Alipur community.</p>
+          </div>
         </a>
         <div className="home-case">
           <img src={azeezShot} alt="Azeez Gems storefront design" width={1280} height={800} loading="lazy" />
-          <h2>Azeez Gems</h2>
-          <p>Storefront design for gems and jewellery.</p>
+          <div>
+            <h2>Azeez Gems</h2>
+            <p>Storefront design for gems and jewellery.</p>
+          </div>
         </div>
         {featured
           .filter((p: any) => !/daily money|azeez|alipur/i.test(p.name))
           .map((p: any) => (
             <Link key={p.id} className="home-case" to="/products/$slug" params={{ slug: p.slug }}>
-              {p.image_url ? <img src={p.image_url} alt="" loading="lazy" /> : <div className="home-type">{p.name}</div>}
-              <h2>{p.name}</h2>
-              <p>{p.description}</p>
+              {p.image_url ? <img src={p.image_url} alt="" loading="lazy" /> : <div className="home-type" aria-hidden="true">{p.name}</div>}
+              <div>
+                <h2>{p.name}</h2>
+                <p>{p.description}</p>
+              </div>
             </Link>
           ))}
       </section>
 
-      <section className="container-luxe home-block">
-        <h2>What we do</h2>
-        <ul>
-          {SERVICES.map(([name, text]) => (
-            <li key={name}><h3>{name}</h3><p>{text}</p></li>
-          ))}
-        </ul>
+      <section className="home-band">
+        <div className="container-luxe">
+          <h2>What we do</h2>
+          <ul>
+            {SERVICES.map(([name, text]) => (
+              <li key={name}><h3>{name}</h3><p>{text}</p></li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="container-luxe home-block">
+      <section className="container-luxe home-process">
         <h2>How we work</h2>
         <ol>
           {STEPS.map(([name, text]) => (
