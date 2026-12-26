@@ -8,6 +8,7 @@
 
 .home-case { display: grid; gap: 1.25rem; padding-block: 2.5rem; border-top: 1px solid var(--border); }
 .home-case img, .home-type { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; }
+.home-case img.shot { aspect-ratio: auto; height: 28rem; object-fit: contain; object-position: center; background: var(--secondary); padding: 1rem; }
 .home-type { display: grid; place-items: center; background: var(--o75); color: #2a1208; font-size: clamp(2.25rem, 7vw, 5rem); font-weight: 600; letter-spacing: -0.04em; }
 .home-case h2 { font-size: clamp(1.75rem, 3.5vw, 3rem); line-height: 1.1; }
 .home-case p { margin-top: 0.5rem; }
