@@ -34,7 +34,7 @@ export function Preloader() {
   const src = custom || (resolved === "dark" ? revealMobileNight.url : revealMobileDay.url);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-background" style={custom ? { background: "#dfe8fa" } : undefined}>
+    <div className="fixed inset-0 z-[100] bg-background" style={custom ? { background: "#ffefe9" } : undefined}>
       {loaded && (
         <video key={src} src={src} autoPlay muted playsInline onEnded={() => setShow(false)} onError={() => setShow(false)} className="h-full w-full object-contain" />
       )}
