@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { LogoStrip } from "@/components/site/LogoStrip";
-import { Logo3D } from "@/components/site/Logo3D";
+import { Story3D } from "@/components/site/Story3D";
 import { useProjects, projectPath } from "@/lib/projects";
 import dmjShot from "@/assets/project-dmj.jpg";
 import azeezShot from "@/assets/project-azeez.jpg";
@@ -72,12 +72,7 @@ function Home() {
 
   return (
     <div className="home">
-      <section className="container-luxe home-hero has-3d">
-        <Logo3D />
-        <h1>We build our own products. We can build yours too.</h1>
-        <p>ABDI X CODE is a creative technology studio in Bengaluru, working across design, software and AI.</p>
-        <Link to="/contact" className="home-btn">Start a project</Link>
-      </section>
+      <Story3D />
 
       <LogoStrip />
 
