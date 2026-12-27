@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { BrandMedia } from "@/components/site/BrandMedia";
 import { ProjectEditor } from "@/components/site/ProjectEditor";
+import { FeedbackAdmin } from "@/components/site/FeedbackAdmin";
 
 export const Route = createFileRoute("/_admin/admin/")({
   head: () => ({ meta: [{ title: "Admin Dashboard — ABDI X CODE Studio" }] }),
@@ -31,6 +32,7 @@ function Dash() {
   return (
     <div className="space-y-8">
       <h1 className="font-display text-4xl">Dashboard</h1>
+      <FeedbackAdmin />
       <ProjectEditor />
       <BrandMedia />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

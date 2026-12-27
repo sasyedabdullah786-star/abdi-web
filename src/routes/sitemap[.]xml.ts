@@ -9,6 +9,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const origin = new URL(request.url).origin;
 
         let slugs: string[] = [];
+        let cases: string[] = ["/dmj"];
         try {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data: products } = await supabaseAdmin
@@ -16,17 +17,27 @@ export const Route = createFileRoute("/sitemap.xml")({
             .select("slug")
             .order("updated_at", { ascending: false });
           slugs = (products ?? []).map((p) => p.slug);
+          const { data: row } = await (supabaseAdmin as any)
+            .from("site_content")
+            .select("value")
+            .eq("key", "project_pages")
+            .maybeSingle();
+          if (Array.isArray(row?.value)) {
+            cases = row.value.map((p: any) => (p.slug === "dmj" ? "/dmj" : `/case/${encodeURIComponent(p.slug)}`));
+          }
         } catch (e) {
-          console.warn("[sitemap] Could not load products:", e);
+          console.warn("[sitemap] Could not load content:", e);
         }
 
         const paths = [
           "/",
+          "/portfolio",
           "/services",
           "/about",
           "/contact",
           "/privacy",
           "/terms",
+          ...cases,
           ...slugs.map((s) => `/products/${encodeURIComponent(s)}`),
         ];
         const xml = [
