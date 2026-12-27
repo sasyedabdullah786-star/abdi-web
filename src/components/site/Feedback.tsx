@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { useSiteContent } from "@/lib/site-content";
+import { sendMessage } from "@/lib/send-message";
 
 export type Approved = { id: string; q: string; a: string; rating: number };
 
@@ -17,17 +17,13 @@ export function FeedbackForm({ name = "", email = "" }: { name?: string; email?:
     if (!rating) return toast.error("Please choose a rating");
     setBusy(true);
     const fd = new FormData(e.currentTarget);
-    const { error } = await supabase.from("orders").insert({
-      customer_name: String(fd.get("name")),
-      customer_email: String(fd.get("email")),
-      customer_phone: "",
+    const problem = await sendMessage({
+      name: String(fd.get("name")),
+      email: String(fd.get("email")),
       notes: `FEEDBACK ${rating}/5\n${fd.get("message")}`,
-      status: "new" as const,
-      total: 0,
-      currency: "INR",
     });
     setBusy(false);
-    if (error) return toast.error("Couldn't send. Please try again.");
+    if (problem) return toast.error(problem);
     setSent(true);
   }
 
