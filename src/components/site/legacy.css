@@ -1,0 +1,29 @@
+/* Chrome below 99 skips every @layer block, so it gets these basics instead.
+   All rules need html.legacy, so current browsers are not affected. */
+html.legacy, html.legacy body { margin: 0; background: var(--background); color: var(--foreground); font-family: Inter, Roboto, Arial, sans-serif; line-height: 1.5; }
+html.legacy * { box-sizing: border-box; border: 0 solid var(--border); }
+html.legacy h1, html.legacy h2, html.legacy h3, html.legacy h4, html.legacy p, html.legacy figure, html.legacy blockquote { margin-top: 0; margin-bottom: 0; margin-left: 0; margin-right: 0; font-family: inherit; }
+html.legacy h1 { font-size: 2.5rem; line-height: 1.1; }
+html.legacy a { color: inherit; text-decoration: none; }
+html.legacy ul, html.legacy ol { list-style: none; padding: 0; margin: 0; }
+html.legacy img, html.legacy video { max-width: 100%; height: auto; }
+html.legacy button { background: transparent; color: inherit; font: inherit; }
+html.legacy input, html.legacy textarea { display: block; width: 100%; padding: 0.75rem; border-width: 1px; border-radius: 8px; background: var(--card); color: inherit; font: inherit; }
+html.legacy input[type="checkbox"] { display: inline-block; width: auto; }
+html.legacy .container-luxe { width: 100%; max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+html.legacy form > * { display: block; margin-bottom: 1rem; }
+html.legacy .home-btn, html.legacy form button[type="submit"] { display: inline-block; padding: 0.875rem 1.75rem; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+html.legacy .site-head { background: var(--background); border-bottom-width: 1px; }
+html.legacy .site-head::after { display: none; }
+html.legacy .site-menu { max-height: 80vh; }
+html.legacy footer .container-luxe { padding-top: 3rem; padding-bottom: 7rem; border-top-width: 1px; }
+html.legacy footer nav a { display: inline-block; padding: 0.5rem 1.5rem 0.5rem 0; }
+html.legacy .fixed { position: fixed; }
+html.legacy .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+html.legacy .bottom-6 { bottom: 1.5rem; }
+html.legacy .right-6 { right: 1.5rem; }
+html.legacy .z-40 { z-index: 40; }
+html.legacy .z-\[100\] { z-index: 100; background: var(--background); }
+html.legacy .z-\[100\] video { width: 100%; height: 100%; object-fit: contain; }
+html.legacy a[aria-label="WhatsApp"] { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--primary); }
+html.legacy a[aria-label="WhatsApp"] svg { width: 1.75rem; height: 1.75rem; }

@@ -1,7 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import { Logo } from "./Logo";
 import { Testimonials } from "./Feedback";
+import "./legacy.css";
 
 const links = [
   { to: "/portfolio", label: "Work" },
@@ -18,6 +20,11 @@ export function Footer() {
   const meta = content.site_meta ?? {};
   const email = "abdixcode.abdi@gmail.com";
   const home = useRouterState({ select: (s) => s.location.pathname === "/" });
+
+  // Browsers without CSS cascade layers (Chrome 98 and older) get the backup styles
+  useEffect(() => {
+    if (!("CSSLayerBlockRule" in window)) document.documentElement.classList.add("legacy");
+  }, []);
 
   return (
     <>
