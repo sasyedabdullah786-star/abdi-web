@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { sendMessage } from "@/lib/send-message";
 import "./-home.css";
 
 export const Route = createFileRoute("/contact")({
@@ -19,17 +19,14 @@ function Contact() {
     e.preventDefault();
     setBusy(true);
     const fd = new FormData(e.currentTarget);
-    const { error } = await supabase.from("orders").insert({
-      customer_name: String(fd.get("name") ?? ""),
-      customer_email: String(fd.get("email") ?? ""),
-      customer_phone: String(fd.get("phone") ?? ""),
+    const problem = await sendMessage({
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
       notes: String(fd.get("message") ?? ""),
-      status: "new" as const,
-      total: 0,
-      currency: "INR",
     });
     setBusy(false);
-    if (error) return toast.error("Couldn't send. Please message us on WhatsApp.");
+    if (problem) return toast.error(problem);
     setSent(true);
   }
 
