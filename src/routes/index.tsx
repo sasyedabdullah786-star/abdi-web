@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { LogoStrip } from "@/components/site/LogoStrip";
+import { useProjects, projectPath } from "@/lib/projects";
 import dmjShot from "@/assets/project-dmj.jpg";
 import azeezShot from "@/assets/project-azeez.jpg";
 import "./-home.css";
@@ -20,9 +21,8 @@ export const Route = createFileRoute("/")({
 });
 
 const FIXED = [
-  { match: /daily money/i, page: "/dmj" as string | null, name: "Daily Money Journal", text: "Our product. A simple diary for where your money went.", image: dmjShot as string | null, href: null as string | null },
-  { match: /alipur/i, page: null as string | null, name: "Alipur AI", text: "Our product. A community AI assistant with answers that show their sources.", image: null as string | null, href: "https://alipur.ai.studio" as string | null },
-  { match: /azeez|arbab/i, page: null as string | null, name: "Azeez Gems", text: "Storefront design for gems and jewellery.", image: azeezShot as string | null, href: null as string | null },
+  { name: "Alipur AI", match: /alipur/i, text: "Our product. A community AI assistant with answers that show their sources.", image: null as string | null, href: "https://alipur.ai.studio" as string | null },
+  { name: "Azeez Gems", match: /azeez/i, text: "Storefront design for gems and jewellery.", image: azeezShot as string | null, href: null as string | null },
 ];
 
 const SERVICES = [
@@ -39,7 +39,10 @@ const STEPS = [
   ["Launch", "We test, publish and fix what real use shows us."],
 ];
 
+type Card = { name: string; text: string; image?: string | null; phone?: boolean; href?: string | null; slug?: string };
+
 function Home() {
+  const projects = useProjects();
   const { data: featured = [] } = useQuery({
     queryKey: ["home-featured"],
     queryFn: async () => {
@@ -53,21 +56,18 @@ function Home() {
     },
   });
 
-  // A featured admin item replaces the matching built-in card
-  const fixed = FIXED.map((f) => ({ ...f, item: featured.find((p: any) => f.match.test(p.name)) as any }));
-  const others = featured.filter((p: any) => !FIXED.some((f) => f.match.test(p.name)));
-  const cards = [
-    ...fixed.map((f) => ({
-      key: f.name,
-      name: f.item?.name ?? f.name,
-      text: f.item?.description || f.text,
-      uploaded: f.item?.image_url as string | undefined,
-      image: f.image,
-      slug: f.page ? undefined : (f.item?.slug as string | undefined),
-      href: f.page ?? f.href,
-    })),
-    ...others.map((p: any) => ({ key: p.id, name: p.name, text: p.description, uploaded: p.image_url, image: null, slug: p.slug, href: null })),
-  ];
+  // Order: project pages from admin, then built-in cards, then other featured items
+  const own: Card[] = projects
+    .filter((p) => p.featured)
+    .map((p) => ({ name: p.name, text: p.summary, image: p.screens[0] ?? (p.slug === "dmj" ? dmjShot : null), phone: p.screens.length > 0, href: projectPath(p) }));
+  const taken = (name: string) => projects.some((p) => p.name.toLowerCase() === name.toLowerCase());
+  const fixed: Card[] = FIXED.filter((f) => !taken(f.name)).map((f) => {
+    const item: any = featured.find((p: any) => f.match.test(p.name));
+    return { name: f.name, text: item?.description || f.text, image: item?.image_url || f.image, phone: !!item?.image_url, href: f.href, slug: item?.slug };
+  });
+  const others: Card[] = featured
+    .filter((p: any) => !taken(p.name) && !FIXED.some((f) => f.match.test(p.name)))
+    .map((p: any) => ({ name: p.name, text: p.description, image: p.image_url, phone: true, slug: p.slug }));
 
   return (
     <div className="home">
@@ -80,13 +80,11 @@ function Home() {
       <LogoStrip />
 
       <section className="container-luxe" aria-label="Selected work">
-        {cards.map((c) => {
+        {[...own, ...fixed, ...others].map((c) => {
           const body = (
             <>
-              {c.uploaded ? (
-                <img className="shot" src={c.uploaded} alt={`${c.name} screen`} loading="lazy" />
-              ) : c.image ? (
-                <img src={c.image} alt={`${c.name} screen`} width={1280} height={800} loading="lazy" />
+              {c.image ? (
+                <img className={c.phone ? "shot" : undefined} src={c.image} alt={`${c.name} screen`} loading="lazy" />
               ) : (
                 <div className="home-type" aria-hidden="true">{c.name}</div>
               )}
@@ -96,9 +94,9 @@ function Home() {
               </div>
             </>
           );
-          if (c.slug) return <Link key={c.key} className="home-case" to="/products/$slug" params={{ slug: c.slug }}>{body}</Link>;
-          if (c.href) return <a key={c.key} className="home-case" href={c.href}>{body}</a>;
-          return <div key={c.key} className="home-case">{body}</div>;
+          if (c.slug) return <Link key={c.name} className="home-case" to="/products/$slug" params={{ slug: c.slug }}>{body}</Link>;
+          if (c.href) return <a key={c.name} className="home-case" href={c.href}>{body}</a>;
+          return <div key={c.name} className="home-case">{body}</div>;
         })}
       </section>
 
