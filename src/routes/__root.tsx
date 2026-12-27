@@ -12,56 +12,44 @@ import {
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { AuthProvider } from "@/lib/auth";
+import { AuthProvider, useAuth } from "@/lib/auth";
 import { ThemeProvider } from "@/lib/theme";
 import { LocaleProvider } from "@/lib/locale";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Toaster } from "@/components/ui/sonner";
-import { useAuth } from "@/lib/auth";
 import { useChatNotifications } from "@/lib/chat";
 import { useSiteContentValue } from "@/lib/site-content";
 import { Preloader } from "@/components/site/Preloader";
 import { PageTransition, ScrollReveal } from "@/components/site/Reveal";
 
-// Public address of the deployed site. Social-preview images must be absolute URLs.
-// VITE_SITE_URL (build variable) overrides this default - set it when you move to a custom domain.
 const DEFAULT_SITE_URL = "https://abdi-x-code.s-asyedabdullah786.workers.dev";
 const SITE_URL = (
   ((import.meta.env.VITE_SITE_URL as string | undefined) || DEFAULT_SITE_URL) as string
 ).replace(/\/+$/, "");
-const SITE_DESCRIPTION =
-  "Custom web development, e-commerce, and brand design by Syed Abdulla. Agency-scale digital work, built by one craftsman.";
+const TITLE = "ABDI X CODE — Creative Technology Studio";
+const DESCRIPTION =
+  "A creative technology studio in Bengaluru building its own digital products, and websites and apps for businesses.";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "ABDI X CODE",
-  description: SITE_DESCRIPTION,
-  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` } : {}),
+  description: DESCRIPTION,
+  url: SITE_URL,
+  email: "abdixcode.abdi@gmail.com",
   telephone: "+919945485104",
-  founder: { "@type": "Person", name: "Syed Abdulla" },
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-  areaServed: "IN",
-  serviceType: ["Website development", "E-commerce development", "Brand and graphic design"],
 };
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-display text-gradient-gold">404</h1>
-        <h2 className="mt-4 text-xl text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          This page was not found. Let's get you back to our studio portfolio.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
-          >
-            Return Home
-          </Link>
-        </div>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-center">
+      <div>
+        <h1 className="text-7xl">404</h1>
+        <p className="mt-4 text-muted-foreground">This page was not found.</p>
+        <Link to="/" className="mt-6 inline-flex rounded-lg bg-primary px-6 py-3 text-primary-foreground">
+          Go home
+        </Link>
       </div>
     </div>
   );
@@ -71,29 +59,18 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   console.error(error);
   const router = useRouter();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-display text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong. Please try again.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground hover:opacity-90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="rounded-full border border-border px-5 py-2 text-sm hover:bg-accent/10"
-          >
-            Go home
-          </a>
-        </div>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-center">
+      <div>
+        <h1 className="text-xl">This page didn't load</h1>
+        <button
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+          className="mt-6 rounded-lg bg-primary px-6 py-3 text-primary-foreground"
+        >
+          Try again
+        </button>
       </div>
     </div>
   );
@@ -104,32 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ABDI X CODE — Website Development Agency" },
-      {
-        name: "description",
-        content: SITE_DESCRIPTION,
-      },
-      { name: "author", content: "Syed Abdulla" },
-      { name: "theme-color", content: "#0b0b10" },
-      { property: "og:title", content: "ABDI X CODE — Website Development Agency" },
-      {
-        property: "og:description",
-        content: "Custom web development, e-commerce, and brand design by Syed Abdulla.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ABDI X CODE" },
-      { property: "og:locale", content: "en_IN" },
-      ...(SITE_URL
-        ? [
-            { property: "og:image", content: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` },
-            { name: "twitter:image", content: `${SITE_URL}/assets/brand/abdi-xcode-banner.png` },
-          ]
-        : []),
-      { name: "twitter:card", content: SITE_URL ? "summary_large_image" : "summary" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -156,13 +118,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html:
-              '#lovable-badge, #lovable-badge *, #lovable-badge-close, #lovable-badge-container, [id*="lovable-badge"], [class*="lovable-badge"], .lovable-badge, a[href*="lovable.dev"], div:has(> a[href*="lovable.dev"]), div:has(> [id*="lovable-badge"]) { display: none !important; visibility: hidden !important; pointer-events: none !important; opacity: 0 !important; width: 0 !important; height: 0 !important; max-width: 0 !important; max-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; clip: rect(0,0,0,0) !important; overflow: hidden !important; }',
+              '#lovable-badge, [id*="lovable-badge"], [class*="lovable-badge"], a[href*="lovable.dev"] { display: none !important; }',
           }}
         />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){};(()=>{const r=()=>{const e=document.querySelectorAll("#lovable-badge, #lovable-badge-close, #lovable-badge-container, [id*=\\"lovable-badge\\"], [class*=\\"lovable-badge\\"], .lovable-badge, a[href*=\\"lovable.dev\\"]");e.forEach(el=>{const p=el.closest("[id*=\\"lovable\\"]")||el;p.remove()})};r();if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",r)}new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true})})();',
+              'try{var t=localStorage.getItem("abdi-theme");if(t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}',
           }}
         />
       </head>
@@ -177,9 +139,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const bare = pathname.startsWith("/aimasterclass2");
 
-  if (bare) {
+  if (pathname.startsWith("/aimasterclass2")) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />
@@ -229,7 +190,7 @@ function WhatsAppFab() {
       href={`https://wa.me/${whatsapp}`}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[var(--gold-soft)] to-[var(--ruby)] grid place-items-center text-primary-foreground glow-gold hover:scale-105 transition"
+      className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary grid place-items-center text-primary-foreground"
       aria-label="WhatsApp"
     >
       <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
