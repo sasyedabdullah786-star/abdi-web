@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { LogoStrip } from "@/components/site/LogoStrip";
+import { Logo3D } from "@/components/site/Logo3D";
 import { useProjects, projectPath } from "@/lib/projects";
 import dmjShot from "@/assets/project-dmj.jpg";
 import azeezShot from "@/assets/project-azeez.jpg";
@@ -26,10 +27,10 @@ const FIXED = [
 ];
 
 const SERVICES = [
-  ["Websites and e-commerce", "Business sites and online stores designed for phones first."],
-  ["Web applications", "Dashboards, portals and tools your team uses every day."],
-  ["AI-powered products", "Assistants and knowledge search with clear sources."],
-  ["Design and automation", "Interface design, and less repeated manual work."],
+  ["Web development", "Business sites, online stores and dashboards designed for phones first."],
+  ["App development", "Apps your customers or staff can use on their phones."],
+  ["AI automation", "Less repeated work, with a person still in control."],
+  ["Software as a service and platforms", "Products many businesses or users can sign up for."],
 ];
 
 const STEPS = [
@@ -71,7 +72,8 @@ function Home() {
 
   return (
     <div className="home">
-      <section className="container-luxe home-hero">
+      <section className="container-luxe home-hero has-3d">
+        <Logo3D />
         <h1>We build our own products. We can build yours too.</h1>
         <p>ABDI X CODE is a creative technology studio in Bengaluru, working across design, software and AI.</p>
         <Link to="/contact" className="home-btn">Start a project</Link>
