@@ -37,7 +37,11 @@ function Contact() {
     <div className="home container-luxe" style={{ paddingBottom: "5rem" }}>
       <section className="home-hero">
         <h1>What do you need built?</h1>
-        <p>Tell us in your own words, or message us on <a className="underline" href="https://wa.me/919945485104">WhatsApp</a>.</p>
+        <p>
+          Tell us in your own words. You can also message us on{" "}
+          <a className="underline" href="https://wa.me/919945485104">WhatsApp</a> or email{" "}
+          <a className="underline break-all" href="mailto:abdixcode.abdi@gmail.com">abdixcode.abdi@gmail.com</a>.
+        </p>
       </section>
       {sent ? (
         <h2>Thank you. We have your message.</h2>
