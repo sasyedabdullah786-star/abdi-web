@@ -4,6 +4,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { Logo } from "./Logo";
 import { Testimonials } from "./Feedback";
 import "./legacy.css";
+import "./motion.css";
 
 const links = [
   { to: "/portfolio", label: "Work" },
