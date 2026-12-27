@@ -20,9 +20,9 @@ export const Route = createFileRoute("/")({
 });
 
 const FIXED = [
-  { match: /daily money/i, name: "Daily Money Journal", text: "Our product. A simple diary for where your money went.", image: dmjShot as string | null, href: "https://dailymoneyjournal-abdi.lovable.app/" },
-  { match: /alipur/i, name: "Alipur AI", text: "Our product. A community AI assistant with answers that show their sources.", image: null as string | null, href: "https://alipur.ai.studio" },
-  { match: /azeez|arbab/i, name: "Azeez Gems", text: "Storefront design for gems and jewellery.", image: azeezShot as string | null, href: null as string | null },
+  { match: /daily money/i, page: "/dmj" as string | null, name: "Daily Money Journal", text: "Our product. A simple diary for where your money went.", image: dmjShot as string | null, href: null as string | null },
+  { match: /alipur/i, page: null as string | null, name: "Alipur AI", text: "Our product. A community AI assistant with answers that show their sources.", image: null as string | null, href: "https://alipur.ai.studio" as string | null },
+  { match: /azeez|arbab/i, page: null as string | null, name: "Azeez Gems", text: "Storefront design for gems and jewellery.", image: azeezShot as string | null, href: null as string | null },
 ];
 
 const SERVICES = [
@@ -63,8 +63,8 @@ function Home() {
       text: f.item?.description || f.text,
       uploaded: f.item?.image_url as string | undefined,
       image: f.image,
-      slug: f.item?.slug as string | undefined,
-      href: f.href,
+      slug: f.page ? undefined : (f.item?.slug as string | undefined),
+      href: f.page ?? f.href,
     })),
     ...others.map((p: any) => ({ key: p.id, name: p.name, text: p.description, uploaded: p.image_url, image: null, slug: p.slug, href: null })),
   ];
