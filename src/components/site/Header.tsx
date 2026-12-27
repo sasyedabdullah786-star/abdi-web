@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "@/lib/theme";
 import { useAuth } from "@/lib/auth";
 import { useSiteContentValue } from "@/lib/site-content";
 import { usePublishedPages } from "@/lib/custom-pages";
-import logoAsset from "@/assets/abdi-xcode-badge.png.asset.json";
-import nightLogoAsset from "@/assets/abdi-xcode-badge-night.png.asset.json";
+import { Logo } from "./Logo";
 import "./theme.css";
 
 const nav = [
@@ -20,18 +19,25 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const { resolved, setTheme } = useTheme();
-  const logo = resolved === "dark" ? nightLogoAsset : logoAsset;
   const { user, isStaff, signOut } = useAuth();
   const meta = useSiteContentValue<any>("site_meta", {});
   const pages = usePublishedPages().filter((p) => p.show_in_header);
   const brand = meta?.brand_name || "ABDI X CODE";
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (icon) {
+      icon.type = "image/svg+xml";
+      icon.href = "/favicon.svg";
+    }
+  });
+
   return (
     <header className="site-head">
       <div className="container-luxe site-bar">
         <Link to="/" className="site-brand" onClick={close}>
-          <img src={logo?.url || "/assets/brand/abdi-xcode-badge.png"} alt="" width={40} height={40} />
+          <Logo />
           {brand}
         </Link>
         <nav className="site-nav">

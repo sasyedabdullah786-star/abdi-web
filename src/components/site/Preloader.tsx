@@ -21,7 +21,7 @@ export function Preloader() {
     }
     setShow(true);
     const wait = setTimeout(() => setWaited(true), 1500);
-    const cap = setTimeout(() => setShow(false), 6000);
+    const cap = setTimeout(() => setShow(false), 6500);
     return () => {
       clearTimeout(wait);
       clearTimeout(cap);
@@ -29,12 +29,14 @@ export function Preloader() {
   }, []);
 
   if (!show) return null;
-  const custom: string | undefined = content.brand_media?.intro_video;
+  const dark = resolved === "dark";
+  const media = content.brand_media;
+  const custom: string | undefined = (dark && media?.intro_video_night) || media?.intro_video;
   const loaded = waited || Object.keys(content).length > 0;
-  const src = custom || (resolved === "dark" ? revealMobileNight.url : revealMobileDay.url);
+  const src = custom || (dark ? revealMobileNight.url : revealMobileDay.url);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-background" style={custom ? { background: "#ffefe9" } : undefined}>
+    <div className="fixed inset-0 z-[100] bg-background">
       {loaded && (
         <video key={src} src={src} autoPlay muted playsInline onEnded={() => setShow(false)} onError={() => setShow(false)} className="h-full w-full object-contain" />
       )}
