@@ -1,27 +1,24 @@
-/* 3D logo: stacked copies give it real thickness */
-.logo3d { perspective: 800px; display: flex; justify-content: center; margin-bottom: 2rem; }
-.logo3d-body { position: relative; width: 220px; height: 116px; transform-style: preserve-3d; transform: rotateX(10deg) rotateY(-24deg); }
-.logo3d-body svg { position: absolute; top: 0; left: 0; }
-.logo3d-body svg.side { filter: brightness(0.75) saturate(1.2); color: #b4471f; }
-@media (min-width: 1100px) {
-  .home-hero.has-3d { position: relative; }
-  .has-3d .logo3d { position: absolute; right: 8%; top: 50%; margin: 0; transform: translateY(-50%) scale(1.6); }
-}
-
 /* Project screens in phone frames: one per row on small phones, side by side when there is room */
 .shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5rem; padding-block: 1rem; }
 .device { width: min(72vw, 17rem); margin: 0; border: 8px solid #3a1f13; border-radius: 36px; overflow: hidden; background: #3a1f13; }
 .device img { display: block; width: 100%; height: auto; }
 
+/* About: brackets around the name */
+.about-mark { display: flex; justify-content: center; align-items: center; gap: 1rem; font-size: clamp(2rem, 10vw, 5rem); font-weight: 600; white-space: nowrap; overflow: hidden; padding-block: 1rem; }
+.about-mark > span:first-child, .about-mark > span:last-child { color: #ff5a1f; font-size: 1.5em; font-weight: 400; }
+
+/* Page change: an orange slash sweeps across once */
+.wipe { position: fixed; top: -10%; bottom: -10%; left: 0; width: 60vw; z-index: 90; background: #ff5a1f; pointer-events: none; transform: translateX(-100vw) skewX(-18deg); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .logo3d-body { animation: turn 7s ease-in-out infinite alternate; }
+  .wipe { animation: wipe 550ms cubic-bezier(0.77, 0, 0.175, 1) both; }
   .home-hero h1, .home-hero p, .home-hero .home-btn { animation: enter 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
   .home-hero p { animation-delay: 120ms; }
   .home-hero .home-btn { animation-delay: 220ms; }
 
   /* Scroll-driven motion. Longhands only, and browsers without support stay still */
   @supports (animation-timeline: view()) {
-    .home-case img, .home-case .home-type, .home-band li, .home-process li, .home-end h2, .story-block, .device, footer svg {
+    .home-case img, .home-case .home-type, .home-band li, .home-process li, .home-end h2, .story-block, .device, article.home-case, .about-mark > span, footer svg {
       animation-name: lift;
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -37,12 +34,24 @@
     /* Work page: projects swing in from alternate sides */
     .home.container-luxe .home-case img, .home.container-luxe .home-case .home-type { animation-name: face-left; }
     .home.container-luxe .home-case:nth-child(odd) img, .home.container-luxe .home-case:nth-child(odd) .home-type { animation-name: face-right; }
+
+    /* Services: each card flips into place */
+    article.home-case { animation-name: flip; animation-range: entry 0% cover 30%; }
+
+    /* About: brackets open around the name */
+    .about-mark > span:first-child { animation-name: from-right; animation-range: entry 0% cover 45%; }
+    .about-mark > span:last-child { animation-name: from-left; animation-range: entry 0% cover 45%; }
   }
 }
 
-@keyframes turn { from { transform: rotateX(12deg) rotateY(-32deg) translateY(4px); } to { transform: rotateX(-6deg) rotateY(32deg) translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .wipe { display: none; } }
+
+@keyframes wipe { from { transform: translateX(-80vw) skewX(-18deg); } to { transform: translateX(130vw) skewX(-18deg); } }
 @keyframes enter { from { opacity: 0; transform: perspective(700px) translateY(40px) rotateX(-35deg); } }
 @keyframes lift { from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(20deg); } }
 @keyframes screen { from { opacity: 0.2; transform: perspective(1000px) translateY(40px) rotateX(38deg) scale(0.82); } }
 @keyframes face-left { from { opacity: 0.2; transform: perspective(1000px) translateX(-30px) rotateY(42deg) scale(0.85); } }
 @keyframes face-right { from { opacity: 0.2; transform: perspective(1000px) translateX(30px) rotateY(-42deg) scale(0.85); } }
+@keyframes flip { from { opacity: 0; transform: perspective(900px) rotateY(70deg); } }
+@keyframes from-right { from { transform: translateX(4rem); } }
+@keyframes from-left { from { transform: translateX(-4rem); } }

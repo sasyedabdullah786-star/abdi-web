@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import { Logo } from "./Logo";
 import { Testimonials } from "./Feedback";
@@ -20,7 +20,11 @@ export function Footer() {
   const content = useSiteContent();
   const meta = content.site_meta ?? {};
   const email = "abdixcode.abdi@gmail.com";
-  const home = useRouterState({ select: (s) => s.location.pathname === "/" });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const home = pathname === "/";
+  const first = useRef(pathname);
+  const moved = useRef(false);
+  if (pathname !== first.current) moved.current = true;
 
   // Browsers without CSS cascade layers (Chrome 98 and older) get the backup styles
   useEffect(() => {
@@ -29,6 +33,7 @@ export function Footer() {
 
   return (
     <>
+      {moved.current && <div key={pathname} className="wipe" aria-hidden="true" />}
       {home && <Testimonials />}
       <footer className="border-t border-border">
         <div className="container-luxe pt-16 pb-28 space-y-10">

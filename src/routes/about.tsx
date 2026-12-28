@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSiteContentValue } from "@/lib/site-content";
 import { ABOUT_DEFAULT, ABOUT_KEY } from "@/lib/page-copy";
-import { Logo } from "@/components/site/Logo";
 import "./-home.css";
 
 export const Route = createFileRoute("/about")({
@@ -21,7 +20,12 @@ function About() {
 
       <section className="home-band">
         <div className="container-luxe">
-          {c.photo ? <img src={c.photo} alt={c.founder_name} style={{ width: "14rem", borderRadius: 8 }} /> : <Logo size={140} />}
+          <div className="about-mark">
+            <span aria-hidden="true">&lt;</span>
+            <span>{c.founder_name}</span>
+            <span aria-hidden="true">&gt;</span>
+          </div>
+          {c.photo && <img src={c.photo} alt={c.founder_name} style={{ width: "14rem", borderRadius: 8 }} />}
           <h2 style={{ marginTop: "1.5rem", marginBottom: "0.5rem" }}>{c.founder_role} {c.founder_name}</h2>
           {c.founder_quote && <p>{c.founder_quote}</p>}
           <p>{c.founder_bio}</p>
@@ -32,7 +36,7 @@ function About() {
       <section className="container-luxe home-process">
         <h2>What we believe</h2>
         {c.principles.map((p: any) => (
-          <div key={p.t} style={{ paddingBlock: "1.5rem", borderTop: "1px solid var(--border)" }}>
+          <div className="story-block" key={p.t} style={{ paddingBlock: "1.5rem", borderTop: "1px solid var(--border)" }}>
             <h3>{p.t}</h3>
             <p>{p.d}</p>
           </div>
