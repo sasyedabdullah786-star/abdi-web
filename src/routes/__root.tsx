@@ -31,6 +31,17 @@ const DESCRIPTION =
 // The picture shown when a link is shared. The file is public/og-image.png
 const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
 
+// Link preview title and text for each page
+const PAGES: Record<string, [string, string]> = {
+  "/services": ["Services — ABDI X CODE", "Web development, app development, AI automation and software as a service."],
+  "/portfolio": ["Our work — ABDI X CODE", "Products and projects built by ABDI X CODE."],
+  "/projects": ["Projects — ABDI X CODE", "Products and projects built by ABDI X CODE."],
+  "/dmj": ["Daily Money Journal — ABDI X CODE", "A simple web app for money in, money out and pending payments."],
+  "/about": ["About — ABDI X CODE", "An independent creative technology studio in Bengaluru."],
+  "/contact": ["Start a project — ABDI X CODE", "Tell us what you need built."],
+  "/feedback": ["Feedback — ABDI X CODE", "Tell us how we did."],
+};
+
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -78,34 +89,44 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "ABDI X CODE" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:image", content: SHARE_IMAGE },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: SHARE_IMAGE },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap",
-      },
-    ],
-  }),
+  head: ({ matches }) => {
+    const path = matches[matches.length - 1]?.pathname.replace(/(.)\/$/, "$1") ?? "/";
+    const [title, description] = PAGES[path] ?? [TITLE, DESCRIPTION];
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "ABDI X CODE" },
+        { property: "og:locale", content: "en_IN" },
+        { property: "og:url", content: `${SITE_URL}${path}` },
+        { property: "og:image", content: SHARE_IMAGE },
+        { property: "og:image:secure_url", content: SHARE_IMAGE },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: "ABDI X CODE logo" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: SHARE_IMAGE },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
