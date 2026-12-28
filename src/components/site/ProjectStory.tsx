@@ -24,9 +24,11 @@ export function ProjectStory({ slug }: { slug: string }) {
 
       <section className="container-luxe" aria-label="Screens">
         {p.screens.length ? (
-          <div style={{ display: "flex", gap: "1rem", overflowX: "auto", scrollSnapType: "x mandatory", paddingBottom: "1rem" }}>
+          <div className="shots">
             {p.screens.map((src, i) => (
-              <img key={src} src={src} alt={`${p.name} screen ${i + 1}`} style={{ height: "32rem", maxWidth: "85%", objectFit: "contain", borderRadius: 12, scrollSnapAlign: "start" }} />
+              <figure className="device" key={src}>
+                <img src={src} alt={`${p.name} screen ${i + 1}`} loading="lazy" />
+              </figure>
             ))}
           </div>
         ) : (
@@ -36,7 +38,7 @@ export function ProjectStory({ slug }: { slug: string }) {
 
       <section className="container-luxe" style={{ paddingBlock: "3rem" }}>
         {story.map(([title, text]) => (
-          <div key={title} style={{ paddingBlock: "2rem", borderTop: "1px solid var(--border)", maxWidth: "40rem" }}>
+          <div className="story-block" key={title} style={{ paddingBlock: "2rem", borderTop: "1px solid var(--border)", maxWidth: "40rem" }}>
             <h2 style={{ fontSize: "1.75rem", marginBottom: "0.5rem" }}>{title}</h2>
             <p>{text}</p>
           </div>
