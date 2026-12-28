@@ -8,6 +8,11 @@
   .has-3d .logo3d { position: absolute; right: 8%; top: 50%; margin: 0; transform: translateY(-50%) scale(1.6); }
 }
 
+/* Project screens in phone frames: one per row on small phones, side by side when there is room */
+.shots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5rem; padding-block: 1rem; }
+.device { width: min(72vw, 17rem); margin: 0; border: 8px solid #3a1f13; border-radius: 36px; overflow: hidden; background: #3a1f13; }
+.device img { display: block; width: 100%; height: auto; }
+
 @media (prefers-reduced-motion: no-preference) {
   .logo3d-body { animation: turn 7s ease-in-out infinite alternate; }
   .home-hero h1, .home-hero p, .home-hero .home-btn { animation: enter 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -16,7 +21,7 @@
 
   /* Scroll-driven motion. Longhands only, and browsers without support stay still */
   @supports (animation-timeline: view()) {
-    .home-case img, .home-case .home-type, .home-band li, .home-process li, .home-end h2, footer svg {
+    .home-case img, .home-case .home-type, .home-band li, .home-process li, .home-end h2, .story-block, .device, footer svg {
       animation-name: lift;
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -24,6 +29,14 @@
       animation-range: entry 0% entry 90%;
     }
     .home-case img, .home-case .home-type { animation-name: screen; animation-range: entry 0% cover 40%; }
+
+    /* Project pages: each phone turns to face you */
+    .device { animation-name: face-left; animation-range: entry 0% cover 45%; }
+    .device:nth-child(even) { animation-name: face-right; }
+
+    /* Work page: projects swing in from alternate sides */
+    .home.container-luxe .home-case img, .home.container-luxe .home-case .home-type { animation-name: face-left; }
+    .home.container-luxe .home-case:nth-child(odd) img, .home.container-luxe .home-case:nth-child(odd) .home-type { animation-name: face-right; }
   }
 }
 
@@ -31,3 +44,5 @@
 @keyframes enter { from { opacity: 0; transform: perspective(700px) translateY(40px) rotateX(-35deg); } }
 @keyframes lift { from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(20deg); } }
 @keyframes screen { from { opacity: 0.2; transform: perspective(1000px) translateY(40px) rotateX(38deg) scale(0.82); } }
+@keyframes face-left { from { opacity: 0.2; transform: perspective(1000px) translateX(-30px) rotateY(42deg) scale(0.85); } }
+@keyframes face-right { from { opacity: 0.2; transform: perspective(1000px) translateX(30px) rotateY(-42deg) scale(0.85); } }
