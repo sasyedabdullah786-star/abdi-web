@@ -4,7 +4,6 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -29,6 +28,8 @@ const SITE_URL = (
 const TITLE = "ABDI X CODE — Creative Technology Studio";
 const DESCRIPTION =
   "A creative technology studio in Bengaluru building its own digital products, and websites and apps for businesses.";
+// The picture shown when a link is shared. The file is public/og-image.png
+const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -87,7 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ABDI X CODE" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -138,16 +144,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-  if (pathname.startsWith("/aimasterclass2")) {
-    return (
-      <QueryClientProvider client={queryClient}>
-        <Outlet />
-        <Toaster richColors position="top-center" />
-      </QueryClientProvider>
-    );
-  }
 
   return (
     <QueryClientProvider client={queryClient}>
