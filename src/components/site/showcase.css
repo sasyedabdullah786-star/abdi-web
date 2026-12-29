@@ -1,0 +1,30 @@
+/* overflow: clip, not hidden, so the scroll animations still follow the page */
+.sc { background: var(--foreground); color: var(--background); padding: 5rem 1.25rem; overflow-x: clip; text-align: center; }
+.sc h2 { font-size: clamp(2.75rem, 12vw, 8rem); line-height: 1; }
+.sc h2 em { color: var(--o100); }
+.sc-item { max-width: 70rem; margin: 6rem auto 0; }
+.sc-word { color: var(--o100); font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; white-space: nowrap; }
+.sc-stage { position: relative; display: flex; justify-content: center; perspective: 1200px; margin-top: -5vw; }
+.sc button.sc-phone { width: min(66vw, 18rem); min-height: 24rem; padding: 0; border: 9px solid #3b2417; border-radius: 42px; overflow: hidden; background: var(--o75); color: #2a1208; font-size: 2rem; font-weight: 700; box-shadow: 0 40px 80px rgb(0 0 0 / 0.45); }
+.sc-phone img, .sc-scroll img { display: block; width: 100%; }
+.sc-window { width: 100%; max-width: 56rem; border-radius: 14px; overflow: hidden; background: #3b2417; box-shadow: 0 40px 80px rgb(0 0 0 / 0.45); }
+.sc-bar { display: flex; gap: 6px; padding: 10px; }
+.sc-bar i { width: 10px; height: 10px; border-radius: 9px; background: var(--o50); }
+.sc-scroll { aspect-ratio: 16 / 10; overflow-y: auto; background: #fff; }
+.sc-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+.sc button.sc-tab { min-height: 44px; padding: 0 1.25rem; border: 1px solid; border-radius: 99px; }
+.sc button.sc-tab[aria-pressed="true"] { background: var(--o100); border-color: var(--o100); color: #2a1208; }
+.sc h3 { font-size: clamp(1.75rem, 6vw, 3rem); margin-top: 1.5rem; }
+.home .sc p { color: inherit; max-width: 30rem; margin: 0.75rem auto 0; }
+.sc .sc-link { display: inline-block; margin: 0.5rem 0.75rem 0; padding: 0.75rem 0; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sc-stage > *, .sc-word { animation-name: sc-pop; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .sc-item:nth-of-type(even) .sc-stage > * { animation-name: sc-pop-b; }
+    .sc-word { animation-name: sc-drift; animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes sc-pop { from { transform: translateY(90px) rotateY(-36deg) rotateX(24deg) scale(0.82); } }
+@keyframes sc-pop-b { from { transform: translateY(90px) rotateY(36deg) rotateX(24deg) scale(0.82); } }
+@keyframes sc-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
