@@ -14,13 +14,24 @@ html .intro p { font-family: Caveat, cursive; font-size: 1.9rem; rotate: -4deg; 
 .st-row[aria-pressed="true"] i { box-shadow: 0 0 18px var(--o100); }
 footer .text-2xl { font-size: 13vw; line-height: 1; font-weight: 700; letter-spacing: -0.06em; white-space: nowrap; }
 
-.sky { width: 56px; height: 28px; border-radius: 20px; background: #8fc4ee; position: relative; flex: none; }
-.sky::after { content: ""; position: absolute; top: 3px; left: 31px; width: 22px; height: 22px; border-radius: 50%; background: #ffc93c; transition: 0.45s; }
-html.dark .sky { background: #2a3356; }
-html.dark .sky::after { left: 3px; background: #e8e8f0; box-shadow: inset -6px -3px 0 #c5c8dc; }
-.menu-btn { min-height: 44px; padding: 0 0.25rem; }
+/* Header symbols: a sun that eclipses into a moon, and two slashes that cross */
+.orb { width: 44px; height: 44px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 50%; border: 1px solid var(--border); }
+.eclipse { transition: rotate 0.6s cubic-bezier(0.32, 0.72, 0, 1); }
+.eclipse .core, .eclipse .rays, .eclipse .bite { transition: r 0.5s, cx 0.5s, cy 0.5s, opacity 0.3s; }
+.eclipse.night { rotate: -30deg; }
+.eclipse.night .core { r: 10px; }
+.eclipse.night .bite { cx: 17px; cy: 7px; r: 8px; }
+.eclipse.night .rays { opacity: 0; }
+.slashes i { width: 20px; height: 2.5px; border-radius: 3px; background: currentColor; transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.3s; }
+.slashes i:first-child { transform: translateX(3px); background: var(--o100); }
+.slashes i:last-child { transform: translateX(-3px); }
+.slashes[aria-expanded="true"] i:first-child { transform: translateY(4.25px) rotate(-55deg); }
+.slashes[aria-expanded="true"] i:last-child { transform: translateY(-4.25px) rotate(55deg); }
+
 .big-menu { position: fixed; top: 4.5rem; left: 0; right: 0; bottom: 0; z-index: 60; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; padding: 2rem 6vw 6rem; background: var(--background); clip-path: circle(0 at 92% 0); visibility: hidden; transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0.7s; }
 .big-menu.open { clip-path: circle(160% at 92% 0); visibility: visible; }
 .big-menu > * { font-size: clamp(2.75rem, 12vw, 6rem); font-weight: 700; line-height: 1.1; text-align: left; letter-spacing: -0.04em; }
-/* backdrop blur would trap the fixed menu inside the header */
-html .site-head { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--background); }
+
+/* Instant press feedback on every control */
+html button:not(.cord):active, html a.home-btn:active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) { .big-menu, .eclipse, .slashes i { transition: none; } }

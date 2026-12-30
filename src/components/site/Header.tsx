@@ -8,6 +8,8 @@ import { note } from "./Cord";
 import "./theme.css";
 import "./brand.css";
 
+const FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Serif:ital@1&family=Caveat:wght@600&display=swap";
+
 const nav = [
   { to: "/portfolio", label: "Work" },
   { to: "/projects", label: "Projects" },
@@ -36,30 +38,36 @@ export function Header() {
   const { user, isStaff, signOut } = useAuth();
   const pages = usePublishedPages().filter((p) => p.show_in_header);
   const close = () => setOpen(false);
+  const dark = resolved === "dark";
 
   useEffect(() => {
-    const font = document.createElement("link");
-    font.rel = "stylesheet";
-    font.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Serif:ital@1&family=Caveat:wght@600&display=swap";
-    document.head.appendChild(font);
     document.addEventListener("click", clickSound, true);
-    return () => {
-      font.remove();
-      document.removeEventListener("click", clickSound, true);
-    };
+    return () => document.removeEventListener("click", clickSound, true);
   }, []);
 
   return (
     <>
+      {/* In the page from the start, so the lettering does not change after loading */}
+      <link rel="stylesheet" href={FONTS} />
       <header className="site-head">
         <div className="container-luxe site-bar">
           <Link to="/" className="site-brand" onClick={close}>
             <Logo />
             ABDI X CODE
           </Link>
-          <button type="button" className="sky" onClick={() => setTheme(resolved === "dark" ? "light" : "dark")} aria-label="Day or night" />
-          <button type="button" className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
-            {open ? "Close" : "Menu"}
+          <button type="button" className="orb" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Use day colours" : "Use night colours"}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" className={dark ? "eclipse night" : "eclipse"}>
+              <mask id="bite">
+                <rect width="24" height="24" fill="#fff" />
+                <circle className="bite" cx="25" cy="0" r="7" fill="#000" />
+              </mask>
+              <circle className="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#bite)" />
+              <path className="rays" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+          <button type="button" className="orb slashes" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close" : "Open pages"}>
+            <i />
+            <i />
           </button>
         </div>
       </header>
