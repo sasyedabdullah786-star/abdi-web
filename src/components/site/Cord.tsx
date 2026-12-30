@@ -1,14 +1,16 @@
 import { useRef } from "react";
 
 let audio: AudioContext | undefined;
-export function note(freq: number, long = 0.5) {
+export function note(freq: number, long = 0.5, wave: OscillatorType = "sine") {
   try {
     audio ??= new AudioContext();
     audio.resume();
     const o = audio.createOscillator();
     const g = audio.createGain();
+    o.type = wave;
     o.frequency.value = freq;
-    g.gain.setValueAtTime(0.12, audio.currentTime);
+    // Sharp waves sound louder, so they play quieter
+    g.gain.setValueAtTime(wave === "sine" || wave === "triangle" ? 0.12 : 0.045, audio.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + long);
     o.connect(g).connect(audio.destination);
     o.start();

@@ -1,0 +1,26 @@
+/* The preview's type and details, for every page */
+html body, html body .font-display { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+html h1, html h2, html h3, html h4, html .home h1, html .home h2, html .home h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.04em; }
+html h1 em, html h2 em, html .home h1 em, html .home h2 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--o100); }
+.ink-line { position: relative; display: inline-block; padding-bottom: 0.12em; }
+.ink-line svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 0.18em; fill: none; stroke: var(--o100); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 700; animation: draw 1.4s 1s both; }
+@keyframes draw { from { stroke-dashoffset: 700; } }
+html .intro p { font-family: Caveat, cursive; font-size: 1.9rem; rotate: -4deg; }
+
+.st-words span { opacity: 0.13; transition: opacity 0.35s; animation: none !important; }
+.st-words span.on { opacity: 1; }
+.st-row b { opacity: 0.45; transition: opacity 0.4s; }
+.st-row[aria-pressed="true"] b { opacity: 1; }
+.st-row[aria-pressed="true"] i { box-shadow: 0 0 18px var(--o100); }
+footer .text-2xl { font-size: 13vw; line-height: 1; font-weight: 700; letter-spacing: -0.06em; white-space: nowrap; }
+
+.sky { width: 56px; height: 28px; border-radius: 20px; background: #8fc4ee; position: relative; flex: none; }
+.sky::after { content: ""; position: absolute; top: 3px; left: 31px; width: 22px; height: 22px; border-radius: 50%; background: #ffc93c; transition: 0.45s; }
+html.dark .sky { background: #2a3356; }
+html.dark .sky::after { left: 3px; background: #e8e8f0; box-shadow: inset -6px -3px 0 #c5c8dc; }
+.menu-btn { min-height: 44px; padding: 0 0.25rem; }
+.big-menu { position: fixed; top: 4.5rem; left: 0; right: 0; bottom: 0; z-index: 60; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; padding: 2rem 6vw 6rem; background: var(--background); clip-path: circle(0 at 92% 0); visibility: hidden; transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0.7s; }
+.big-menu.open { clip-path: circle(160% at 92% 0); visibility: visible; }
+.big-menu > * { font-size: clamp(2.75rem, 12vw, 6rem); font-weight: 700; line-height: 1.1; text-align: left; letter-spacing: -0.04em; }
+/* backdrop blur would trap the fixed menu inside the header */
+html .site-head { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--background); }
