@@ -1,8 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { LogoStrip } from "@/components/site/LogoStrip";
 import { Showcase } from "@/components/site/Showcase";
-import { Bars, Globe, Hero, Switches, Words } from "@/components/site/Studio";
+import { Bars, Globe, Switches, Words } from "@/components/site/Studio";
+import { LampContact, LitHero, WorkWindow } from "@/components/site/Effects";
+import { note } from "@/components/site/Cord";
 import "./-home.css";
+
+// Every switch and process bar plays a soft note
+function sound(e: React.MouseEvent) {
+  const b = (e.target as HTMLElement).closest("button[aria-pressed]");
+  if (b?.parentElement) note(392 + Array.from(b.parentElement.children).indexOf(b) * 66);
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,18 +22,16 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: "/" }],
   }),
   component: () => (
-    <div className="home">
-      <Hero />
+    <div className="home" onClick={sound}>
+      <LitHero />
       <LogoStrip />
       <Words />
       <Switches />
+      <WorkWindow />
       <Showcase />
       <Bars />
       <Globe />
-      <section className="container-luxe home-end">
-        <h2>Have an idea in the dark?</h2>
-        <Link to="/contact" className="home-btn">Switch it on</Link>
-      </section>
+      <LampContact />
     </div>
   ),
 });
