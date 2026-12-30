@@ -20,7 +20,8 @@ function About() {
 
       <section className="home-band">
         <div className="container-luxe">
-          <div className="about-mark">
+          {/* clip, not hidden, so the brackets can follow the page scroll */}
+          <div className="about-mark" style={{ overflow: "clip" }}>
             <span aria-hidden="true">&lt;</span>
             <span>{c.founder_name}</span>
             <span aria-hidden="true">&gt;</span>
