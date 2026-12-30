@@ -1,18 +1,13 @@
 import { useEffect, useState } from "react";
-import revealMobileNight from "@/assets/abdi-xcode-reveal-mobile-night.mp4.asset.json";
-import revealMobileDay from "@/assets/abdi-xcode-reveal-mobile-day.mp4.asset.json";
-import { useSiteContent } from "@/lib/site-content";
-import { useTheme } from "@/lib/theme";
+import { useStudio } from "@/lib/studio";
 
+// The lamp: once per visit, pull the cord or wait and it opens itself
 export function Preloader() {
-  const { resolved } = useTheme();
-  const content = useSiteContent();
+  const { lamp } = useStudio();
   const [show, setShow] = useState(false);
-  const [waited, setWaited] = useState(false);
 
-  // Once per visit, and never for people who ask for less motion
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
       if (sessionStorage.getItem("abdi-intro")) return;
       sessionStorage.setItem("abdi-intro", "1");
@@ -20,29 +15,16 @@ export function Preloader() {
       return;
     }
     setShow(true);
-    const wait = setTimeout(() => setWaited(true), 1500);
-    const cap = setTimeout(() => setShow(false), 6500);
-    return () => {
-      clearTimeout(wait);
-      clearTimeout(cap);
-    };
+    const t = setTimeout(() => setShow(false), 4500);
+    return () => clearTimeout(t);
   }, []);
 
   if (!show) return null;
-  const dark = resolved === "dark";
-  const media = content.brand_media;
-  const custom: string | undefined = (dark && media?.intro_video_night) || media?.intro_video;
-  const loaded = waited || Object.keys(content).length > 0;
-  const src = custom || (dark ? revealMobileNight.url : revealMobileDay.url);
-
   return (
-    <div className="fixed inset-0 z-[100] bg-background">
-      {loaded && (
-        <video key={src} src={src} autoPlay muted playsInline onEnded={() => setShow(false)} onError={() => setShow(false)} className="h-full w-full object-contain" />
-      )}
-      <button type="button" onClick={() => setShow(false)} className="absolute bottom-6 right-6 min-h-11 px-4 rounded-full bg-black/60 text-white text-sm">
-        Skip intro
-      </button>
-    </div>
+    <button type="button" onClick={() => setShow(false)} aria-label="Switch on" style={{ position: "fixed", top: 0, right: 0, bottom: 0, left: 0, zIndex: 100, background: "#0b0603", color: "#fff0ea", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <span style={{ width: 2, height: "30vh", background: "#8a776a" }} />
+      <span style={{ width: 24, height: 36, borderRadius: 12, background: "#ff5a1f", boxShadow: "0 0 40px #ff5a1f" }} />
+      <span style={{ marginTop: 28, fontSize: 22 }}>{lamp}</span>
+    </button>
   );
 }

@@ -1,0 +1,25 @@
+.st-hero { min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 3rem; background: radial-gradient(circle 45vmax at var(--x, 80%) var(--y, 15%), rgb(255 90 31 / 0.3), transparent 70%); }
+.home .st-hero h1 { font-size: clamp(3.5rem, 14vw, 11rem); line-height: 0.95; max-width: 8em; }
+.st-hero p { max-width: 28rem; margin: 1.5rem 0; }
+.st-sec { padding-block: 5rem; }
+.home .st-sec h2, .st-dark h2 { font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; margin-bottom: 2rem; }
+.st-words { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.15; }
+.st-row { display: flex; width: 100%; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--border); text-align: left; }
+.st-row span { flex: 1; }
+.st-row b { display: block; font-size: clamp(1.75rem, 5vw, 3.5rem); line-height: 1.1; }
+.st-row small { display: block; margin-top: 0.5rem; font-size: 1rem; }
+.st-row i { width: 48px; height: 26px; flex: none; border-radius: 20px; border: 1px solid; position: relative; }
+.st-row i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9px; background: currentColor; transition: transform 250ms; }
+.st-row[aria-pressed="true"] i::after { transform: translateX(22px); background: var(--o100); }
+.st-dark { background: var(--foreground); color: var(--background); padding-block: 5rem; }
+.home .st-dark p { color: inherit; }
+.st-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 18rem; margin-bottom: 1.5rem; }
+.st-bars button { flex: 1; min-width: 0; padding: 0.75rem 0.25rem; border-radius: 14px; background: var(--background); color: var(--foreground); font-weight: 700; font-size: clamp(0.7rem, 3vw, 1.25rem); overflow-wrap: anywhere; display: flex; align-items: flex-end; justify-content: center; transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.st-bars button[aria-pressed="true"] { background: var(--o100); color: #2a1208; transform: translateY(-12px); }
+.st-sec canvas { width: 100%; max-width: 440px; margin: auto; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .st-words span { animation-name: st-lit; animation-fill-mode: both; animation-timing-function: linear; animation-timeline: view(); animation-range: cover 15% cover 45%; }
+  }
+}
+@keyframes st-lit { from { opacity: 0.12; } }
